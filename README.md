@@ -19,7 +19,7 @@ VS CodeのLive Serverを利用する場合は、フォルダを開き、index.ht
 | 成果物 | ファイル | 状態 |
 | --- | --- | --- |
 | 企画提案書 | [proposal/index.html](proposal/index.html) | 公開用原稿を整備 |
-| Figma転記原稿 | [proposal/figma-copy.txt](proposal/figma-copy.txt) | 8フレーム対応。公式Figmaで6枚反映、予算・シミュレーションの2枚と提出確認が残作業 |
+| Figma反映済み原稿 | [proposal/figma-copy.txt](proposal/figma-copy.txt) | 公式Figmaで8枚完成・レイアウト確認済み。共有権限の確認と提出は本人の残作業 |
 | マーケットリサーチ | [market-research/index.html](market-research/index.html) | 既存5分析を維持、共有リンクを無効化 |
 | ペルソナシート | [persona/index.html](persona/index.html) | 架空の設計仮説として作成 |
 | サイトマップ | [sitemap/index.html](sitemap/index.html) | 実装6画面と状態遷移を記載 |
@@ -66,7 +66,7 @@ HTML、CSS、JavaScript。相対パス、レスポンシブレイアウト、CSS
 
 ## GitHub・Pages・Figmaの提出手順
 
-**現在はローカル制作段階です。コミット・プッシュ・公開設定・共有権限の変更は行っていません。**
+**初回コミット（5054f8d）をmainへプッシュ済みです。その後のFigma完成に伴う文書更新は未コミット・未プッシュです。公開設定・共有権限は変更していません。**
 
 リモート接続先：`git@github.com:aoi3339/kyara.git`。ブラウザ用のリポジトリ候補は `https://github.com/aoi3339/kyara` です。公開状態と他者からのアクセス可否は未確認です。
 
@@ -84,6 +84,6 @@ HTML、CSS、JavaScript。相対パス、レスポンシブレイアウト、CSS
 
 ## 検証・残作業
 
-実施内容・確認結果・未確認事項は [WORKLOG.md](WORKLOG.md) を参照してください。公開前にFigmaへの転記、実機スマートフォン、学校の提出条件、共有権限、本人による全成果物の最終確認が必要です。
+実施内容・確認結果・未確認事項は [WORKLOG.md](WORKLOG.md) を参照してください。Figmaへの反映は完了しています。実機スマートフォン、学校の提出条件、共有権限、本人による全成果物の最終確認が残っています。
 
-2026年12月7日：既存のChrome検証は75項目に合格。今回、PowerShellでも8HTML・99ローカルリンク、デモ表示、通信API不使用、reference/の除外を確認しました。公式Figmaプラグインで表紙・コンセプト・課題・仮説・施策・検証の6枚を反映。予算・シミュレーションの2枚と全体の最終確認・提出は未完了です。共有設定は変更していません。
+2026年12月7日：既存のChrome検証は75項目に合格。PowerShellでも8HTML・99ローカルリンク、デモ表示、通信API不使用、reference/の除外を確認しました。公式Figmaプラグインで企画書8枚を完成させ、本文・図表が編集可能なレイヤーであること、表示範囲、本文書体、架空企画の注記を確認しました。共有権限の確認とLMS提出は本人の残作業です。共有設定は変更していません。
