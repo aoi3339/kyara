@@ -1,0 +1,252 @@
+{
+  "updated": "2026-12-08",
+  "documents": [
+    {
+      "folder": "proposal",
+      "number": "01",
+      "title": "企画提案書",
+      "lead": "アバターへの愛着を、香りづくりの来店動機へ。完成したFigma企画書と同じ前提で、課題・仮説・施策・検証を整理する。",
+      "sections": [
+        {
+          "id": "proposal-00",
+          "number": "00",
+          "title": "TITLE / 提案タイトル",
+          "html": "<p class=\"key\">あなただけの存在に、唯一の香りを。</p><p>アバターと香りを融合した新しい顧客体験の創出。デジタル体験を活用し、ワークショップの予約促進と店舗の目的地化を目指す。</p><p class=\"notice\">学校指定Figmaの8フレームを完成し、実装との整合性を確認した企画書です。共有権限の確認とLMS提出は本人が行います。</p><div class=\"actions\"><a class=\"button secondary\" href=\"./figma-copy.txt\" download>Figma反映済み本文を保存</a></div>"
+        },
+        {
+          "id": "proposal-01",
+          "number": "01",
+          "title": "CONCEPT / コンセプト",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"横スクロール可能な比較表\"><table><thead><tr><th scope=\"col\">項目</th><th scope=\"col\">企画内容</th></tr></thead><tbody><tr><th scope=\"row\">サービス名</th><td>KYARA（伽羅）</td></tr><tr><th scope=\"row\">課題・要望</th><td>WS予約数の低迷／新しいWeb導線の構築（学校の課題設定）</td></tr><tr><th scope=\"row\">提供する体験</th><td>アバターの作成・着せ替え・部屋づくりを通じて愛着を育み、実店舗での香りづくりに興味をつなげる。</td></tr><tr><th scope=\"row\">主対象</th><td>アバター・着せ替え・香り・ファッション・インテリアに関心のある20～30代。</td></tr><tr><th scope=\"row\">基本姿勢</th><td>大人向けの上品で親しみやすい世界観。一人でも複数人でも楽しめ、交流や競争を主目的にしない。</td></tr></tbody></table></div><ol class=\"flow\"><li><span>01</span><strong>来店前</strong>アバター → 部屋 → 香り選び → 予約</li><li><span>02</span><strong>来店時</strong>香りを確かめる → 調香 → ボトルを持ち帰る（企画案）</li><li><span>03</span><strong>来店後</strong>部屋にボトルを展示 → 着せ替え → 再来店（企画案）</li></ol>"
+        },
+        {
+          "id": "proposal-02",
+          "number": "02",
+          "title": "01 CAUSE / 問題と現状",
+          "html": "<p>学校から示された課題は「ワークショップの予約数が低迷」、要望は「新しいWeb導線が欲しい」。旅行計画の段階から訪問先の候補になる、店舗の目的地化を目指す。</p><p>香りをWeb上で直接試せないことを踏まえ、体験前の興味・理解・来店動機を育てる導線を設計する。</p><p class=\"notice\">原企画書に含まれる内部売上・予約実績・客層構成は公開許可未確認のため非掲載。実績による原因の断定や数値目標の正当化は行わない。GA4・顧客アンケート・原価情報も未取得。</p>"
+        },
+        {
+          "id": "proposal-03",
+          "number": "03",
+          "title": "02 HYPOTHESIS / 原因仮説",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"横スクロール可能な比較表\"><table><thead><tr><th scope=\"col\">原因候補</th><th scope=\"col\">仮説</th></tr></thead><tbody><tr><th scope=\"row\">A 認知・顧客接点の不足</th><td>香りに関心のある層以外との接点が少ない可能性。</td></tr><tr><th scope=\"row\">B 価格のハードル</th><td>体験への支出をためらう可能性。</td></tr><tr><th scope=\"row\">C 価値の伝達不足</th><td>Webでは香りづくりの楽しさが伝わりにくい可能性。</td></tr><tr><th scope=\"row\">D ニーズとの不一致</th><td>所要時間・内容が合わない可能性。</td></tr><tr><th scope=\"row\">E 外国人への訴求不足</th><td>言語や予約手順が障壁になる可能性。</td></tr><tr><th scope=\"row\">F 来店動機の不足</th><td>独自性が伝わっていない可能性。</td></tr><tr><th scope=\"row\">G 既存顧客との接点不足</th><td>来店後の継続接点が不足する可能性。</td></tr></tbody></table></div><p class=\"notice\">A～Gは確定した原因ではありません。予約低迷との因果関係は未検証です。</p>"
+        },
+        {
+          "id": "proposal-04",
+          "number": "04",
+          "title": "03 IDEA / 施策",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"横スクロール可能な比較表\"><table><thead><tr><th scope=\"col\">体験・機能</th><th scope=\"col\">今回の実装</th><th scope=\"col\">本番構想・未確定事項</th></tr></thead><tbody><tr><th scope=\"row\">KYARA MAKE</th><td>髪型・髪色・肌・表情・衣装色・アクセサリーの選択</td><td>豊富な衣装・髪型・顔パーツの追加</td></tr><tr><th scope=\"row\">KYARA ROOM</th><td>壁・家具・小物の選択、サンプルルーム訪問</td><td>実ユーザー間のルーム訪問・来店認証</td></tr><tr><th scope=\"row\">香りとの連動</th><td>3問の簡易診断、6系統の提案、仮の20香料から最大4つを選択</td><td>正式香料・容器・ラベル・QRの店頭連携</td></tr><tr><th scope=\"row\">ワークショップ</th><td>体験紹介、ボトル選択、日時・人数選択→確認→デモ完了</td><td>45分・20種類から4種類・香水1本の企画。料金・容量未定。</td></tr><tr><th scope=\"row\">保存・継続体験</th><td>個人情報を含まない選択IDをlocalStorageへ保存</td><td>アカウント・端末間同期</td></tr><tr><th scope=\"row\">収益・還元</th><td>販売・決済・割引発行は未実装</td><td>追加アイテム100～500円・還元上限500円は原企画の暫定案。採算検証が必要。</td></tr><tr><th scope=\"row\">多言語・CRM</th><td>日本語のみ。メール収集なし</td><td>英語・中国語（簡体／繁体）・韓国語、配信同意を前提としたCRM。</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "proposal-05",
+          "number": "05",
+          "title": "04 VERIFICATION / 検証",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"横スクロール可能な比較表\"><table><thead><tr><th scope=\"col\">仮説</th><th scope=\"col\">対応施策</th><th scope=\"col\">検証方法</th></tr></thead><tbody><tr><th scope=\"row\">A 認知・顧客接点の不足</th><td>無料アバター体験</td><td>本番では流入元・想定層への到達を確認。試作では作成意向・完了可否を確認。</td></tr><tr><th scope=\"row\">B 価格のハードル</th><td>体験内容・料金条件の明確化（料金は未定）</td><td>価格別の参加意向と原価を確認。料金・還元条件は未確定。</td></tr><tr><th scope=\"row\">C 価値の伝達不足</th><td>アバターと香りの連動</td><td>利用前後の興味・体験意欲を比較。</td></tr><tr><th scope=\"row\">D ニーズとの不一致</th><td>45分のWS企画</td><td>45分の理解度に加え、参加可能性・希望時間・内容との適合を確認。</td></tr><tr><th scope=\"row\">E 外国人への訴求不足</th><td>多言語対応（将来）</td><td>各言語での理解度・操作性を検証。</td></tr><tr><th scope=\"row\">F 来店動機の不足</th><td>実物で調香する価値の紹介</td><td>他の体験と比較して選ぶ理由と、来店意欲を確認。</td></tr><tr><th scope=\"row\">G 既存顧客との接点不足</th><td>部屋の展示・再利用と、同意に基づく継続接点（将来）</td><td>配信同意・運用可否と再利用意向を確認。</td></tr></tbody></table></div><h3 style=\"margin-top:28px\">プロトタイプの評価計画</h3><p>「アバターを作る→部屋を整える→香りを選ぶ→WSを理解する→デモ予約を完了する」を案内なしで試してもらい、迷った箇所・完了可否・来店意欲を記録する。実施結果は未取得。</p><p>本番では流入元・想定層への到達、作成完了率、部屋利用率、予約画面遷移率、遷移後の予約確定率を測定する計画。実予約・アクセス解析の実装とデータ取得は今回の範囲外。</p>"
+        },
+        {
+          "id": "proposal-06",
+          "number": "06",
+          "title": "05 BUDGET / 予算とスケジュール",
+          "html": "<p>本番サービスの月間運用予算は原企画書の試算を整理。見積もり・契約金額ではありません。今回の静的プロトタイプとは費用範囲が異なります。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"横スクロール可能な比較表\"><table><thead><tr><th scope=\"col\">費目</th><th scope=\"col\">月間試算</th><th scope=\"col\">前提</th></tr></thead><tbody><tr><th scope=\"row\">サーバー・データベース</th><td>10,000円</td><td>小規模運用の仮置き</td></tr><tr><th scope=\"row\">保守・セキュリティ</th><td>50,000円</td><td>対応時間・保守範囲は要見積もり</td></tr><tr><th scope=\"row\">衣装・家具等の制作</th><td>20,000円</td><td>月10点 × 2,000円という原企画の仮定</td></tr><tr><th scope=\"row\">ドメイン・メール等</th><td>5,000円</td><td>配信規模・翻訳・CRM費用は別途確認</td></tr><tr><th scope=\"row\">予備費</th><td>15,000円</td><td>従量料金・臨時対応の仮置き</td></tr><tr><th scope=\"row\">合計</th><td>100,000円／月</td><td>上記5項目の合計。年間1,200,000円。</td></tr></tbody></table></div><p class=\"notice\">初期開発費・広告費・決済手数料・顧客対応人件費・WS提供費を含まない。サービスの公開料金を現在の確定額として引用しない。初期開発費は仕様と体制の決定後に見積もる。</p><h3 style=\"margin:28px 0 16px\">制作実習の進行計画</h3><div class=\"schedule\"><div><strong>12月7日～</strong>原資料確認・7成果物の統合・プロトタイプ制作</div><div><strong>～1月4日</strong>本人レビュー・ユーザーテスト・Figma確認・修正</div><div><strong>1月5日</strong>初回提出（2027年）</div><div><strong>～1月7日</strong>指摘反映・中間最終提出（2027年）</div></div><p class=\"notice\">期限は最新指示による。中間工程は今回の制作計画案。元企画書の本番導入スケジュールは末尾欠落のため復元せず、詳細確定を保留。</p>"
+        },
+        {
+          "id": "proposal-07",
+          "number": "07",
+          "title": "06 SIMULATION / シミュレーション",
+          "html": "<p>原企画書のアプリ経由予約モデルを、条件付きの試算として示す。内部実績を公開せず、回復目標・純増を断定しない。</p><p class=\"key\">2,000人 × 10% × 12% = 24件／月</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"横スクロール可能な比較表\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">意味</th><th scope=\"col\">確認状況</th></tr></thead><tbody><tr><th scope=\"row\">月間利用者2,000人</th><td>予約獲得モデルの入力仮定</td><td>集客可能性は未検証</td></tr><tr><th scope=\"row\">予約画面への遷移率10%</th><td>2,000人のうち200人が予約画面を見る仮定</td><td>本番計測が必要</td></tr><tr><th scope=\"row\">遷移後の確定率12%</th><td>200人のうち24人が確定する仮定</td><td>実予約環境で検証が必要</td></tr><tr><th scope=\"row\">結果24件</th><td>上記の仮定が成立した場合の算出値</td><td>実績・予測精度・純増を保証しない</td></tr></tbody></table></div><p>計測値が仮定を下回った段階を特定し、認知・体験・予約手順の順に改善する。収支は予約粗利・課金率・原価が未取得のため算出しない。</p><p class=\"fine\">参照：学校指示書、企画提案書（2026年12月2日）、マーケットリサーチODS（2026年12月3日）、課題解決フロー、8フレームのFigma参考PDF。サービス名は最新指示を優先。</p><p class=\"notice\">集計は同じ月の重複を除いた利用者数。1人につき予約1件と仮定し、予約件数と同伴人数を区別します。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"条件を変えた予約モデルの比較\"><table><caption>条件を変えた予約モデルの比較</caption><thead><tr><th scope=\"col\">比較ケース</th><th scope=\"col\">月間利用者</th><th scope=\"col\">予約画面への遷移率</th><th scope=\"col\">遷移後の確定率</th><th scope=\"col\">月間予約件数</th></tr></thead><tbody><tr><th scope=\"row\">低位の仮定</th><td>2,000人</td><td>5%（100人）</td><td>8%</td><td>8件</td></tr><tr><th scope=\"row\">基準の仮定</th><td>2,000人</td><td>10%（200人）</td><td>12%</td><td>24件</td></tr><tr><th scope=\"row\">高位の仮定</th><td>2,000人</td><td>15%（300人）</td><td>16%</td><td>48件</td></tr></tbody></table></div><p class=\"fine\">基準ケースは提供企画原稿のモデル。低位・高位は比較用に追加した仮定であり、実績・確定予測・純増を示すものではありません。</p>"
+        }
+      ]
+    },
+    {
+      "folder": "persona",
+      "number": "03",
+      "title": "ペルソナシート",
+      "lead": "「誰の、どんな迷いを減らすか」を、画面の設計判断へつなげる。",
+      "sections": [
+        {
+          "id": "persona-1",
+          "title": "主対象を、一人の利用場面にする",
+          "html": "<div class=\"grid\"><article class=\"card persona-profile\"><p class=\"eyebrow\">PRIMARY PERSONA / DESIGN HYPOTHESIS</p><p class=\"key\">装いにも、空間にも、<br>自分らしさを。</p><p><strong>人物A・28歳・会社員・首都圏在住。</strong><br>休日は雑貨店巡りや友人とのお出かけ。SNSで見つけた体験を、スマートフォンで確かめる。</p><blockquote>「気になるけれど、どんな体験か分からないまま予約するのは少し不安。」<cite>架空の発言例／実際のインタビューではありません。</cite></blockquote></article><div><dl class=\"persona-dl\"><div><dt>興味</dt><dd>着せ替え・香り・ファッション・インテリア</dd></div><div><dt>価値観</dt><dd>競争よりも、自分の好きな世界を育てること</dd></div><div><dt>利用場面</dt><dd>移動中や休憩中に無料体験。休日の予定を考えるときに体験内容を確認</dd></div><div><dt>達成したいこと</dt><dd>自分らしい世界をつくり、そのイメージを香りで楽しむ</dd></div><div><dt>判断に必要な情報</dt><dd>体験内容・所要時間・料金・持ち帰れるもの・予約手順</dd></div></dl></div></div><p class=\"notice\">人物・属性・発言・利用場面はすべて架空の設計仮説。実在顧客の調査結果や個人情報ではありません。主対象は20〜30代の関心層であり、人物Aが全利用者を代表するとは限りません。</p>"
+        },
+        {
+          "id": "persona-2",
+          "title": "ニーズと障壁を、画面の要件へ",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"ニーズから画面要件への対応表\"><table><caption>ニーズから画面要件への対応表</caption><thead><tr><th scope=\"col\">利用者のニーズ（仮説）</th><th scope=\"col\">迷い・障壁（仮説）</th><th scope=\"col\">設計での対応</th><th scope=\"col\">対応画面</th></tr></thead><tbody><tr><th scope=\"row\">自分の好みをすぐに試したい</th><td>登録や複雑な操作で始めにくい</td><td>登録不要。選択の結果をプレビューへ即時反映</td><td>MAKE / ROOM</td></tr><tr><th scope=\"row\">特別な香りのイメージを見つけたい</th><td>Web上では香りを試せない</td><td>簡易診断と仮の香料候補。実物は店頭で確認する案内</td><td>DIAGNOSIS</td></tr><tr><th scope=\"row\">予定に合う体験か判断したい</th><td>時間・料金・内容が不明だと決められない</td><td>45分は企画案、料金・容量は未定と明示。確定条件を装わない</td><td>WORKSHOP</td></tr><tr><th scope=\"row\">選んだものを失いたくない</th><td>画面を移ると選択を忘れそう</td><td>選択状態の保存と、体験紹介・確認画面への引き継ぎ</td><td>ROOM / WORKSHOP / BOOKING</td></tr><tr><th scope=\"row\">間違いなく予約操作を進めたい</th><td>いきなり確定しそうで不安</td><td>デモ表示、確認、選び直し、完了の3状態を用意</td><td>BOOKING</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "persona-3",
+          "title": "来店前の体験と、確かめる行動",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"利用者の考えと操作のジャーニー\"><table><caption>利用者の考えと操作のジャーニー</caption><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">考えていること（仮説）</th><th scope=\"col\">操作</th><th scope=\"col\">設計上の要点</th></tr></thead><tbody><tr><th scope=\"row\">発見</th><td>ちょっと作ってみたい</td><td>HOME → MAKE</td><td>最初のCTAを明確に。体験紹介への直行も可能</td></tr><tr><th scope=\"row\">愛着</th><td>この子の部屋も整えたい</td><td>MAKE → ROOM</td><td>選んだ外見を引き継ぎ、模様替えをすぐ反映</td></tr><tr><th scope=\"row\">興味</th><td>どんな香りが似合うだろう</td><td>ROOM → DIAGNOSIS</td><td>3問の診断と最大4つの香料候補。実物と同一とは約束しない</td></tr><tr><th scope=\"row\">理解</th><td>休日に参加できるだろうか</td><td>WORKSHOPで内容を確認</td><td>時間・料金の確定状況と体験の流れをまとめる</td></tr><tr><th scope=\"row\">行動</th><td>内容を確認して進みたい</td><td>BOOKINGで入力 → 確認 → 完了</td><td>個人情報不要のデモ。選び直しを用意</td></tr></tbody></table></div><p class=\"notice\">来店時・来店後の連携は企画段階です。今回は、デモ操作の完了と来店意欲の変化を確認します。</p>"
+        },
+        {
+          "id": "persona-4",
+          "title": "ユーザーテスト計画と、設計仮説の更新",
+          "html": "<p>対象者に近い協力者に「アバターをつくり、香りを選び、デモ予約を完了する」と伝え、案内なしで操作してもらいます。実査は未実施です。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"ペルソナ検証の観察項目\"><table><caption>ペルソナ検証の観察項目</caption><thead><tr><th scope=\"col\">確認すること</th><th scope=\"col\">質問・観察</th><th scope=\"col\">見直す設計</th></tr></thead><tbody><tr><th scope=\"row\">自分らしさと愛着</th><td>選んだ見た目・部屋に納得したか。その理由は何か</td><td>選択肢・プレビュー・操作の負担</td></tr><tr><th scope=\"row\">価値の理解</th><td>利用前後で調香への興味は変わったか</td><td>診断の説明・体験へのつなぎ方</td></tr><tr><th scope=\"row\">参加条件への適合</th><td>45分なら参加できるか。希望する時間・内容は何か</td><td>体験条件と説明の順序</td></tr><tr><th scope=\"row\">来店する理由</th><td>ほかの休日の過ごし方・香り体験と比べて選ぶ理由は何か</td><td>差別化と体験の見せ方</td></tr><tr><th scope=\"row\">予約操作</th><td>どこで迷ったか。確認・選び直し・完了まで進めたか</td><td>ボタン表記・情報の位置・入力エラー</td></tr></tbody></table></div><p class=\"fine\">根拠はKYARA企画書のターゲット・原因仮説と市場調査のSTP。具体的な人物像は今回の設計案です。結果が異なる場合は人物像・画面設計の両方を更新します。</p>"
+        }
+      ]
+    },
+    {
+      "folder": "sitemap",
+      "number": "04",
+      "title": "サイトマップ",
+      "lead": "提出資料の全体構造と、6画面の主導線・分岐・状態の引き継ぎを整理する。",
+      "sections": [
+        {
+          "id": "sitemap-1",
+          "title": "成果物を一つの入口へまとめる",
+          "html": "<div class=\"map-root\"><strong>成果物一覧</strong><code>index.html</code><p>企画・調査・人物像・設計・実装を順に確認する入口。</p></div><div class=\"map-branches\"><a class=\"map-node\" href=\"../proposal/index.html\"><strong>01 企画提案書</strong><code>proposal/index.html</code></a><a class=\"map-node\" href=\"../market-research/index.html\"><strong>02 マーケットリサーチ</strong><code>market-research/index.html</code></a><a class=\"map-node\" href=\"../persona/index.html\"><strong>03 ペルソナシート</strong><code>persona/index.html</code></a><a class=\"map-node\" href=\"../sitemap/index.html\"><strong>04 サイトマップ</strong><code>sitemap/index.html</code></a><a class=\"map-node\" href=\"../wireframe/index.html\"><strong>05 ワイヤーフレーム</strong><code>wireframe/index.html</code></a><a class=\"map-node\" href=\"../design-guideline/index.html\"><strong>06 デザインガイドライン</strong><code>design-guideline/index.html</code></a><a class=\"map-node\" href=\"../app/index.html\"><strong>07 フロントエンド</strong><code>app/index.html</code></a></div>"
+        },
+        {
+          "id": "sitemap-2",
+          "title": "主導線は、体験からデモ予約へ",
+          "html": "<ol class=\"flow\"><li><span>01</span><strong>HOME</strong><p><a href=\"../app/index.html#home\">世界観・体験の入口</a></p></li><li><span>02</span><strong>MAKE</strong><p><a href=\"../app/index.html#make\">外見を選択</a></p></li><li><span>03</span><strong>ROOM</strong><p><a href=\"../app/index.html#room\">壁・家具・小物</a></p></li><li><span>04</span><strong>DIAGNOSIS</strong><p><a href=\"../app/index.html#diagnosis\">診断・香料選択</a></p></li><li><span>05</span><strong>WORKSHOP</strong><p><a href=\"../app/index.html#workshop\">内容確認・ボトル</a></p></li><li><span>06</span><strong>BOOKING</strong><p><a href=\"../app/index.html#booking\">入力・確認・完了</a></p></li></ol><div class=\"grid\"><div class=\"card\"><h3>自由に移動できる入口</h3><p>共通ナビから5つの体験画面へ直接移動。ロゴはHOMEへ戻ります。HOMEからWORKSHOPへ直行でき、診断や作成は予約操作の必須条件ではありません。</p></div><div class=\"card\"><h3>部屋からの寄り道</h3><p>サンプルルームは同じ画面内の一時表示。「自分の部屋に戻る」で元に戻ります。特典演出は手動のデモで、来店認証は行いません。</p></div></div>"
+        },
+        {
+          "id": "sitemap-3",
+          "title": "URL・画面・保持する状態",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"実装6画面のURLと状態\"><table><caption>実装6画面のURLと状態</caption><thead><tr><th scope=\"col\">ハッシュ</th><th scope=\"col\">画面の役割</th><th scope=\"col\">次の操作</th><th scope=\"col\">保持・解除する状態</th></tr></thead><tbody><tr><th scope=\"row\">#home</th><td>サービス紹介</td><td>MAKE / WORKSHOP / 共通ナビ</td><td>保存済みアバターを表示</td></tr><tr><th scope=\"row\">#make</th><td>外見の選択</td><td>ROOMへ</td><td>髪型・髪色・肌・表情・衣装色・アクセサリー</td></tr><tr><th scope=\"row\">#room</th><td>模様替えと選択結果の確認</td><td>診断 / サンプル / 特典デモ</td><td>壁・家具色・小物・特典演出。サンプル訪問は保存しない</td></tr><tr><th scope=\"row\">#diagnosis</th><td>3問の診断・20香料から最大4つ</td><td>WORKSHOP / ROOM</td><td>結果の系統・香料候補を保持。回答自体は保存しない</td></tr><tr><th scope=\"row\">#workshop</th><td>体験の説明・選択メモ・ボトル</td><td>BOOKINGへ</td><td>診断・香料候補を引き継ぎ、ボトル形状を保持</td></tr><tr><th scope=\"row\">#booking</th><td>入力 → 確認 → デモ完了</td><td>ROOM / もう一度試す</td><td>日時・人数は画面内のみ。画面移動・再読込で確認状態を解除</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "sitemap-4",
+          "title": "予約画面の状態は、別ページに分けない",
+          "html": "<div class=\"state-flow\"><div><strong>入力</strong><p>日付・時刻・人数・デモへの同意</p></div><span aria-hidden=\"true\">→</span><div><strong>確認</strong><p>日時と選択メモを確認。選び直し可能</p></div><span aria-hidden=\"true\">→</span><div><strong>デモ完了</strong><p>実予約なし。ROOMへ／再試行</p></div></div><p class=\"notice\">確認画面から「選び直す」で入力へ戻ります。予約は送信・保存しません。確認・完了はすべて #booking 内の状態で、独立したURLや実予約完了ページはありません。</p>"
+        },
+        {
+          "id": "sitemap-5",
+          "title": "遷移の共通ルール",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"画面遷移と実装範囲の共通ルール\"><table><caption>画面遷移と実装範囲の共通ルール</caption><thead><tr><th scope=\"col\">操作・状況</th><th scope=\"col\">実装上の扱い</th></tr></thead><tbody><tr><th scope=\"row\">URLを直接開く</th><td>許可された6つのハッシュのみ表示。未知の値はHOMEへ</td></tr><tr><th scope=\"row\">ブラウザの戻る・進む</th><td>ハッシュに合わせて画面を切り替える</td></tr><tr><th scope=\"row\">保存内容の再読込</th><td>許可された選択肢だけを復元。保存不可なら画面内で体験を継続</td></tr><tr><th scope=\"row\">フッター</th><td>成果物一覧・体験紹介・保存データ初期化</td></tr><tr><th scope=\"row\">将来構想</th><td>実予約・決済・アカウント・端末間同期・多言語・CRMは今回のサイトマップ外</td></tr></tbody></table></div>"
+        }
+      ]
+    },
+    {
+      "folder": "wireframe",
+      "number": "05",
+      "title": "ワイヤーフレーム",
+      "lead": "6画面の情報の優先順位を、PCとスマートフォンの配置・操作状態として示す。",
+      "sections": [
+        {
+          "id": "wire-1",
+          "title": "PCでの情報配置",
+          "html": "<p>低精度の構造図です。色や素材を決める前に、情報の順序と操作の位置を確認します。図の箱は配置上の役割を示し、実際の入力部品数や高さとは異なります。</p><div class=\"wire-gallery\"><article class=\"wire-spec\"><header><p class=\"eyebrow\">HOME / #home</p><h3>好きから、香りへ。</h3></header><div class=\"wire-browser\"><div class=\"wire-chrome\" aria-hidden=\"true\">● ● ● <span>app/index.html#home</span></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA <span>MAKE　ROOM　診断　体験紹介　デモ予約</span></div><div class=\"wire-heading\">好きから、香りへ。</div><div class=\"wire-columns\"><div class=\"wire-panel\"><span>LEFT</span><strong>コピー・サービスの説明</strong><div class=\"wire-placeholder\" aria-hidden=\"true\"></div></div><div class=\"wire-panel\"><span>RIGHT</span><strong>アバターとボトルのビジュアル</strong><div class=\"wire-lines\" aria-hidden=\"true\"></div></div></div><div class=\"wire-details\">3つの体験ステップ／ROOMへの案内</div><div class=\"wire-action\">アバターをつくる</div><div class=\"wire-secondary\">香りづくりを知る</div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div><p class=\"fine\">無料体験を始める入口と、体験内容へ直行する入口を用意。</p><a href=\"../app/index.html#home\">対応する実装画面を見る →</a></article><article class=\"wire-spec\"><header><p class=\"eyebrow\">MAKE / #make</p><h3>好きな装いを、自由に。</h3></header><div class=\"wire-browser\"><div class=\"wire-chrome\" aria-hidden=\"true\">● ● ● <span>app/index.html#make</span></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA <span>MAKE　ROOM　診断　体験紹介　デモ予約</span></div><div class=\"wire-heading\">好きな装いを、自由に。</div><div class=\"wire-columns\"><div class=\"wire-panel\"><span>LEFT</span><strong>アバターのプレビュー</strong><div class=\"wire-placeholder\" aria-hidden=\"true\"></div></div><div class=\"wire-panel\"><span>RIGHT</span><strong>髪型・髪色・肌・表情・衣装色・アクセサリー</strong><div class=\"wire-lines\" aria-hidden=\"true\"></div></div></div><div class=\"wire-details\">選択を即時反映／保存状態を通知</div><div class=\"wire-action\">マイルームへ</div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div><p class=\"fine\">結果を見ながら選び、保存操作を別に要求しない。</p><a href=\"../app/index.html#make\">対応する実装画面を見る →</a></article><article class=\"wire-spec\"><header><p class=\"eyebrow\">ROOM / #room</p><h3>心ほどける、わたしの部屋。</h3></header><div class=\"wire-browser\"><div class=\"wire-chrome\" aria-hidden=\"true\">● ● ● <span>app/index.html#room</span></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA <span>MAKE　ROOM　診断　体験紹介　デモ予約</span></div><div class=\"wire-heading\">心ほどける、わたしの部屋。</div><div class=\"wire-columns\"><div class=\"wire-panel\"><span>LEFT</span><strong>部屋・アバター・香りの演出</strong><div class=\"wire-placeholder\" aria-hidden=\"true\"></div></div><div class=\"wire-panel\"><span>RIGHT</span><strong>壁・家具色・小物／サンプル訪問・戻る／特典デモ</strong><div class=\"wire-lines\" aria-hidden=\"true\"></div></div></div><div class=\"wire-details\">香りのイメージ・現在の表示状態</div><div class=\"wire-action\">香り診断へ</div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div><p class=\"fine\">愛着を育てる操作と香りを知る導線を同じ画面に置く。</p><a href=\"../app/index.html#room\">対応する実装画面を見る →</a></article><article class=\"wire-spec\"><header><p class=\"eyebrow\">DIAGNOSIS / #diagnosis</p><h3>好きな気分から、香りを探す。</h3></header><div class=\"wire-browser\"><div class=\"wire-chrome\" aria-hidden=\"true\">● ● ● <span>app/index.html#diagnosis</span></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA <span>MAKE　ROOM　診断　体験紹介　デモ予約</span></div><div class=\"wire-heading\">好きな気分から、香りを探す。</div><div class=\"wire-columns stacked\"><div class=\"wire-panel\"><span>01</span><strong>3問・各6択の診断フォーム</strong><div class=\"wire-placeholder\" aria-hidden=\"true\"></div></div><div class=\"wire-panel\"><span>02</span><strong>結果の系統と説明／20香料から最大4つ</strong><div class=\"wire-lines\" aria-hidden=\"true\"></div></div></div><div class=\"wire-details\">診断結果 → 香料候補の選択数・上限案内</div><div class=\"wire-action\">香りづくり体験へ</div><div class=\"wire-secondary\">部屋に戻る</div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div><p class=\"fine\">実装は縦方向の情報配置。結果と香料選択を診断画面内にまとめる。</p><a href=\"../app/index.html#diagnosis\">対応する実装画面を見る →</a></article><article class=\"wire-spec\"><header><p class=\"eyebrow\">WORKSHOP / #workshop</p><h3>この子のための、ひとつの香り。</h3></header><div class=\"wire-browser\"><div class=\"wire-chrome\" aria-hidden=\"true\">● ● ● <span>app/index.html#workshop</span></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA <span>MAKE　ROOM　診断　体験紹介　デモ予約</span></div><div class=\"wire-heading\">この子のための、ひとつの香り。</div><div class=\"wire-columns\"><div class=\"wire-panel\"><span>LEFT</span><strong>体験時間・内容・容量・料金の確定状況</strong><div class=\"wire-placeholder\" aria-hidden=\"true\"></div></div><div class=\"wire-panel\"><span>RIGHT</span><strong>診断と香料候補のメモ／ボトル選択</strong><div class=\"wire-lines\" aria-hidden=\"true\"></div></div></div><div class=\"wire-details\">実物を確かめる → 組み合わせる → 持ち帰る（企画案）</div><div class=\"wire-action\">デモ予約へ</div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div><p class=\"fine\">参加判断に必要な条件を先に示し、選んだイメージを引き継ぐ。</p><a href=\"../app/index.html#workshop\">対応する実装画面を見る →</a></article><article class=\"wire-spec\"><header><p class=\"eyebrow\">BOOKING / #booking</p><h3>香りづくりのデモ予約。</h3></header><div class=\"wire-browser\"><div class=\"wire-chrome\" aria-hidden=\"true\">● ● ● <span>app/index.html#booking</span></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA <span>MAKE　ROOM　診断　体験紹介　デモ予約</span></div><div class=\"wire-heading\">香りづくりのデモ予約。</div><div class=\"wire-columns stacked\"><div class=\"wire-panel\"><span>01</span><strong>日付・開始時刻・人数・同意</strong><div class=\"wire-placeholder\" aria-hidden=\"true\"></div></div><div class=\"wire-panel\"><span>02</span><strong>確認 → 選び直し／デモ完了</strong><div class=\"wire-lines\" aria-hidden=\"true\"></div></div></div><div class=\"wire-details\">デモ専用／個人情報の入力欄なし</div><div class=\"wire-action\">デモの内容を確認する</div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div><p class=\"fine\">入力と確認・完了は同時表示しない。状態に応じて切り替える。</p><a href=\"../app/index.html#booking\">対応する実装画面を見る →</a></article></div>"
+        },
+        {
+          "id": "wire-2",
+          "title": "スマートフォンでは縦に読む",
+          "html": "<p>800px以下で2列を1列へ。プレビューの後に操作を置き、420px以下ではナビゲーションを折り返します。下図は各画面の表示順です。</p><div class=\"phone-gallery\"><article class=\"phone-spec\"><p class=\"eyebrow\">HOME / #home</p><div class=\"wire-phone\"><div class=\"phone-notch\" aria-hidden=\"true\"></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA<br><small>共通ナビは折り返し</small></div><div class=\"phone-block\"><span>01</span><strong>世界観・説明</strong></div><div class=\"phone-block\"><span>02</span><strong>MAKEと体験紹介のCTA</strong></div><div class=\"phone-block\"><span>03</span><strong>アバターのビジュアル</strong></div><div class=\"phone-block\"><span>04</span><strong>体験の3ステップ・ROOMへの案内</strong></div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div></article><article class=\"phone-spec\"><p class=\"eyebrow\">MAKE / #make</p><div class=\"wire-phone\"><div class=\"phone-notch\" aria-hidden=\"true\"></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA<br><small>共通ナビは折り返し</small></div><div class=\"phone-block\"><span>01</span><strong>見出しと操作の説明</strong></div><div class=\"phone-block\"><span>02</span><strong>アバターのプレビュー</strong></div><div class=\"phone-block\"><span>03</span><strong>6種類の選択グループ</strong></div><div class=\"phone-block\"><span>04</span><strong>ROOMへのCTA</strong></div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div></article><article class=\"phone-spec\"><p class=\"eyebrow\">ROOM / #room</p><div class=\"wire-phone\"><div class=\"phone-notch\" aria-hidden=\"true\"></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA<br><small>共通ナビは折り返し</small></div><div class=\"phone-block\"><span>01</span><strong>見出しと操作の説明</strong></div><div class=\"phone-block\"><span>02</span><strong>部屋のプレビュー</strong></div><div class=\"phone-block\"><span>03</span><strong>模様替え・サンプル・特典の操作</strong></div><div class=\"phone-block\"><span>04</span><strong>診断へのCTA</strong></div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div></article><article class=\"phone-spec\"><p class=\"eyebrow\">DIAGNOSIS / #diagnosis</p><div class=\"wire-phone\"><div class=\"phone-notch\" aria-hidden=\"true\"></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA<br><small>共通ナビは折り返し</small></div><div class=\"phone-block\"><span>01</span><strong>娯楽用診断の説明</strong></div><div class=\"phone-block\"><span>02</span><strong>3問・各6択の質問と実行ボタン</strong></div><div class=\"phone-block\"><span>03</span><strong>系統とイメージ説明</strong></div><div class=\"phone-block\"><span>04</span><strong>仮の香料候補20種類・最大4つ</strong></div><div class=\"phone-block\"><span>05</span><strong>体験紹介／ROOMへのCTA</strong></div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div></article><article class=\"phone-spec\"><p class=\"eyebrow\">WORKSHOP / #workshop</p><div class=\"wire-phone\"><div class=\"phone-notch\" aria-hidden=\"true\"></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA<br><small>共通ナビは折り返し</small></div><div class=\"phone-block\"><span>01</span><strong>体験の概要</strong></div><div class=\"phone-block\"><span>02</span><strong>時間・内容・料金未定の一覧</strong></div><div class=\"phone-block\"><span>03</span><strong>選択メモ・ボトル選択</strong></div><div class=\"phone-block\"><span>04</span><strong>体験の3ステップ</strong></div><div class=\"phone-block\"><span>05</span><strong>デモ予約へのCTA</strong></div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div></article><article class=\"phone-spec\"><p class=\"eyebrow\">BOOKING / #booking</p><div class=\"wire-phone\"><div class=\"phone-notch\" aria-hidden=\"true\"></div><div class=\"wire-band\">架空サイト・制作実習作品</div><div class=\"wire-nav\">KYARA<br><small>共通ナビは折り返し</small></div><div class=\"phone-block\"><span>01</span><strong>デモと個人情報不要の案内</strong></div><div class=\"phone-block\"><span>02</span><strong>日付・開始時刻・人数・同意</strong></div><div class=\"phone-block\"><span>03</span><strong>選択メモを含む確認</strong></div><div class=\"phone-block\"><span>04</span><strong>選び直す／デモを完了する</strong></div><div class=\"phone-block\"><span>05</span><strong>ROOMへ／もう一度試す</strong></div><div class=\"wire-footer\">架空サイト表示・資料一覧・初期化</div></div></article></div>"
+        },
+        {
+          "id": "wire-3",
+          "title": "予約の入力・確認・完了",
+          "html": "<div class=\"state-flow\"><div><strong>入力</strong><p>日付は今日から90日後まで。開始時刻・人数を選び、デモに同意する。</p></div><span aria-hidden=\"true\">→</span><div><strong>確認</strong><p>日時・人数・香り・香料・ボトルを表示。「選び直す」で入力へ戻る。</p></div><span aria-hidden=\"true\">→</span><div><strong>デモ完了</strong><p>実予約が成立していないことを表示。ROOMへ戻るか再試行する。</p></div></div><p class=\"notice\">BOOKINGの各状態は同じURL内で切り替えます。実際の開催日や空席とは関係がなく、入力内容の送信・永続保存は行いません。</p>"
+        },
+        {
+          "id": "wire-4",
+          "title": "操作・状態・エラーへの配慮",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"画面状態とアクセシビリティの仕様\"><table><caption>画面状態とアクセシビリティの仕様</caption><thead><tr><th scope=\"col\">状況</th><th scope=\"col\">表示と挙動</th><th scope=\"col\">確認すること</th></tr></thead><tbody><tr><th scope=\"row\">選択中</th><td>選択ボタンを深緑＋白文字、aria-pressedを更新</td><td>クリックとキーボードで選択結果が分かる</td></tr><tr><th scope=\"row\">保存できない</th><td>保存不可をライブ領域で通知し、画面内の体験は継続</td><td>保存エラーで操作不能にならない</td></tr><tr><th scope=\"row\">香料を5つ選ぼうとする</th><td>4つの上限を通知。選択済みの候補は解除できる</td><td>現在数と解除方法が分かる</td></tr><tr><th scope=\"row\">必須入力がない</th><td>HTMLの入力検証で先へ進ませない</td><td>診断の回答、予約の日付・時刻・同意を確認</td></tr><tr><th scope=\"row\">予約内容を修正</th><td>確認から入力へ戻り、選び直す</td><td>確認・完了を二重に表示しない</td></tr><tr><th scope=\"row\">キーボード</th><td>スキップリンク・見えるフォーカス・fieldset/legend</td><td>主要CTAへ到達し、確認画面の見出しに移動できる</td></tr><tr><th scope=\"row\">動きを減らす設定</th><td>prefers-reduced-motionに対応</td><td>演出が情報の理解を妨げない</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "wire-5",
+          "title": "実装との対応範囲",
+          "html": "<p>上部とフッターの架空サイト表示、主要ボタン48px以上、選択ボタン44px以上を共通ルールにします。PCの2列はHOME・MAKE・ROOM・WORKSHOPが対象。診断と予約は縦方向のフォームです。</p><p class=\"fine\">正式な料金・香料・容量、実予約、来店認証、決済は本番検討事項です。ユーザーテストと実機確認の結果は未取得のため、検証済みの成果としては扱いません。</p>"
+        }
+      ]
+    },
+    {
+      "folder": "design-guideline",
+      "number": "06",
+      "title": "デザインガイドライン",
+      "lead": "自己表現の楽しさを、穏やかな色・明確な操作・読みやすい余白で支える。",
+      "sections": [
+        {
+          "id": "design-1",
+          "title": "ブランドの判断軸",
+          "html": "<p class=\"key\">上品に、親しみやすく。<br>好きな世界を育てる。</p><div class=\"grid three\"><article class=\"card\"><h3>穏やか</h3><p>紙色と深い緑を基調にし、アバターと部屋を主役にする。派手な競争・ランキング表現は加えない。</p></article><article class=\"card\"><h3>選びやすい</h3><p>選択直後に結果を見せる。次の操作を言葉で示し、保存を意識しなくても体験を続けられる。</p></article><article class=\"card\"><h3>誤解させない</h3><p>架空サイト・デモ予約・未定条件を明示。診断で本物の香りや適合を保証しない。</p></article></div><p class=\"notice\">HTML制作資料は白黒グレー、アプリは独立したブランド配色。Figma企画書はアプリの深緑・紙色を用いたプレゼンテーション表現です。</p>"
+        },
+        {
+          "id": "design-2",
+          "title": "基本色と役割",
+          "html": "<div class=\"swatches\"><div><div class=\"swatch\" style=\"--swatch:#FAF7F2\" aria-hidden=\"true\"></div><strong>#FAF7F2</strong><p class=\"fine\">背景 / --paper</p></div><div><div class=\"swatch\" style=\"--swatch:#303B35\" aria-hidden=\"true\"></div><strong>#303B35</strong><p class=\"fine\">本文 / --ink</p></div><div><div class=\"swatch\" style=\"--swatch:#626C64\" aria-hidden=\"true\"></div><strong>#626C64</strong><p class=\"fine\">補足 / --muted</p></div><div><div class=\"swatch\" style=\"--swatch:#3F5748\" aria-hidden=\"true\"></div><strong>#3F5748</strong><p class=\"fine\">操作 / --accent</p></div><div><div class=\"swatch\" style=\"--swatch:#D6D9CF\" aria-hidden=\"true\"></div><strong>#D6D9CF</strong><p class=\"fine\">境界 / --line</p></div><div><div class=\"swatch\" style=\"--swatch:#E9D6CF\" aria-hidden=\"true\"></div><strong>#E9D6CF</strong><p class=\"fine\">ローズ / --rose</p></div><div><div class=\"swatch\" style=\"--swatch:#AE8C55\" aria-hidden=\"true\"></div><strong>#AE8C55</strong><p class=\"fine\">装飾 / --gold</p></div><div><div class=\"swatch\" style=\"--swatch:#E9ECE4\" aria-hidden=\"true\"></div><strong>#E9ECE4</strong><p class=\"fine\">案内帯 / 補足背景</p></div></div><p class=\"notice\">本文は濃色で表示。ローズ・ゴールド・香りの補助色は装飾や背景に使い、細かい文字の色や状態判別の唯一の手掛かりにはしません。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"診断6系統の補助色\"><table><caption>診断6系統の補助色</caption><thead><tr><th scope=\"col\">香りの系統</th><th scope=\"col\">補助色</th><th scope=\"col\">伝えたいイメージ</th></tr></thead><tbody><tr><th scope=\"row\">フローラル</th><td>#E1C5CE</td><td>華やか・優雅</td></tr><tr><th scope=\"row\">シトラス</th><td>#DDCE8C</td><td>明るい・爽やか</td></tr><tr><th scope=\"row\">ウッディ</th><td>#AAB59A</td><td>穏やか・自然体</td></tr><tr><th scope=\"row\">アクア</th><td>#AECBD0</td><td>透明感・清涼感</td></tr><tr><th scope=\"row\">オリエンタル</th><td>#B5A6BD</td><td>神秘的・個性的</td></tr><tr><th scope=\"row\">グルマン</th><td>#CFB298</td><td>甘い・温かい</td></tr></tbody></table></div><p class=\"fine\">香りの色はROOMの特典演出に使用。診断結果は系統名と説明で伝え、外見の選択を制限しません。</p>"
+        },
+        {
+          "id": "design-3",
+          "title": "書体と余白",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"書体・寸法の実装ルール\"><table><caption>書体・寸法の実装ルール</caption><thead><tr><th scope=\"col\">対象</th><th scope=\"col\">実装のルール</th></tr></thead><tbody><tr><th scope=\"row\">見出し</th><td>Yu Mincho / Hiragino Mincho ProN / Georgia / serif。HOMEのH1は約35〜64px、各体験画面は約32〜48px。</td></tr><tr><th scope=\"row\">本文</th><td>Helvetica Neue / Arial / Yu Gothic / Meiryo / sans-serif。16px・行高1.85を基準にする。補足は12〜14px。</td></tr><tr><th scope=\"row\">画面幅</th><td>アプリの内容幅は最大1200px。左右40px、800px以下22px、420px以下16px。</td></tr><tr><th scope=\"row\">余白</th><td>主セクション上下52px。選択肢間8px、カード間22px、主要要素間12〜28pxを基準にする。</td></tr><tr><th scope=\"row\">角丸</th><td>基本6px。ビジュアルのアーチ形など、世界観を表す箇所のみ個別形状を使用。</td></tr><tr><th scope=\"row\">Figma企画書</th><td>本文Noto Sans JP。プレゼン用の大きさ・配置を使用し、Webのフォント指定とは区別。</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "design-4",
+          "title": "操作部品の見本と状態",
+          "html": "<div class=\"grid\"><article class=\"card\"><h3>主操作・副操作</h3><div class=\"component-demo\"><span class=\"sample-button primary\">次へ進む</span><span class=\"sample-button secondary\">選び直す</span><span class=\"sample-button unavailable\">利用不可</span></div><p>主操作は深緑＋白文字。副操作は枠線。主要ボタンは高さ48px以上で、操作結果を言葉にします。</p></article><article class=\"card\"><h3>選択・フォーカス</h3><div class=\"component-demo\"><span class=\"sample-choice\">未選択</span><span class=\"sample-choice chosen\">選択中</span><span class=\"sample-choice focused\">フォーカス</span></div><p>選択肢は44px以上。選択状態とキーボードのフォーカスを分け、aria-pressedでも状態を伝えます。</p></article></div><p class=\"fine\">上の見本は静的な表示例です。実際の操作はアプリで確認できます。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"操作部品と状態のルール\"><table><caption>操作部品と状態のルール</caption><thead><tr><th scope=\"col\">部品・状態</th><th scope=\"col\">共通ルール</th></tr></thead><tbody><tr><th scope=\"row\">入力</th><td>常時表示のラベル、fieldset/legend、必須条件を設定。日付・選択・同意のみ。</td></tr><tr><th scope=\"row\">通知</th><td>保存成功・保存不可・香料上限をライブ領域で通知。色だけで知らせない。</td></tr><tr><th scope=\"row\">フォーカス</th><td>3pxの枠で可視化。本文スキップと確認画面へのフォーカス移動を用意。</td></tr><tr><th scope=\"row\">動き</th><td>HOMEアバターの短いフェードのみ。動きを減らす設定を尊重。</td></tr><tr><th scope=\"row\">デモ予約</th><td>入力・確認・完了を切り替え、選び直し可能。個人情報・実予約・決済を扱わない。</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "design-5",
+          "title": "言葉・素材・実装の統一",
+          "html": "<div class=\"grid\"><article class=\"card\"><h3>使う言葉</h3><ul><li>予約の操作は必ず「デモ予約」</li><li>診断は「香りのイメージ」「娯楽用の簡易診断」</li><li>正式条件がないものは「企画案」「未定」</li><li>確認前は「内容を確認する」、完了時は実予約なしを明記</li></ul></article><article class=\"card\"><h3>素材の方針</h3><p>アバターは本作のSVG、部屋・家具・ボトルはCSS。第三者の写真・ロゴ・画像素材は追加しません。外部フォントや外部APIに依存しない静的サイトです。</p></article></div><p class=\"fine\">アプリの実装元：app/style.css・app/app.js。HTML制作資料の共通スタイル：assets/documents.css。変更時はサイトマップ・ワイヤーフレーム・本書を合わせて更新します。</p>"
+        }
+      ]
+    },
+    {
+      "folder": "market-research",
+      "number": "02",
+      "title": "マーケットリサーチ",
+      "lead": "調査で確かめた事実と、これから検証する仮説を分け、KYARAの設計判断につなげる。",
+      "sections": [
+        {
+          "id": "research-1",
+          "title": "3C分析：接点と来店理由を設計する",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"3Cから導く設計上の示唆\"><table><caption>3Cから導く設計上の示唆</caption><thead><tr><th scope=\"col\">視点</th><th scope=\"col\">確認したこと・課題設定</th><th scope=\"col\">KYARAへの示唆（設計上の解釈）</th></tr></thead><tbody><tr><th scope=\"row\">Customer / 顧客</th><td>主対象は20〜30代の自己表現・香り・空間づくりに関心のある層という企画仮説。ニーズの実査は未実施。</td><td>最初に無料で試せる体験と、参加判断に必要な情報を用意する。</td></tr><tr><th scope=\"row\">Company / 自社設定</th><td>学校の課題はWS予約数の低迷と新しいWeb導線。香りづくりの店舗体験を持つという課題設定。内部実績は非掲載。</td><td>Webで香りを再現するのではなく、実物を確かめたくなる導線を設計する。</td></tr><tr><th scope=\"row\">Competitor / 競合</th><td>調香体験、着せ替え・空間づくり、体験検索を分けて公式サイトを観察。詳細は競合比較を参照。</td><td>自己表現の楽しさと、店舗での調香の価値を一つの体験にまとめる仮説を検証する。</td></tr></tbody></table></div><div class=\"grid\"><article class=\"card\"><p class=\"eyebrow\">VERIFIED / 2025</p><p class=\"stat-number\">4,287<span>万人</span></p><h3>台東区の年間観光客数</h3><p>台東区の観光統計に基づく推計。浅草だけの人数、店舗の来客数、WSの需要ではありません。</p><p class=\"fine\"><a href=\"https://www.city.taito.lg.jp/bunka_kanko/anzentaisaku/keikaku/newvision/R8sakuteikeika.files/3-06_shiryou6.pdf#page=10\">台東区「観光振興ビジョン 中間のまとめ（案）」冊子8頁</a></p></article><article class=\"card\"><p class=\"eyebrow\">VERIFIED / 2026</p><p class=\"stat-number\">6.5<span>%</span></p><h3>デジタル空間でのアバター作成経験</h3><p>博報堂生活総研「生活定点」の全体値。特定年代の利用率やKYARAへの需要を示す値ではありません。</p><p class=\"fine\"><a href=\"https://seikatsusoken.jp/teiten/answer/1137.html\">生活定点 No.1137・2026年調査</a></p></article></div><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"台東区全体の観光統計・年次比較\"><table><caption>台東区全体の観光統計・年次比較</caption><thead><tr><th scope=\"col\">台東区の指標</th><th scope=\"col\">2024年</th><th scope=\"col\">2025年</th></tr></thead><tbody><tr><th scope=\"row\">年間観光客数</th><td>4,121万人</td><td>4,287万人</td></tr><tr><th scope=\"row\">うち外国人観光客数</th><td>640万人</td><td>749万人</td></tr><tr><th scope=\"row\">年間観光消費額</th><td>4,058億円</td><td>5,249億円</td></tr></tbody></table></div><p class=\"fine\">出典：<a href=\"https://www.city.taito.lg.jp/bunka_kanko/anzentaisaku/keikaku/newvision/R8sakuteikeika.files/3-06_shiryou6.pdf#page=10\">台東区の同資料・冊子8・9・11頁</a>。原資料にあった市場規模292〜430億円と成長率、2024年の年代別アバター率は今回の公開版では使用しません。店舗予約数との因果関係も未検証です。</p>"
+        },
+        {
+          "id": "research-2",
+          "title": "SWOT分析と、優先する打ち手",
+          "html": "<div class=\"grid\"><article class=\"card\"><p class=\"eyebrow\">S / 課題設定に基づく強み</p><h3>実物の香りづくり体験</h3><ul><li>調香・ものづくりという店舗体験</li><li>浅草に出かける目的としての提案余地</li></ul></article><article class=\"card\"><p class=\"eyebrow\">W / 課題と制約</p><h3>Webだけでは香りを確かめられない</h3><ul><li>予約数の低迷は学校の課題設定</li><li>実際の離脱箇所・原因は未特定</li></ul></article><article class=\"card\"><p class=\"eyebrow\">O / 機会の仮説</p><h3>自己表現からの新しい接点</h3><ul><li>着せ替え・部屋づくりを入口にする</li><li>旅や休日の計画時に体験候補へ入る</li></ul></article><article class=\"card\"><p class=\"eyebrow\">T / 脅威の仮説</p><h3>ほかの体験・無料サービスとの比較</h3><ul><li>来店の理由が伝わらないと予約につながらない</li><li>遊ぶだけで終わる可能性もある</li></ul></article></div><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"クロスSWOTと検証の対応\"><table><caption>クロスSWOTと検証の対応</caption><thead><tr><th scope=\"col\">組み合わせ</th><th scope=\"col\">施策案</th><th scope=\"col\">確かめること</th></tr></thead><tbody><tr><th scope=\"row\">SO</th><td>アバターの自己表現と実物の調香をつなぐ</td><td>利用前後で調香への興味が変わるか</td></tr><tr><th scope=\"row\">WO</th><td>無料体験から体験紹介へ進む導線</td><td>想定層に届いたか、紹介画面へ移れたか</td></tr><tr><th scope=\"row\">ST</th><td>店舗でつくれる価値と持ち帰れるものを説明</td><td>他の体験と比べて選ぶ理由があるか</td></tr><tr><th scope=\"row\">WT</th><td>料金・時間・内容を明確にして判断を助ける</td><td>条件に納得できるか。今回の料金は未定</td></tr></tbody></table></div><p class=\"notice\">SO・WOを起点に試作します。無料体験だけで集客できるとは断定せず、流入元と体験後の行動を分けて検証します。</p>"
+        },
+        {
+          "id": "research-3",
+          "title": "STP分析：主対象と立ち位置を絞る",
+          "html": "<ol class=\"flow\"><li><span>01</span><strong>Segmentation</strong><p>興味：香り・着せ替え・空間づくり。利用目的：趣味・休日の体験・観光・ギフト。</p></li><li><span>02</span><strong>Targeting</strong><p>主対象：20〜30代の関心層。補助的な対象：ものづくりに関心のある観光客・既存顧客。</p></li><li><span>03</span><strong>Positioning</strong><p>デジタル上で自分らしさを育て、店舗でそのイメージを香りにする体験を目指す。</p></li></ol><div class=\"position-grid\" role=\"img\" aria-label=\"仮説上のポジショニング。縦軸は実物のものづくり体験、横軸はデジタル上の自己表現。右上がKYARAの企画。\"><div>実物の体験：高<br><strong>調香体験サービス</strong></div><div class=\"position-focus\">実物の体験：高<br><strong>KYARA（企画）</strong></div><div>実物の体験：低<br><strong>一般的な商品閲覧</strong></div><div>実物の体験：低<br><strong>着せ替え・空間づくり</strong></div></div><p class=\"fine\">左：デジタル上の自己表現が少ない／右：多い。分類は設計上の仮説で、サービスの優劣や実測値ではありません。20〜30代の選定を、アバター経験率6.5%だけで正当化しません。</p>"
+        },
+        {
+          "id": "research-4",
+          "title": "4P・4C分析：施策と利用者の価値を対応させる",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"4Pと4C・実装範囲の対応\"><table><caption>4Pと4C・実装範囲の対応</caption><thead><tr><th scope=\"col\">4P / 提供側</th><th scope=\"col\">施策案</th><th scope=\"col\">4C / 利用者側</th><th scope=\"col\">今回の扱い</th></tr></thead><tbody><tr><th scope=\"row\">Product / 商品</th><td>MAKE・ROOM・診断・香りづくり体験</td><td>Customer Value：自分らしさと特別な体験</td><td>6画面の静的プロトタイプ。実物の調香は企画案。</td></tr><tr><th scope=\"row\">Price / 価格</th><td>基本のデジタル体験を無料で始める</td><td>Cost：試しやすく、条件を見て判断できる</td><td>追加課金・還元は未実装。WS料金・容量は未定。</td></tr><tr><th scope=\"row\">Place / 場所</th><td>ブラウザで体験し、店舗への関心を育てる</td><td>Convenience：インストール不要・短い操作</td><td>実予約・決済・来店認証は扱わない。多言語は将来。</td></tr><tr><th scope=\"row\">Promotion / 接点</th><td>SNS・店頭案内等からの入口を検討</td><td>Communication：興味と体験後の接点</td><td>集客施策は計画。計測・CRM・外部送信は未実装。</td></tr></tbody></table></div>"
+        },
+        {
+          "id": "research-5",
+          "title": "競合サイト分析：観察した導線を設計に生かす",
+          "html": "<p class=\"notice\">公式サイトの閲覧日：2026年12月8日。料金・優劣・予約完了率の比較は行いません。実際の申し込み、登録、購入、画像の転載も行っていません。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"公式サイトで観察した競合の入口と示唆\"><table><caption>公式サイトで観察した競合の入口と示唆</caption><thead><tr><th scope=\"col\">対象・公式出典</th><th scope=\"col\">確認した表示・入口</th><th scope=\"col\">KYARAへの示唆（解釈）</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"https://www.theflavordesign.com/diy/\">THE FLAVOR DESIGN</a><br><span class=\"fine\">直接競合／一部確認</span></th><td>香りの制作紹介、商品カテゴリ・店舗一覧へのナビゲーションを確認。制作手順の本文全体は今回照合していない。</td><td>体験紹介と店舗の選択を分かりやすくつなぐ。</td></tr><tr><th scope=\"row\"><a href=\"https://kaoribarfinca.jp/qa/\">FINCA</a><br><span class=\"fine\">直接競合／一部確認</span></th><td>Q&amp;Aページから来店予約・カウンセリング香水・調合体験へのリンクを確認。</td><td>体験前の疑問を解消できる条件説明を用意する。</td></tr><tr><th scope=\"row\"><a href=\"https://myonlyfragrance.com/\">MY ONLY FRAGRANCE</a><br><span class=\"fine\">直接競合／確認済み</span></th><td>香り選びから完成までの説明、店舗別のLINE予約への入口を確認。</td><td>完成するものと体験手順を先に伝え、次の操作を明確にする。</td></tr><tr><th scope=\"row\"><a href=\"https://pokecolo.jp/\">ポケコロ</a><br><span class=\"fine\">間接競合／確認済み</span></th><td>着せ替え・ペットのお世話・交流の紹介、アプリ案内を確認。</td><td>アバターを身近な存在として楽しむ入口を参考にする。</td></tr><tr><th scope=\"row\"><a href=\"https://web.zepeto.me/en\">ZEPETO</a><br><span class=\"fine\">間接競合／再照合未完了</span></th><td>原資料の参考対象。今回は公式ページの本文を取得できず、現行機能は未照合。</td><td>本資料では機能や課金の比較根拠に使用しない。</td></tr><tr><th scope=\"row\"><a href=\"https://livly.com/\">リヴリーアイランド</a><br><span class=\"fine\">間接競合／確認済み</span></th><td>お世話体験への入口、ホムの着せ替え・島の飾り付けの紹介を確認。</td><td>長い説明の前に体験を試す入口と、空間への愛着を参考にする。</td></tr><tr><th scope=\"row\"><a href=\"https://www.jalan.net/activity/\">じゃらん 遊び・体験</a><br><span class=\"fine\">予約導線の参考／確認済み</span></th><td>日付・条件・エリア・キーワードから探す入口を確認。</td><td>参加条件と操作の順序を見える位置にまとめる。</td></tr></tbody></table></div><p class=\"fine\">上記は公開ページの観察であり、サービス内部や予約完了までの操作検証ではありません。競合の利用負担・継続率・収益性は断定しません。</p>"
+        },
+        {
+          "id": "research-6",
+          "title": "調査の結論と、まだ確かめること",
+          "html": "<p class=\"key\">無料で始められることと、<br>来店する理由をセットで設計する。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"市場調査から導く設計判断と未確認事項\"><table><caption>市場調査から導く設計判断と未確認事項</caption><thead><tr><th scope=\"col\">企画への判断</th><th scope=\"col\">根拠の種類</th><th scope=\"col\">次の確認</th></tr></thead><tbody><tr><th scope=\"row\">MAKE・ROOMを体験の入口にする</th><td>ターゲットと体験価値の仮説</td><td>想定層への到達、作成意向、操作完了</td></tr><tr><th scope=\"row\">香りはWebで再現せず、イメージを伝える</th><td>表現上の制約と企画方針</td><td>診断の説明が実物保証と誤解されないか</td></tr><tr><th scope=\"row\">参加条件と選択メモをまとめる</th><td>競合導線の観察と操作上の仮説</td><td>時間・料金等の理解、参加可能性、予約操作の迷い</td></tr><tr><th scope=\"row\">大きな市場・観光数値を予約件数へ直結させない</th><td>集計対象と測定指標の違い</td><td>予約画面への遷移率、確定率、原価を別に計測</td></tr></tbody></table></div><p class=\"fine\">原資料の数値・図表は変更していません。照合できなかった市場規模と年代別数値は公開図表に再掲載せず、調査の仮説と一次資料の確認範囲を区別しました。</p>"
+        }
+      ]
+    },
+    {
+      "folder": "",
+      "number": "00",
+      "title": "好きな存在から、香りづくりの体験へ。",
+      "lead": "KYARA｜あなただけの存在に、唯一の香りを。ワークショップ予約促進に向けた、体験型Webサービスの企画・設計・実装。",
+      "sections": [
+        {
+          "id": "deliverables",
+          "number": "01—07",
+          "title": "制作成果物",
+          "html": "<div class=\"actions\"><a class=\"button\" href=\"./app/index.html\">KYARAを体験する ↗</a><a class=\"button secondary\" href=\"./proposal/index.html\">企画提案書を見る</a></div><div class=\"grid deliverable-cards\"><article class=\"card\"><span class=\"index\">01</span><h3>企画提案書</h3><p>Figma8枚を完成。課題・仮説・施策・検証・費用・試算を一つにつなぐ。</p><a href=\"./proposal/index.html\">企画提案書を見る →</a></article><article class=\"card\"><span class=\"index\">02</span><h3>マーケットリサーチ</h3><p>3C・SWOT・STP・4P/4C・競合比較。一次資料と設計仮説を区別する。</p><a href=\"./market-research/index.html\">マーケットリサーチを見る →</a></article><article class=\"card\"><span class=\"index\">03</span><h3>ペルソナシート</h3><p>利用場面・ニーズ・迷いを、画面要件とテストの問いへつなげる。</p><a href=\"./persona/index.html\">ペルソナシートを見る →</a></article><article class=\"card\"><span class=\"index\">04</span><h3>サイトマップ</h3><p>6画面と分岐・予約の状態変化・選択の引き継ぎを整理する。</p><a href=\"./sitemap/index.html\">サイトマップを見る →</a></article><article class=\"card\"><span class=\"index\">05</span><h3>ワイヤーフレーム</h3><p>PC・スマートフォン各6画面と、予約の入力・確認・完了を図解する。</p><a href=\"./wireframe/index.html\">ワイヤーフレームを見る →</a></article><article class=\"card\"><span class=\"index\">06</span><h3>デザインガイドライン</h3><p>ブランド・色・書体・余白・部品・表現と実装の共通ルール。</p><a href=\"./design-guideline/index.html\">デザインガイドラインを見る →</a></article><article class=\"card\"><span class=\"index\">07</span><h3>フロントエンド</h3><p>アバター作成から香り選び・デモ予約まで操作できる静的サイト。</p><a href=\"./app/index.html\">フロントエンドを見る →</a></article></div>"
+        },
+        {
+          "id": "review",
+          "number": "REVIEW",
+          "title": "3分で確認する体験の流れ",
+          "html": "<ol class=\"review-list\"><li><strong>自分らしさを選ぶ</strong><p>MAKEで見た目を選び、ROOMで壁・家具色・小物を変える。</p></li><li><strong>香りのイメージを見つける</strong><p>3問の診断と香料候補を選び、体験紹介・ボトルへ引き継ぐ。</p></li><li><strong>デモ予約を試す</strong><p>日付・時刻・人数・同意を選び、確認・選び直し・デモ完了まで進める。</p></li></ol><p class=\"notice\">操作はすべてデモです。実際の予約・決済・店舗への送信はありません。氏名・メール・電話番号の入力は不要です。</p>"
+        },
+        {
+          "id": "status",
+          "number": "STATUS",
+          "title": "提出前に確認すること",
+          "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"提出物の状態と本人確認\"><table><caption>提出物の状態と本人確認</caption><thead><tr><th scope=\"col\">提出項目</th><th scope=\"col\">現在の状態・最終確認</th></tr></thead><tbody><tr><th scope=\"row\">企画・設計資料</th><td>本一覧から6資料を閲覧可能。仮説・企画案・実装済み機能を区別。</td></tr><tr><th scope=\"row\">Figma企画書</th><td>8枚の作成と整合性修正は完了。提出前に本人が内容と閲覧権限を確認。</td></tr><tr><th scope=\"row\">GitHubリポジトリ</th><td><a href=\"https://github.com/aoi3339/kyara\">aoi3339/kyara</a>へ初回プッシュ済み。最新の変更と他者の閲覧可否は提出前に確認。</td></tr><tr><th scope=\"row\">GitHub Pages</th><td>公開URLと実アクセスは未確認。推測したURLを提出しない。</td></tr><tr><th scope=\"row\">LMSへの提出</th><td>GitHub・実際に開けたPages・Figmaの3リンクを提出。初回2027年1月5日／中間最終1月7日。</td></tr><tr><th scope=\"row\">未実施の検証</th><td>実ユーザーによる操作テスト、スマートフォン実機・スクリーンリーダー。実施済みとは記載しない。</td></tr></tbody></table></div>"
+        }
+      ]
+    }
+  ]
+}

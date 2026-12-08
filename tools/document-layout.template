@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{title}}｜KYARA 制作資料</title>
+<link rel="stylesheet" href="{{prefix}}assets/documents.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ移動</a>
+<div class="document-banner">架空サイト・制作実習作品。実在企業の公式サービスとは関係ありません。予約・決済はデモです。</div>
+<div class="shell">
+<header class="masthead"><a class="brand" href="{{prefix}}index.html">KYARA</a><nav aria-label="資料ナビゲーション"><a href="{{prefix}}index.html#deliverables">成果物一覧</a><a href="{{prefix}}app/index.html">アプリを体験 ↗</a></nav></header>
+<main id="main">
+<header class="cover"><p class="eyebrow">DOCUMENT {{number}} / WEB DESIGN PROJECT</p><h1>{{title}}</h1><p class="lead">{{lead}}</p><div class="meta"><span>KYARA｜あなただけの存在に、唯一の香りを。</span><span>2026.12.08 / Ver 1.1</span><span class="badge">職業訓練 制作実習作品</span></div></header>
+<nav class="toc" aria-label="この資料の目次">{{toc}}</nav>
+{{sections}}
+</main>
+<footer class="footer"><div>KYARA / {{title}}<br>架空のWebサービスを題材にした制作実習資料です。実際の予約・決済は行いません。<br>事実・設計仮説・企画案・試算を区別して記載しています。</div><div><a href="{{prefix}}index.html">成果物一覧へ →</a><br><a href="#top">ページ先頭へ ↑</a></div></footer>
+</div></body></html>
