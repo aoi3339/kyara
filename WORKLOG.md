@@ -210,3 +210,64 @@ GitHub接続先は既存の origin を維持：git@github.com:aoi3339/kyara.git�
 - tools/verify-public.ps1：8HTML・138ローカルリンクPASS。旧画像名の参照残りなし（履歴と検証用対応表を除く）。git diff --checkもPASS。
 - 検証スクリプトはプロセス限定のpowershell -NoProfile -ExecutionPolicy Bypass -Fileで実行。システムの実行ポリシーは変更していない。
 - 残作業：今回の素材整理についてなし。判断保留の画像なし。新規機能の実装、コミット、プッシュ、公開設定の変更は行っていない。
+
+
+## 2026-12-10 眉毛デザイン比較画像2点の整理
+
+- 画像を目視確認。平行眉・アーチ眉・上がり眉を比較する茶髪の男の子をANIME Type A、花飾り付き青紫髪の女の子をANIME Type Bとして判別した。
+- assets/avatars/eyebrows/優しい表情の三種の眉トリプティク.png → assets/references/parts/avatar_eyebrows_anime_a.png。
+- assets/avatars/eyebrows/三種の眉を比べる優雅なアニメ肖像.png → assets/references/parts/avatar_eyebrows_anime_b.png。
+- 全移動先が未存在であることを確認し、上書きしないファイル移動を実施。移動前後のSHA256一致を確認。画像の加工・再エンコード・削除なし。
+- コードから旧ファイル名への参照なし。tools/check-assets.ps1の検証表に今回の2点と移動前ハッシュを追加し、件数表示を可変にした。
+- 旧バージョンの眉毛比較画像は現在のassets内に存在せず、archiveへの追加移動は未実施。既存archiveの2点はキャラクター選択画像であり、そのまま保持。
+- 残作業：旧版の眉毛比較画像が別の場所にある場合は、場所の確認後に内容を判別してarchiveへ移動する。今回追加された2点の整理は完了。コミット・プッシュは行っていない。
+- 検証結果：tools/check-assets.ps1は全11点の元SHA256・PNGシグネチャ・命名・フォルダ構成でPASS。tools/verify-public.ps1は8HTML・138ローカルリンクPASS。git diff --checkもPASS。
+
+
+## 2026-12-10 assetsを最小構成へ簡素化
+
+- 最新のユーザー指示に合わせ、以前の将来用フォルダ構成を簡素化。assets配下のフォルダをreferences/（参考画像9点）とarchive/（没案2点）だけにした。assets/documents.cssは維持。
+- references/characters/・parts/・ui/内の参考画像9点をreferences/直下へ移動。画像名は変更せず、移動先に同名ファイルがないことを事前確認した。
+- 空の.gitkeepだけを削除し、空になったavatars/系統・audio/・backgrounds/・effects/・perfumes/およびreferencesの旧分類フォルダを整理。削除対象が当リポジトリのassets内にあることを絶対パスで検証し、空ディレクトリのみ削除した。
+- 全11画像の枚数・ファイル名・SHA256が整理前後で一致。画像の削除・上書き・加工なし。既存コードに移動対象への参照はなく、コード修正は不要。
+- tools/check-assets.ps1の移動先と必須フォルダを新構成へ更新。過去のWORKLOG記録は履歴として保持。
+- 残作業：今回の簡素化についてなし。旧版の眉毛比較画像は引き続き未発見。コミット・プッシュ・公開設定変更なし。
+- 検証結果：画像11点のSHA256・PNG形式・命名と必須2フォルダの検証PASS。公開HTML8件・ローカルリンク138件PASS。git diff --checkもPASS。
+
+
+## 2026-12-10 茶髪女性の眉毛比較画像を正式採用
+
+- 添付画像とDownloads内の実ファイルを目視確認。茶髪・花飾りの女性による平行眉／アーチ眉／上がり眉の比較画像をANIME Type Bの正式採用版とした。
+- PNGシグネチャを確認し、画像を再エンコードせずassets/references/parts/avatar_eyebrows_anime_b.pngへ移動・リネーム。最新の保存先指示に従ってparts/だけ新設した。
+- 移動前後のSHA256はF71E6FFDAC899F141C5184D6D01EBF67770766E6926D1415F4E0DE8830ADA67Dで一致。移動先未存在を事前確認し、削除・上書き・画質変更なし。
+- 旧女性版は作業開始時点ですでにassets/archive/avatar_eyebrows_anime_b.pngへ移動済みだった。以前の記録のSHA256と一致したため、その状態を保持。
+- 男性版assets/references/avatar_eyebrows_anime_a.pngはパス・内容とも変更せず、以前のSHA256との一致を確認。
+- tools/check-assets.ps1に正式採用版を追加し、旧版の保存先と必要フォルダを更新。アプリ実装は変更していない。
+- 残作業：今回の素材整理についてなし。コミット・プッシュなし。
+- 検証結果：全12PNGの元SHA256・形式・命名と必要フォルダ検証PASS。公開HTML8件・ローカルリンク138件PASS。git diff --checkもPASS。
+
+
+## 2026-12-10 パーツ比較・選択シートの配置統一
+
+- ユーザーの指摘に合わせ、references直下に残っていたavatar_base_selection_4types.png（キャラクタータイプ選択）、avatar_eyebrows_anime_a.png（男性眉毛比較）、avatar_eyes_selection_3types.png（目の形比較）をassets/references/parts/へ移動した。
+- parts/には女性の正式版avatar_eyebrows_anime_b.pngと合わせて4点を配置。キャラクター全身画像3点・UI画面参考2点はreferences直下のまま保持。フォルダ追加なし。
+- 前回は男性版を変更しない指示に従って直下に保持したが、今回の配置統一に合わせ保存先のみ変更。ファイル名・画像内容は維持。
+- 全3点の移動先未存在と移動前後SHA256一致を確認。画像の削除・上書き・画質変更なし。コード参照はなくパス修正不要。tools/check-assets.ps1の検証先を更新。
+- 検証結果：全12PNGの元SHA256・形式・命名・フォルダ構成PASS。公開HTML8件・ローカルリンク138件PASS。
+- 残作業：今回の整理についてなし。実装・コミット・プッシュなし。
+- git diff --checkもPASS。
+
+## 2026-12-10 アバター24種類の制作開始
+- 採用済み比較・UI・品質参考9点を目視確認。ANIME Type Bは比較画像のボブ維持をユーザー確認済み。旧仕様より今回の制作指示を優先。
+- assets/avatars/manifest.jsonへ24種類をpendingで登録。基本画像から順に制作し、工程ごとに品質結果を更新する。表情追加資料・香水瓶試作は未発見。
+- 基本4体を1024×1536透過PNGで保存・目視確認。茶髪・瞳・衣装・頭身・手足・透過合成を確認し、足元y=1440で固定。CUTE Aは背景除去を1回再試行したが、後のアルファ合成で表示上のRGBと確認。生成呼出し累計5回。
+- 表情12種を基本画像と同サイズの局所透過パッチで保存。微笑みANIME Bは1回再生成。表情領域外の変更0ピクセルを確認。瓶持ち4種は腕・袖・瓶を編集し、基本の頭部と下半身を保持して保存。生成呼出し累計22回（基本5・表情13・瓶持ち4）。
+
+- 24種類すべてをassets/avatars/直下へ保存（フォルダ細分化なし）。各cute_a/cute_b/anime_a/anime_bにbase、mouth_soft_smile、mouth_smile、eyes_closed、hold_perfume、enjoy_fragranceの6種類。
+- 制作内訳：新規基本4種、局所編集表情12種、編集ポーズ4種、既存パーツ再利用の合成4種。事前の既存実装素材をそのまま完成品に転用した件数は0。内蔵画像生成の呼出し22回（基本・表情の再試行各1回を含む）。外部API・新規ツール導入は使用していない。
+- 香りを楽しむ4種は瓶持ち画像＋閉じた目＋微笑みから合成。瓶・手指・衣装を再生成せず保持。生成原本は既定の保存先にも保持し、採用素材はリポジトリへ保存済み。
+- 品質確認：全身・表情合成を目視し、暗背景で透過縁を確認。手指・瓶を拡大確認。全24PNGを再読込し1024×1536・透明隅・SHA256を検証。表情の領域外透明と合成後の領域外ピクセル一致、瓶持ちの頭部／下半身一致、香りポーズの表情範囲外一致がPASS。
+- 素材管理はassets/avatars/manifest.jsonへ記録。基準座標・差分範囲・制作区分・生成原本名・品質結果・完成状態を保存。制作プロンプトセットはtools/avatar-generation.json、処理・検証はtools/avatar-assets.ps1、一覧作成はtools/review-avatar-assets.ps1。検証画像はGit対象外qa-output/avatars/へ保存。
+- 未完成のPNG素材は0。WebPは既存環境に可逆エンコーダーが見つからず未作成。生成機能の利用上限エラーは発生していない。残り利用枠の取得機能はなく、残量は推測していない。
+- 次回の再開箇所：必要なら既存環境で可逆WebP変換が可能になった時点で24PNGから派生版を作成。将来の全カスタマイズとの互換性は対象外。今回、HTML/CSS/JavaScript・企画書・仕様書・既存参考画像は変更せず、コミット・プッシュなし。
+- 最終確認：管理JSONは24一意ID・24PNG・全complete・全参照先存在。既存参考PNG12点の元SHA256一致、画像名36点、公開HTML8件・138リンク、git diff --checkもPASS。

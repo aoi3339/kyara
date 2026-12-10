@@ -1,0 +1,24 @@
+{
+    "engine":  "built_in_imagegen",
+    "production_date":  "2026-12-10",
+    "calls":  22,
+    "retry_calls":  2,
+    "approved_design_reference":  "assets/references/parts/avatar_base_selection_4types.png",
+    "prompt_set":  {
+                       "shared":  "ONE complete isolated avatar, real transparent alpha PNG, 1024x1536. Faithfully preserve approved brown hair, brown eyes, ivory mandarin-collar blouse, muted gold botanical embroidery, taupe sash with ivory trailing embroidered ribbon and ivory shoes. Fine warm Japanese social-game illustration. No text, logo, frame, background, glow, scenery or particles. Full hair and feet in frame.",
+                       "cute_a_base":  "LEFTMOST approved CUTE Type A. Three heads tall; short tousled brown hair, wide cropped taupe trousers, palms gently open. Calm closed neutral mouth. Quality-only blue-haired reference must not change approved palette or costume.",
+                       "cute_b_base":  "SECOND approved CUTE Type B. Three heads tall; short brown bob with small side braid, softly pleated taupe knee-length skirt, ivory Mary Jane shoes. Calm closed neutral mouth, palms gently open.",
+                       "anime_a_base":  "THIRD approved ANIME Type A. Seven-head slim adult anime proportions; short tousled brown hair, wide ankle-length taupe trousers. Use male eyebrow reference for face. Calm closed mouth, palms gently open.",
+                       "anime_b_base":  "RIGHTMOST approved ANIME Type B. Seven-head adult anime proportions, SHORT BROWN BOB with small side braid, no flowers or long hair; taupe mid-calf pleated skirt. Bob retained by explicit user decision. Calm closed mouth, palms gently open.",
+                       "mouth_soft_smile":  "LOCAL mouth edit ONLY. Closed gentle elegant smile with visibly raised corners; no opening/teeth. Keep original full-body canvas and exact coordinates. All other face, eyes, eyebrows, hair, outfit and pose unchanged. Retain matching surrounding skin.",
+                       "mouth_smile":  "LOCAL mouth edit ONLY. Lightly OPEN natural cheerful elegant smile, small dark pink mouth interior, no exaggerated grin. All other pixels and original full-body canvas coordinates unchanged. Replace original mouth completely with matching skin.",
+                       "eyes_closed":  "LOCAL EYES edit ONLY. Close BOTH eyes naturally with relaxed curved eyelids and fine lashes; remove open irises/old eye outlines. Preserve eyebrows, bangs, nose, mouth, face shape and body, exact original canvas/coordinates.",
+                       "hold_perfume":  "POSE edit ONLY. Forearms bent naturally inward, one hand supports base and other holds side of ONE small upright clear rectangular beveled glass perfume bottle at chest level. Pale champagne liquid, small plain rounded pale-gold cap. Correct natural fingers; preserve head, costume, proportions and foot positions. Match first bottle reference. No logo/label/effects.",
+                       "enjoy_fragrance":  "NO additional generation. Reuse hold_perfume full-body image, composite existing eyes_closed and mouth_soft_smile patches at exact original coordinates. Keep bottle and hands pixel-identical; do not add particles or bring bottle to face."
+                   },
+    "processing":  "Normalize base silhouette to 1024x1536 with center x512 and feet y1440. Extract expression regions with 6px feathering. Copy pixel regions only; verify unchanged pixels outside regions. Pose arms/sleeves/bottle region replaces base, with 8px vertical boundary blend, retaining exact head and lower body.",
+    "retries":  [
+                    "CUTE A background extraction once; alpha compositing subsequently confirmed initial display RGB was misleading.",
+                    "ANIME B soft smile once to make visible change from base."
+                ]
+}

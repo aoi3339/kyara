@@ -1,0 +1,1095 @@
+{
+    "schema_version":  1,
+    "production_date":  "2026-12-10",
+    "target_count":  24,
+    "design_decisions":  {
+                             "palette":  "茶髪・ブラウンの瞳・アイボリー衣装",
+                             "anime_b":  "4タイプ比較画像のボブを維持（ユーザー確認済み）",
+                             "reference":  "assets/references/parts/avatar_base_selection_4types.png"
+                         },
+    "assets":  [
+                   {
+                       "id":  "cute_a_base",
+                       "avatar_type":  "cute_a",
+                       "category":  "base",
+                       "expression_or_pose":  "base",
+                       "file_path":  "assets/avatars/cute_a_base.png",
+                       "planned_file_path":  "assets/avatars/cute_a_base.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             182,
+                                                             80,
+                                                             660,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  null,
+                       "transparent_background":  true,
+                       "production_method":  "new_generation",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "alpha":  true,
+                                              "full_body_in_frame":  true,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "C0B54AC1BAD4538D2A735BB92D52906B2BB9BD596883731FE9993451DA51C749",
+                                              "proportions":  "approximately 3 heads"
+                                          },
+                       "source_assets":  [
+                                             "assets/references/parts/avatar_base_selection_4types.png"
+                                         ],
+                       "generated_source_filename":  "exec-97beccb0-8288-4ba7-bdcc-c0fde18d3566.png"
+                   },
+                   {
+                       "id":  "cute_b_base",
+                       "avatar_type":  "cute_b",
+                       "category":  "base",
+                       "expression_or_pose":  "base",
+                       "file_path":  "assets/avatars/cute_b_base.png",
+                       "planned_file_path":  "assets/avatars/cute_b_base.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             178,
+                                                             80,
+                                                             669,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  null,
+                       "transparent_background":  true,
+                       "production_method":  "new_generation",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "alpha":  true,
+                                              "full_body_in_frame":  true,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "45BBC29C9F6FF09B3EA75948633010DC8BADAEAF5012927B077CFBD1D7F20E3C",
+                                              "proportions":  "approximately 3 heads"
+                                          },
+                       "source_assets":  [
+                                             "assets/references/parts/avatar_base_selection_4types.png"
+                                         ],
+                       "generated_source_filename":  "exec-f673e5cc-6105-4926-8225-257a68c14513.png"
+                   },
+                   {
+                       "id":  "anime_a_base",
+                       "avatar_type":  "anime_a",
+                       "category":  "base",
+                       "expression_or_pose":  "base",
+                       "file_path":  "assets/avatars/anime_a_base.png",
+                       "planned_file_path":  "assets/avatars/anime_a_base.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             188,
+                                                             80,
+                                                             647,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  null,
+                       "transparent_background":  true,
+                       "production_method":  "new_generation",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "alpha":  true,
+                                              "full_body_in_frame":  true,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "1770489F2262CBE728985E54C21EC32828C5EC04837036A5E837016E0DBA9170",
+                                              "proportions":  "approximately 7 heads"
+                                          },
+                       "source_assets":  [
+                                             "assets/references/parts/avatar_base_selection_4types.png"
+                                         ],
+                       "generated_source_filename":  "exec-e61f36f8-d4c7-4c18-861b-e299d07e0881.png"
+                   },
+                   {
+                       "id":  "anime_b_base",
+                       "avatar_type":  "anime_b",
+                       "category":  "base",
+                       "expression_or_pose":  "base",
+                       "file_path":  "assets/avatars/anime_b_base.png",
+                       "planned_file_path":  "assets/avatars/anime_b_base.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             192,
+                                                             80,
+                                                             639,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  null,
+                       "transparent_background":  true,
+                       "production_method":  "new_generation",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "alpha":  true,
+                                              "full_body_in_frame":  true,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "D755400BECF21BBCE01B0C6569ADADB326F74B172AFA5E876930ADEC1FA7095E",
+                                              "proportions":  "approximately 7 heads"
+                                          },
+                       "source_assets":  [
+                                             "assets/references/parts/avatar_base_selection_4types.png"
+                                         ],
+                       "generated_source_filename":  "exec-62a5fe6e-581a-4d52-8995-349fc457968e.png"
+                   },
+                   {
+                       "id":  "cute_a_mouth_soft_smile",
+                       "avatar_type":  "cute_a",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_soft_smile",
+                       "file_path":  "assets/avatars/cute_a_mouth_soft_smile.png",
+                       "planned_file_path":  "assets/avatars/cute_a_mouth_soft_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             182,
+                                                             80,
+                                                             660,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 480,
+                                                 482,
+                                                 85,
+                                                 42
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "EBFE8A8CF76D43C1DD303EF89994394E0605BD0A94A61B060818D04C93BA9149"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-d1dd0553-c792-4caf-9036-99718b2143f9.png"
+                   },
+                   {
+                       "id":  "cute_b_mouth_soft_smile",
+                       "avatar_type":  "cute_b",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_soft_smile",
+                       "file_path":  "assets/avatars/cute_b_mouth_soft_smile.png",
+                       "planned_file_path":  "assets/avatars/cute_b_mouth_soft_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             178,
+                                                             80,
+                                                             669,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 478,
+                                                 468,
+                                                 84,
+                                                 42
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "85E2BB8F49B60872576A12E3FD2DF1CC398F52F9FED2F9627E134E9815C7E0F5"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-3d54988e-3028-48db-8896-ae3d681882d6.png"
+                   },
+                   {
+                       "id":  "anime_a_mouth_soft_smile",
+                       "avatar_type":  "anime_a",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_soft_smile",
+                       "file_path":  "assets/avatars/anime_a_mouth_soft_smile.png",
+                       "planned_file_path":  "assets/avatars/anime_a_mouth_soft_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             188,
+                                                             80,
+                                                             647,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 488,
+                                                 241,
+                                                 56,
+                                                 32
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "277116439866E54DC42E0ED843B58755DFA30823510519BC6BE97F4BE41E3AFE"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-158890fd-1f44-414e-83b7-15dbda9c4417.png"
+                   },
+                   {
+                       "id":  "anime_b_mouth_soft_smile",
+                       "avatar_type":  "anime_b",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_soft_smile",
+                       "file_path":  "assets/avatars/anime_b_mouth_soft_smile.png",
+                       "planned_file_path":  "assets/avatars/anime_b_mouth_soft_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             192,
+                                                             80,
+                                                             639,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 488,
+                                                 257,
+                                                 64,
+                                                 42
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "1FC5B11FAA48AC535F87EA1E931A6C1970784B1C3538B1AF4B834F876BA02AD3"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-a6b2e377-a816-4e01-9b68-f81759d18e06.png"
+                   },
+                   {
+                       "id":  "cute_a_mouth_smile",
+                       "avatar_type":  "cute_a",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_smile",
+                       "file_path":  "assets/avatars/cute_a_mouth_smile.png",
+                       "planned_file_path":  "assets/avatars/cute_a_mouth_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             182,
+                                                             80,
+                                                             660,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 475,
+                                                 477,
+                                                 95,
+                                                 61
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "858C807911FC242088D77E845C7007C0802B95AF312C990D23DD383CCADA5109"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-2957ea05-013d-42e0-a80d-9f21d2b7cf7a.png"
+                   },
+                   {
+                       "id":  "cute_b_mouth_smile",
+                       "avatar_type":  "cute_b",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_smile",
+                       "file_path":  "assets/avatars/cute_b_mouth_smile.png",
+                       "planned_file_path":  "assets/avatars/cute_b_mouth_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             178,
+                                                             80,
+                                                             669,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 473,
+                                                 462,
+                                                 94,
+                                                 66
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "55E320C67CFBB1D13388CF3A5CB559482C328C39E4B9C9EBFEA999AF172399B6"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-e98e4171-e384-4800-931c-82a693c68e9c.png"
+                   },
+                   {
+                       "id":  "anime_a_mouth_smile",
+                       "avatar_type":  "anime_a",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_smile",
+                       "file_path":  "assets/avatars/anime_a_mouth_smile.png",
+                       "planned_file_path":  "assets/avatars/anime_a_mouth_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             188,
+                                                             80,
+                                                             647,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 483,
+                                                 237,
+                                                 64,
+                                                 44
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "DFC0F2EDFBF5B935678C2296AA253FB3927C8A87DF7B34CD871E43800ADB2862"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-105505e4-c424-473d-9e14-f6b7b6c5b759.png"
+                   },
+                   {
+                       "id":  "anime_b_mouth_smile",
+                       "avatar_type":  "anime_b",
+                       "category":  "expression",
+                       "expression_or_pose":  "mouth_smile",
+                       "file_path":  "assets/avatars/anime_b_mouth_smile.png",
+                       "planned_file_path":  "assets/avatars/anime_b_mouth_smile.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             192,
+                                                             80,
+                                                             639,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 486,
+                                                 256,
+                                                 68,
+                                                 46
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "14C15873E84165F8709BBC666FD2F5596CE69FD2BB2FC89EC8A40001765AB661"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-7e191ce1-5c8f-4a5b-88b5-4f01a37dffae.png"
+                   },
+                   {
+                       "id":  "cute_a_eyes_closed",
+                       "avatar_type":  "cute_a",
+                       "category":  "expression",
+                       "expression_or_pose":  "eyes_closed",
+                       "file_path":  "assets/avatars/cute_a_eyes_closed.png",
+                       "planned_file_path":  "assets/avatars/cute_a_eyes_closed.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             182,
+                                                             80,
+                                                             660,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 370,
+                                                 389,
+                                                 302,
+                                                 86
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "BC6C8796AC2EC5DEC63AF410E26D46153E33073EB4F2EBCDE9196D8784A6B3C8",
+                                              "eye_regions":  [
+                                                                  [
+                                                                      370,
+                                                                      389,
+                                                                      126,
+                                                                      86
+                                                                  ],
+                                                                  [
+                                                                      546,
+                                                                      389,
+                                                                      126,
+                                                                      86
+                                                                  ]
+                                                              ]
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-0b651787-b7ae-4fde-9db4-a4ddb544d251.png"
+                   },
+                   {
+                       "id":  "cute_b_eyes_closed",
+                       "avatar_type":  "cute_b",
+                       "category":  "expression",
+                       "expression_or_pose":  "eyes_closed",
+                       "file_path":  "assets/avatars/cute_b_eyes_closed.png",
+                       "planned_file_path":  "assets/avatars/cute_b_eyes_closed.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             178,
+                                                             80,
+                                                             669,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 364,
+                                                 369,
+                                                 311,
+                                                 92
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "8820886421BAD4F0A06337689DDB9D7B89E0C0F791A87DF3F33B8E198849606E",
+                                              "eye_regions":  [
+                                                                  [
+                                                                      364,
+                                                                      369,
+                                                                      127,
+                                                                      92
+                                                                  ],
+                                                                  [
+                                                                      548,
+                                                                      369,
+                                                                      127,
+                                                                      92
+                                                                  ]
+                                                              ]
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-fa1ffdf6-8152-4783-8c47-84232c39fd42.png"
+                   },
+                   {
+                       "id":  "anime_a_eyes_closed",
+                       "avatar_type":  "anime_a",
+                       "category":  "expression",
+                       "expression_or_pose":  "eyes_closed",
+                       "file_path":  "assets/avatars/anime_a_eyes_closed.png",
+                       "planned_file_path":  "assets/avatars/anime_a_eyes_closed.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             188,
+                                                             80,
+                                                             647,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 450,
+                                                 194,
+                                                 123,
+                                                 43
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "CF8595CE3BD11200CB7961F5445656483B3BC151D903843E72A4A3DE55474D1B",
+                                              "eye_regions":  [
+                                                                  [
+                                                                      450,
+                                                                      194,
+                                                                      54,
+                                                                      43
+                                                                  ],
+                                                                  [
+                                                                      523,
+                                                                      194,
+                                                                      50,
+                                                                      43
+                                                                  ]
+                                                              ]
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-53a806c8-43a4-4fed-8b5c-85596c328aa9.png"
+                   },
+                   {
+                       "id":  "anime_b_eyes_closed",
+                       "avatar_type":  "anime_b",
+                       "category":  "expression",
+                       "expression_or_pose":  "eyes_closed",
+                       "file_path":  "assets/avatars/anime_b_eyes_closed.png",
+                       "planned_file_path":  "assets/avatars/anime_b_eyes_closed.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             192,
+                                                             80,
+                                                             639,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 449,
+                                                 212,
+                                                 134,
+                                                 44
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_patch",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "FA2B5EB0005A4003395A412783B9986044ED1B7233CE75CC6E90C0D13576EAF9",
+                                              "eye_regions":  [
+                                                                  [
+                                                                      449,
+                                                                      212,
+                                                                      56,
+                                                                      44
+                                                                  ],
+                                                                  [
+                                                                      532,
+                                                                      212,
+                                                                      51,
+                                                                      44
+                                                                  ]
+                                                              ]
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-5d64c219-8c43-4a1e-9943-aafd5157ef84.png"
+                   },
+                   {
+                       "id":  "cute_a_hold_perfume",
+                       "avatar_type":  "cute_a",
+                       "category":  "pose",
+                       "expression_or_pose":  "hold_perfume",
+                       "file_path":  "assets/avatars/cute_a_hold_perfume.png",
+                       "planned_file_path":  "assets/avatars/cute_a_hold_perfume.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             182,
+                                                             80,
+                                                             660,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 0,
+                                                 560,
+                                                 1024,
+                                                 440
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_pose",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "9DBBA7071D1107E821EC3014508E25023CC380A236FD03FCEE73C2296FBD8AE5"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-a7925983-bbc9-4499-87fc-6f1c9414c1a6.png"
+                   },
+                   {
+                       "id":  "cute_b_hold_perfume",
+                       "avatar_type":  "cute_b",
+                       "category":  "pose",
+                       "expression_or_pose":  "hold_perfume",
+                       "file_path":  "assets/avatars/cute_b_hold_perfume.png",
+                       "planned_file_path":  "assets/avatars/cute_b_hold_perfume.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             178,
+                                                             80,
+                                                             669,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 0,
+                                                 545,
+                                                 1024,
+                                                 455
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_pose",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "F6604144BF65A2F3906C16BAF883B33C2F0CBB5A18C7F4DFDA3699D906AEFE50"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-f61d8352-111d-4d56-a6f9-c0d682fa4de4.png"
+                   },
+                   {
+                       "id":  "anime_a_hold_perfume",
+                       "avatar_type":  "anime_a",
+                       "category":  "pose",
+                       "expression_or_pose":  "hold_perfume",
+                       "file_path":  "assets/avatars/anime_a_hold_perfume.png",
+                       "planned_file_path":  "assets/avatars/anime_a_hold_perfume.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             188,
+                                                             80,
+                                                             647,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 0,
+                                                 302,
+                                                 1024,
+                                                 500
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_pose",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "DA2620DD3056ADFAF4EEAA9DA369C7F256D011E0B5B6DA41BAAB7C297E973B5B"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_a_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-535e0927-165f-4675-9240-54be3cff88c3.png"
+                   },
+                   {
+                       "id":  "anime_b_hold_perfume",
+                       "avatar_type":  "anime_b",
+                       "category":  "pose",
+                       "expression_or_pose":  "hold_perfume",
+                       "file_path":  "assets/avatars/anime_b_hold_perfume.png",
+                       "planned_file_path":  "assets/avatars/anime_b_hold_perfume.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             192,
+                                                             80,
+                                                             639,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 0,
+                                                 302,
+                                                 1024,
+                                                 500
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "edited_pose",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "495B20C4D4281F6448B7C0BB036F4AACE30BEEEF5F0C89917ABB4BF74AD6663F"
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_b_base.png"
+                                         ],
+                       "generated_source_filename":  "exec-378e3b34-e1ae-4769-b8db-c5f3c1af8ecd.png"
+                   },
+                   {
+                       "id":  "cute_a_enjoy_fragrance",
+                       "avatar_type":  "cute_a",
+                       "category":  "pose",
+                       "expression_or_pose":  "enjoy_fragrance",
+                       "file_path":  "assets/avatars/cute_a_enjoy_fragrance.png",
+                       "planned_file_path":  "assets/avatars/cute_a_enjoy_fragrance.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             182,
+                                                             80,
+                                                             660,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 350,
+                                                 365,
+                                                 340,
+                                                 175
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "composite_reuse",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "C7735D12699370667E207001CD8E94F433772390991E091A7A701BB348EF59D8",
+                                              "reuses_exact_bottle_and_hands":  true
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_a_hold_perfume.png",
+                                             "assets/avatars/cute_a_eyes_closed.png",
+                                             "assets/avatars/cute_a_mouth_soft_smile.png"
+                                         ],
+                       "generated_source_filename":  null
+                   },
+                   {
+                       "id":  "cute_b_enjoy_fragrance",
+                       "avatar_type":  "cute_b",
+                       "category":  "pose",
+                       "expression_or_pose":  "enjoy_fragrance",
+                       "file_path":  "assets/avatars/cute_b_enjoy_fragrance.png",
+                       "planned_file_path":  "assets/avatars/cute_b_enjoy_fragrance.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/cute_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             178,
+                                                             80,
+                                                             669,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 350,
+                                                 365,
+                                                 340,
+                                                 175
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "composite_reuse",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "E072B3DE1DCCD35018A7476300F1021029990EA79B5D3DD9725ADD72FDE3F4AA",
+                                              "reuses_exact_bottle_and_hands":  true
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/cute_b_hold_perfume.png",
+                                             "assets/avatars/cute_b_eyes_closed.png",
+                                             "assets/avatars/cute_b_mouth_soft_smile.png"
+                                         ],
+                       "generated_source_filename":  null
+                   },
+                   {
+                       "id":  "anime_a_enjoy_fragrance",
+                       "avatar_type":  "anime_a",
+                       "category":  "pose",
+                       "expression_or_pose":  "enjoy_fragrance",
+                       "file_path":  "assets/avatars/anime_a_enjoy_fragrance.png",
+                       "planned_file_path":  "assets/avatars/anime_a_enjoy_fragrance.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_a_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             188,
+                                                             80,
+                                                             647,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 440,
+                                                 190,
+                                                 150,
+                                                 115
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "composite_reuse",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "9F6A2BB8AC88C411005240B7B6BF60BFD116037F758334D6CC1B153FBE81DACE",
+                                              "reuses_exact_bottle_and_hands":  true
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_a_hold_perfume.png",
+                                             "assets/avatars/anime_a_eyes_closed.png",
+                                             "assets/avatars/anime_a_mouth_soft_smile.png"
+                                         ],
+                       "generated_source_filename":  null
+                   },
+                   {
+                       "id":  "anime_b_enjoy_fragrance",
+                       "avatar_type":  "anime_b",
+                       "category":  "pose",
+                       "expression_or_pose":  "enjoy_fragrance",
+                       "file_path":  "assets/avatars/anime_b_enjoy_fragrance.png",
+                       "planned_file_path":  "assets/avatars/anime_b_enjoy_fragrance.png",
+                       "image_size":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "reference_image":  "assets/avatars/anime_b_base.png",
+                       "anchor":  {
+                                      "center_x":  512,
+                                      "feet_y":  1440,
+                                      "visible_bounds":  [
+                                                             192,
+                                                             80,
+                                                             639,
+                                                             1360
+                                                         ]
+                                  },
+                       "difference_region":  [
+                                                 440,
+                                                 190,
+                                                 150,
+                                                 115
+                                             ],
+                       "transparent_background":  true,
+                       "production_method":  "composite_reuse",
+                       "production_date":  "2026-12-10",
+                       "status":  "complete",
+                       "quality_checks":  {
+                                              "outside_region_changed_pixels":  0,
+                                              "visual_review":  "pass: rendered composite reviewed; identity, expression, hands, silhouette and alignment checked",
+                                              "sha256":  "CBEDF730B92501246177F618A45853A87370A6344824D749A8A1D4DD4C43F54C",
+                                              "reuses_exact_bottle_and_hands":  true
+                                          },
+                       "source_assets":  [
+                                             "assets/avatars/anime_b_hold_perfume.png",
+                                             "assets/avatars/anime_b_eyes_closed.png",
+                                             "assets/avatars/anime_b_mouth_soft_smile.png"
+                                         ],
+                       "generated_source_filename":  null
+                   }
+               ],
+    "production_summary":  {
+                               "completed":  24,
+                               "incomplete":  0,
+                               "new_base_assets":  4,
+                               "edited_expression_assets":  12,
+                               "edited_pose_assets":  4,
+                               "composite_reuse_assets":  4,
+                               "generation_calls":  22,
+                               "retry_calls":  2,
+                               "existing_reference_reuse_only":  0,
+                               "webp_status":  "not_created_no_existing_lossless_encoder_found",
+                               "implementation_changed":  false
+                           },
+    "limitations":  [
+                        "WebPは既存の可逆エンコーダーが確認できないため未作成。PNG原本24種類を納品。",
+                        "ポーズは今回の基本衣装・髪型を基準とし、将来の全カスタマイズとの互換性は保証しない。",
+                        "目元・口元は肌領域を含む同サイズ透過パッチ。基準画像へ同座標で重ねる。",
+                        "生成利用枠・残り回数は取得できないため推定値を記載しない。"
+                    ]
+}
