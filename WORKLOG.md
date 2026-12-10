@@ -188,3 +188,10 @@ GitHub接続先は既存の origin を維持：git@github.com:aoi3339/kyara.git�
 - 企業は自社ブランド・OEM・卸売/小売・EC等を展開しており、会社全体を単一年齢層にまとめない。inimuの公開ECは香り・生活場面・ギフト等の切り口。これは対象理解の材料であり、年齢構成を断定する根拠ではない。
 - 企画書の20〜30代は今回のKYARA新規導線の設計仮説であり、inimu/キャライノベイト公式ターゲットや実顧客層とは区別する。
 - 参照：https://kyarainnovate.jp/company/ 、https://kyarainnovate.jp/brand/ 、https://kyarainnovate.jp/space/ 、https://inimu.jp/ 。資料本文・Figmaは今回変更していない。
+
+## 2026-12-10 アバター素材のフォルダー作成・保存
+
+- ユーザーのフォルダー構成画像に合わせ、assets/avatars/masters、parts/eyes、eyebrows、mouths、hair、clothes、accessories、testsを作成。
+- ユーザー指定の生成済みPNGをassets/avatars/masters/cute_male_01.pngとしてコピー。ダウンロード元画像は変更せず維持。PNGシグネチャと元画像・コピー先のSHA256一致を確認。
+- 空のパーツ用・検証用フォルダーは、Gitでも保持できるよう.gitkeepを配置。ほかの未提供マスター画像の仮ファイルは作っていない。
+- 今回は素材の保存のみで、アプリへの組み込み・画像加工・パーツ分割は未実施。コミット・プッシュは行っていない。
