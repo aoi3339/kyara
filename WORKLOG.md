@@ -195,3 +195,18 @@ GitHub接続先は既存の origin を維持：git@github.com:aoi3339/kyara.git�
 - ユーザー指定の生成済みPNGをassets/avatars/masters/cute_male_01.pngとしてコピー。ダウンロード元画像は変更せず維持。PNGシグネチャと元画像・コピー先のSHA256一致を確認。
 - 空のパーツ用・検証用フォルダーは、Gitでも保持できるよう.gitkeepを配置。ほかの未提供マスター画像の仮ファイルは作っていない。
 - 今回は素材の保存のみで、アプリへの組み込み・画像加工・パーツ分割は未実施。コミット・プッシュは行っていない。
+
+
+## 2026-12-10 画像素材の用途別整理
+
+- 作業前に構成・Git状態・参照箇所を確認。画像はassets直下ではなくassets/avatars/masters/（没案を含む）に9点存在。既存の未追跡画像も含め、すべて移動前のSHA256を記録してから整理した。
+- charactersへ3点移動：cute_male_01_氷青髪の蒼玉貴公子.png.png → cute_male_01.png、cute_male_02_氷青髪の花飾り姫.png → cute_female_02.png、cute_neutral_03_氷青髪の月影の使者.png.png → cute_neutral_03.png。移動先はassets/references/characters/。
+- assets/references/parts/へ2点移動：キュートとアニメのキャラクタータイプ比較.png → avatar_base_selection_4types.png、目の形バリエーションデザインシート.png → avatar_eyes_selection_3types.png。
+- assets/references/ui/へ2点移動：優雅な目元選びのアトリエ.png → ui_eyes_anime_a.png、INIMUの目元カスタマイズ画面.png → ui_eyes_cute_b.png。
+- assets/archive/へ没案2点移動：キュートとアニメのキャラクター選択画面.png → avatar_selection_screen_cute_anime.png、キュート＆アニメ キャラクター選択ガイド.png → avatar_selection_guide_cute_anime.png。
+- 指定の15フォルダを確保。不足分を新設し、空の素材用フォルダには.gitkeepを追加。既存のassets/documents.css、avatars/parts/、avatars/tests/、空になったmasters/没案/は保持。画像の削除・上書き・再エンコードは行っていない。
+- コードに移動対象の画像名やパスの参照はなく、コードのパス修正は不要。過去のWORKLOG記録は履歴として保持。
+- tools/check-assets.ps1を追加。9点の移動先・旧パス不存在・移動前SHA256との一致・PNGシグネチャ・15フォルダ・画像名の半角英数字/アンダースコアを検証してPASS。
+- tools/verify-public.ps1：8HTML・138ローカルリンクPASS。旧画像名の参照残りなし（履歴と検証用対応表を除く）。git diff --checkもPASS。
+- 検証スクリプトはプロセス限定のpowershell -NoProfile -ExecutionPolicy Bypass -Fileで実行。システムの実行ポリシーは変更していない。
+- 残作業：今回の素材整理についてなし。判断保留の画像なし。新規機能の実装、コミット、プッシュ、公開設定の変更は行っていない。
