@@ -1,0 +1,35 @@
+﻿{
+    "number":  "08",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-9c37a7bb-8dad-48f7-a5ac-7c98c9e95f20.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type A",
+                             "eyes":  "切れ長目",
+                             "iris":  "翡翠",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "ロングウェーブ・ハーフアップ",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "透け袖の和洋ロングレイヤード",
+                             "outfit_color":  "青磁×生成り×金",
+                             "accessory":  "三日月と真珠のヘアピン"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_03_cute_a_celadon.png",
+                       "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png"
+                   ],
+    "reuse":  "Approved 03 coordinate and approved 05 revised build referenced; no pixel extraction or functional compositing.",
+    "parts_candidates":  [
+                             "ANIME A long half-up hair",
+                             "ANIME A layered robe/hakama",
+                             "existing crescent pearl hairpin adapted to ANIME A"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; clean transparency pending.",
+                        "Feet and crown registration and seven-head scale need correction/measurement before integration.",
+                        "Flattened review art; separation, masks and store compatibility untested."
+                    ],
+    "prompt":  "KYARA design No.08: ONE ANIME Type A avatar coordinate, full-body static review image.\nImage 1 approved CUTE design No.03 provides the EXACT adopted coordinate and primary artistic world: ice-blue long wavy half-up hair, jade eyes, celadon/ivory/gold layered robe, crescent pearl hairpin and exquisite Japanese fantasy social-game rendering. Image 2 approved ANIME A No.05 revised build provides anatomy, face identity, adult seven-head scale, body mass and open-palmed stance. Convert image 1\u0027s coordinate to image 2\u0027s anatomy. DO NOT copy the chibi head size or navy short-hair outfit.\nConfiguration: CUTE No.03 long soft ICE BLUE waves tied HALF-UP at back, loose side locks with clear eyes and front chest, long hair flowing behind shoulders to waist. JADE GREEN clearly open slender almond eyes, gently arched fine eyebrows, small neutral closed mouth. Same existing small pale-gold crescent hairpin with ONE pearl drop at image-right temple, no flowers, chains or new accessory. Hair color remains already adopted ice-blue with faint lavender shadows, no new color.\nOutfit: same adopted PALE CELADON/IVORY/GOLD loose Japanese-Western long layered robe, ivory lapels and high-collared blouse with modest ribbon, airy sheer sleeves and restrained fine gold botanical embroidery, pale-gold sash, deeper muted teal wide hakama trousers visible through split robe, ivory ankle shoes with minimal gold trim. Adapt cloth drape to adult anatomy, retaining sophisticated fashionable tailoring and textile detail.\nNatural sturdy medium build matching approved No.05 revision: shoulders/chest/waist/hips/arms/legs with appropriate mass, NOT lanky, pencil-thin or pinched-waist; not bodybuilder or obese. Keep adult seven-head head/body ratio and target face/head placement. Long hair must not visually narrow shoulder mass. Same front-facing neutral standing pose, arms slightly out and both palms open, no props.\n1024x1536 portrait, figure centered x512, head crown near y80, feet bottom near y1440. Whole figure visible, seven-head anatomy, no arbitrary long fashion limbs. Refined painterly anime game illustration, fine lines, translucent hair/eyes and layered silk, not plastic 3D, photorealism, flat cartoon or chibi. One fully assembled design, not a parts sheet.\nTRUE TRANSPARENT alpha backdrop with clean silhouette: no atmosphere, halo, vignette, outside glow, cast shadow, scenery or painted background. No panels, labels, text, watermarks, swatches or extra characters.",
+    "file":  "assets/avatars/designs/kyara_08_anime_a_celadon.png"
+}

@@ -1,0 +1,16 @@
+﻿{
+    "number":  "05",
+    "revision":  "r2",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-0522a59a-c66a-422e-9e5e-07c133def627.png",
+    "previous_review":  "tools/avatar-design-05-review.json",
+    "user_request":  "少し太らせる。肩・胴・腰・四肢に適度な厚みを追加。",
+    "scope":  "Build revision of design 05 only; customization settings unchanged; not a new avatar or new body-build selector.",
+    "limitations":  [
+                        "Body build approval pending. Do not propagate to base avatar or other designs without approval.",
+                        "Outer glow remains. Clean alpha and layer/pose compatibility untested."
+                    ],
+    "prompt":  "Precise localized BODY BUILD revision of KYARA No.05 attached image, ONE revised image only. The user likes the character design but finds his body too skinny/lanky and requests a little more body mass. Give him a naturally sturdy medium build, not obese and not a bodybuilder: visibly broaden shoulder structure about 15%, add moderate thickness to neck, chest, upper arms and forearms; fill out waist and hips gently without a pinched narrow waist; add natural thigh/calf thickness under trousers. Make the coat and waistcoat fit this fuller physique with plausible re-draped fabric. Body should feel healthy, grounded and balanced, not an extremely narrow elongated fashion illustration. Maintain seven-head adult ANIME proportions, same total height and head size; do not turn him into chibi or shorten legs arbitrarily.\nPRESERVE the original face identity, facial expression, amber eyes, eyebrows, ice-blue short hair, ear cuff and teardrop, precise indigo/ivory/pale-gold palette, long coat design, embroidery motifs, ruffled shirt, sash, boots and excellent refined Japanese social-game illustration quality. This is a BODY BUILD CORRECTION, not a new outfit or new avatar. Keep the neutral front-facing open-palmed stance. Keep head center, canvas center and feet vertical position; adapt arm spacing naturally to broader shoulders. Do not widen the face or stretch the whole image horizontally.\nFull-body 1024x1536 portrait, centered, head crown near y80, feet bottom about y1440. Output real transparent alpha background and clean silhouette; remove external halo/haze if possible without affecting sheer sleeve fabric. No new background, extra characters, panels, labels, text, logo or watermark.",
+    "file":  "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png"
+}

@@ -1,0 +1,35 @@
+﻿{
+    "number":  "03",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-48e01f5b-9618-498d-a577-f1378d6fcfcc.png",
+    "selection_labels":  {
+                             "style":  "CUTE",
+                             "type":  "Type A",
+                             "eyes":  "切れ長目",
+                             "iris":  "翡翠",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "ロングウェーブ・ハーフアップ",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "透け袖の和洋ロングレイヤード",
+                             "outfit_color":  "青磁×生成り×金",
+                             "accessory":  "三日月と真珠のヘアピン"
+                         },
+    "references":  [
+                       "assets/references/cute_neutral_03.png",
+                       "assets/avatars/cute_a_base.png"
+                   ],
+    "reuse":  "Reference design and anatomy only; no extracted pixel parts reused.",
+    "parts_candidates":  [
+                             "front/back long hair",
+                             "layered robe outfit",
+                             "crescent pearl hairpin"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; clean transparent edge finishing pending.",
+                        "Flattened review design, not assembled customization parts; compatibility untested.",
+                        "Canvas registration and three-head proportion require technical verification before integration."
+                    ],
+    "prompt":  "KYARA design No.03: ONE assembled full-body CUTE Type A static avatar for approval. Primary visual reference IMAGE 1 is the blue long-haired character in layered Japanese-Western robes. Inherit its exquisite refined rendering, ice-blue hair with pale lavender shadows, elegant delicate eye contours, sheer textiles, fine botanical embroidery, gold details and sophisticated fantasy fashion. IMAGE 2 brown CUTE A is ONLY the exact three-head body proportions, front-facing neutral open-palmed pose and placement template, not the artistic design or palette.\nCreate a distinct customization coordinate: clearly open slender almond eyes with luminous JADE GREEN irises; gently arched fine eyebrows; calm closed neutral mouth. Hair: long soft ice-blue waves, HALF-UP gathered at back, two slender face-framing locks, ends reaching waist behind shoulders, no braid, no hair over eyes or hands, front torso visible. Small pale-gold crescent hair pin at image-right temple, with ONE short pearl drop, no flower or ear-chain.\nOutfit: refined loose Japanese-Western long layered robe/jacket in PALE CELADON BLUE-GREEN with ivory lapels, sheer flowing outer sleeves with understated tiny pale-gold leaf embroidery, ivory high-collared shirt with modest neck ribbon, pale gold narrow sash; darker muted teal wide hakama trousers visible through split-front robe, ivory ankle shoes with restrained gold trim. Preserve fabric translucency and subtle shadows, not whitewashed; celadon/ivory/gold clearly distinct from prior navy coordinates. No props or perfume bottle. No floral hair ornament.\nExactly three-head CUTE anatomy from image 2, front-facing upright body, both arms slightly out and open palms, centered x512 on 1024x1536 canvas, crown about y80 and feet bottom y1440. Premium social game illustration, delicate painterly fine linework, absolutely not plastic 3D, flat cartoon or icon.\nThis single flattened design will later supply front/back long hair, robe/outfit, crescent hairpin and recolor-mask candidates; no claim of already separated layers. Keep overlaps restrained for future separation.\nOutput ONE transparent-background PNG, clean alpha edge. No painted background, halo, vignette, fog, glowing aura or cast shadow OUTSIDE figure; highlights only inside hair/cloth. No text, panels, part sheets, watermarks or extra figures.",
+    "file":  "assets/avatars/designs/kyara_03_cute_a_celadon.png"
+}

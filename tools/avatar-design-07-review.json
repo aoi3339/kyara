@@ -1,0 +1,35 @@
+﻿{
+    "number":  "07",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-7226f0e8-1fd0-4617-a12d-6e94e2863698.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type B",
+                             "eyes":  "たれ目",
+                             "iris":  "澄んだ青",
+                             "eyebrows":  "すっきり平行眉",
+                             "hair":  "編み込みミディアムウェーブ",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "花刺繍の和洋レイヤード",
+                             "outfit_color":  "藍×生成り×金",
+                             "accessory":  "花・金枝・タッセルの髪飾り"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+                       "assets/avatars/anime_b_base.png"
+                   ],
+    "reuse":  "Approved 01 coordinate adapted artistically to ANIME B, not extracted or composited pixels.",
+    "parts_candidates":  [
+                             "ANIME B medium braided hair",
+                             "ANIME B layered jacket/skirt",
+                             "existing flower/branch/tassel design adapted for ANIME B"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; transparent finishing pending.",
+                        "Head/body proportions and eye/brow shape labels require verification before integration.",
+                        "Flattened review design; layer/mask/store compatibility untested."
+                    ],
+    "prompt":  "KYARA new design No.07, ONE ANIME Type B full-body static avatar coordinate for review. Image 1 is approved CUTE design No.01: its ice-blue hair, exquisite refined Japanese fantasy tailoring, gold botanical embroidery, sheer sleeves, indigo/ivory/gold textiles and flower/branch/tassels are the PRIMARY VISUAL DESIGN. Adapt this SAME existing coordinate to adult seven-head ANIME anatomy. Image 2 is ONLY anatomy/pose/registration template: preserve its seven-head head/body ratio, healthy balanced build, face position, limb lengths and open-palmed frontal stance. Do not carry over brown palette.\nConfiguration: ICE BLUE medium shoulder-length soft waves with delicate side braid; match image 1 hairstyle vocabulary and icy blue/lavender shade, no new hair color. Open gentle TAREME eyes with subtly downturned outer corners, clear luminous BLUE irises, fine nearly straight brows; small calm closed-mouth smile, no sleepy slits. Ivory five-petal flower, pale-gold branch and TWO blue tassels at image-right side hair, same existing No.01 accessory, no added jewelry or categories.\nAdapt No.01 navy/ivory embroidered layered jacket, ivory high collar and modest ruffled front, fitted indigo waist and softly pleated knee-to-mid-calf indigo skirt with ivory underlayer, fine gold botanical embroidery on lapels and hem, wide semi-sheer ivory sleeves embroidered subtly, narrow ivory sash with gold cord. Ivory/navy strap shoes with discreet gold detail. Preserve precise textile quality and transparent fabric detail. Elegant adult tailoring, neither pinched narrow waist nor extremely thin limbs. Not armor, no weapons, no perfume bottle or props.\n1024x1536 full-body portrait, head crown near y80, feet near y1440, center x512, front facing basic static stance with both open palms slightly out. Match image 2 seven-head anatomy, NOT image 1 chibi proportions. Hair does not cover eyes, front bodice or hands.\nPremium softly painterly social-game anime illustration with fine clean lines and luminous eyes, not plastic 3D or flat cartoon. One assembled design, not parts or panels.\nTRANSPARENT alpha background, clean silhouette, no external glow, halo, haze, aura, vignette, scenery, ground shadow or painted background. No text, frame, logo, watermark, swatches or other figures.",
+    "file":  "assets/avatars/designs/kyara_07_anime_b_iceblue.png"
+}

@@ -1,0 +1,36 @@
+﻿{
+    "number":  "04",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-ac210f65-04fe-4e67-b3a9-52e79e13f77d.png",
+    "selection_labels":  {
+                             "style":  "CUTE",
+                             "type":  "Type B",
+                             "eyes":  "切れ長目",
+                             "iris":  "藤色",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "ストレートロング・サイド留め",
+                             "hair_color":  "銀白",
+                             "outfit":  "透け袖の和洋ラップジャケット",
+                             "outfit_color":  "薄桜×生成り×金",
+                             "accessory":  "真珠とリボンのヘアピン"
+                         },
+    "mouth_policy":  "Fixed basic closed mouth in MAKE; not a selectable customization field. Automatic expressions only in post-creation store experience.",
+    "references":  [
+                       "assets/references/cute_female_02.png",
+                       "assets/avatars/cute_b_base.png"
+                   ],
+    "reuse":  "Design/proportion references only, no extracted pixels reused.",
+    "parts_candidates":  [
+                             "straight long front/back hair",
+                             "wrap jacket/skirt outfit",
+                             "pearl ribbon hairpin"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; transparent edge finishing pending.",
+                        "Generated eyes remain rounder than primary almond reference; eye standardization not verified.",
+                        "Flattened design; separation, registration, masks and store compatibility untested."
+                    ],
+    "prompt":  "KYARA new design No.04. Produce ONE full-body CUTE Type B avatar coordinate for review.\nImage 1, the exquisite blue-haired flower character, is the PRIMARY design world and rendering-quality reference: delicate Japanese fantasy couture, translucent luminous hair and irises, intricate restrained embroidery, softly painted silk, refined facial linework. Image 2 is ONLY the technical template for exactly three-head anatomy, face placement and neutral open-palmed stance. Do not copy the brown palette.\nNEW coordinate with distinct parts: SILVER-WHITE long straight silky hair, cool faint lavender shading, fine smooth strands rather than waves, neatly parted wispy bangs above eyes, ends at waist behind shoulders, one small gathered section with a dusty-rose narrow ribbon on image-right. Clearly open elegant almond eyes, luminous WISTERIA VIOLET irises, fine gently arched eyebrows, tiny soft closed smile. No sleepy eyelids or harsh makeup. Ivory pearl hairpin with small gold geometric frame integrated at the ribbon, no flowers, moon or ear chains.\nOutfit: pale SAKURA PINK tailored short kimono-inspired wrap jacket with slim waist and elegantly wide translucent sleeves, ivory high collar and inner blouse, fine pale-gold flowing grass embroidery on cuffs and jacket hem, knee-length softly flared layered ivory skirt with pale rose inset panels, narrow ivory sash with small gold clasp, ivory strap shoes with dusty-rose toe accent. Maintain an airy but sharply detailed silhouette, subtle textile shadows and beautiful Japanese palette. Do not reuse navy vest or celadon long robe silhouettes. No perfume bottle, props or handheld items.\nExact CUTE B body proportions and frontal face/body placement from image 2: three-head figure, both arms slightly out with open palms, feet bottom y1440, head crown near y80, centered x512 on 1024x1536 portrait canvas; full figure visible. Hair behind sleeves, eyes/hands/front bodice unobscured for future part separation.\nPremium social-game hand-painted illustration quality, not flat cartoon or plastic 3D. This is one assembled design preview, not layers or a parts sheet.\nTRUE transparent alpha background, clean outer silhouette, no painted background, aura, vignette, halo, cast shadow or glow outside figure. Light reflections stay inside hair and clothes. No text, watermark, extra characters, panels or swatches.",
+    "file":  "assets/avatars/designs/kyara_04_cute_b_sakura.png"
+}

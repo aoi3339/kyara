@@ -1,0 +1,34 @@
+﻿{
+    "number":  "02",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-b555d24b-87ed-41ec-81fe-6bdb1d59a7a8.png",
+    "selection_labels":  {
+                             "style":  "CUTE",
+                             "type":  "Type A",
+                             "eyes":  "切れ長目",
+                             "iris":  "澄んだ青",
+                             "eyebrows":  "すっきり平行眉",
+                             "hair":  "横流しショート・サイド編み込み",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "刺繍ベストと袴風ボトム",
+                             "outfit_color":  "藍×生成り×金",
+                             "accessory":  "雫のイヤーカフ・チェーン"
+                         },
+    "references":  [
+                       "assets/references/cute_male_01.png",
+                       "assets/avatars/cute_a_base.png"
+                   ],
+    "reuse":  "Reference design and anatomy only; no extracted pixel parts reused.",
+    "parts_candidates":  [
+                             "hair",
+                             "waistcoat/blouse/hakama outfit",
+                             "ear cuff/chain ornament"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; transparent edge finishing pending.",
+                        "Single flattened design preview, no actual customization assembly or compatibility proof."
+                    ],
+    "prompt":  "Use case: stylized-concept / identity-preserve. KYARA new design No.02, ONE CUTE Type A avatar, companion to the blue-haired CUTE collection.\nImage 1, the ice-blue-haired aristocratic boy in embroidered navy waistcoat and hakama, is the PRIMARY visual design and rendering-quality standard. Image 2, brown-haired CUTE A, is ONLY the technical three-head body proportions, face position and open-palmed front standing pose template. Do not adopt its brown palette or plain costume.\nCreate a distinct new coordinate inheriting image 1\u0027s refined Japanese fantasy fashion, translucent blue eyes, softly luminous ice-blue hair, detailed silk/gold botanical embroidery, delicate restrained linework, elegance and premium social-game illustration quality.\nExact customization configuration: CUTE / Type A. Clearly open slender almond eyes, blue irises, calm attentive expression, fine nearly straight eyebrows and small neutral closed mouth. Hair: softly swept asymmetrical medium-short layered ice-blue hair, one fine side braid continuing just to shoulder on image-left; forehead partly visible, no hair over eyes. This is a NEW short-to-medium braid variation, not the reference\u0027s very long loose side ponytail. Outfit: fitted midnight-indigo waistcoat with delicate pale-gold leaf embroidery, ivory high-collared blouse and small layered neck ruffle, generously folded ivory sleeves with subtle semi-sheer side panels, midnight-indigo wide cropped hakama trousers with ivory underfolds, fine ivory waist sash with gold cord, dark navy low ankle shoes with tasteful small gold edging. Accessory: ONE pale-gold ear cuff and fine chain on image-right ear, a small blue teardrop terminal, no flower, no crown, no perfume bottle.\nKeep gold embroidery detailed yet sparse enough for textile form to remain clear. Natural delicate highlights and rich cloth texture, NOT flat cartoon, vector or plastic 3D toy. Keep coordinated blue, ivory and gold palette.\nTechnical: target canvas 1024x1536, whole character facing front, exact CUTE A three-head anatomy and body/face placement from image 2, crown about y80, feet bottom y1440, centered x512. Preserve hands/open palms slightly out to sides and leg lengths. Static neutral basic pose, no held objects, no walking or motion. Design is for future eyes/brows, front/back hair, outfit, accessory and recolor mask separation, but output ONE fully assembled character only, not a parts sheet.\nCompletely transparent background, clean alpha silhouette. Absolutely no glow or halo OUTSIDE the silhouette, no ground shadow, vignette, scenery or painted background. Hair highlights stay INSIDE hair. No text, labels, logos, frames or extra characters.",
+    "file":  "assets/avatars/designs/kyara_02_cute_a_iceblue.png"
+}

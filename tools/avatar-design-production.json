@@ -1,0 +1,65 @@
+﻿{
+    "status":  "design_approved_not_integrated",
+    "date":  "2026-12-14",
+    "engine":  "built_in_imagegen",
+    "design_basis":  "Blue-haired characters are the artistic standard; brown base avatars are technical anatomy and registration templates.",
+    "counts":  {
+                   "existing_base_avatars":  4,
+                   "existing_blue_avatars":  3,
+                   "new_design_images_generated":  10,
+                   "new_design_images_approved":  8,
+                   "new_design_goal":  17,
+                   "remaining_not_generated":  8,
+                   "store_experience_images":  20,
+                   "parts_extracted_from_this_design":  0,
+                   "distinct_new_designs_generated":  9,
+                   "revision_images_generated":  1
+               },
+    "designs":  [
+                    {
+                        "number":  "01",
+                        "file":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+                        "status":  "user_approved",
+                        "selection_labels":  {
+                                                 "style":  "CUTE",
+                                                 "type":  "Type B",
+                                                 "eyes":  "切れ長目",
+                                                 "iris":  "澄んだ青",
+                                                 "eyebrows":  "ゆるいアーチ",
+                                                 "hair":  "編み込みミディアムウェーブ",
+                                                 "hair_color":  "アイスブルー",
+                                                 "outfit":  "花刺繍の和洋レイヤード",
+                                                 "outfit_color":  "藍×生成り×金",
+                                                 "accessory":  "花・金枝・タッセルの髪飾り"
+                                             },
+                        "references":  [
+                                           "assets/references/cute_female_02.png",
+                                           "assets/avatars/cute_b_base.png"
+                                       ],
+                        "reuse":  "Design and proportions referenced; no extracted source pixels or functional compositing claimed.",
+                        "parts_candidates":  [
+                                                 "front/back hair",
+                                                 "outfit",
+                                                 "flower/branch/tassel ornament"
+                                             ],
+                        "limitations":  [
+                                            "Outer glow remains; clean transparent part production pending.",
+                                            "No layer compatibility or recolor mask validation yet.",
+                                            "Labels are proposed customization names; new options not yet integrated."
+                                        ],
+                        "prompt":  "Use case: identity-preserve / stylized-concept.\nAsset: KYARA character production No.01, ONE CUTE Type B full-body static customization design for review.\nImage 1 (blue-haired flower-adorned character) is the PRIMARY ARTISTIC DESIGN AND QUALITY STANDARD, not just a mood board. Inherit her clear luminous blue almond eyes, refined elegant expression, ice-blue hair with pale lavender shadows, intricate navy/ivory/pale-gold embroidery, delicate accessories, translucency and premium Japanese fantasy fashion rendering. Image 2 (brown bob girl) is ONLY the technical body/proportion/pose registration template. Her brown color palette and plain clothing are NOT the artistic target.\nMake a coherent NEW coordinate derived from image 1, not a duplicate: shoulder-to-upper-chest length soft ice-blue waves, one delicate braided side section, ivory five-petal flower and small gold branch with TWO fine blue tassels on image-right hair, no flowers elsewhere. Clearly open elegant almond eyes with visible blue irises; gently arched fine brows, soft closed-mouth smile. No sleepy slits or angry makeup.\nClothing: short layered Japanese-Western jacket with translucent generous sleeves, ivory high collar and blouse, navy fitted waist and knee-length softly pleated skirt, subtle fine gold botanical embroidery on jacket edges and hem, ivory/gold narrow sash. Navy and ivory strap shoes. Refined blue/ivory/gold coordinated palette. Preserve the sophisticated textile shading, embroidered detail and soft fine lines of image 1. This is refined game-character art, not a simplified toy, vector, flat cartoon or 3D render.\nTECHNICAL CONSTRAINTS: exactly three-head CUTE proportions and underlying body silhouette/limb proportions from image 2; front facing, symmetrical neutral standing body; arms slightly out, both open palms matching image 2, no objects held; face and eye centers at same locations as image 2; whole figure centered x512 on a 1024x1536 canvas, feet bottom y1440, crown near y80, do not crop. Hair should remain visually separable from sleeves; no hair covering eyes, hands or front torso. Design for later hair-front/hair-back, eyes, brows, body/outfit, accessory and color-mask layers; this output is a single flattened DESIGN REVIEW image, do not draw separate parts or a sheet.\nBackground must be COMPLETELY transparent alpha with a clean edge: NO atmospheric glow, halo, vignette, cast shadow, scenery or white/black painted background. ONE full-body figure only. No text, letters, logo, watermark, frame or swatches."
+                    }
+                ],
+    "pending_review_record":  "tools/avatar-design-09-review.json",
+    "approved_design_02_record":  "tools/avatar-design-02-review.json",
+    "approved_design_03_record":  "tools/avatar-design-03-review.json",
+    "approved_design_04_record":  "tools/avatar-design-04-review.json",
+    "adopted_new_hair_colors":  [
+                                    "アイスブルー",
+                                    "銀白"
+                                ],
+    "approved_design_05_record":  "tools/avatar-design-05-r2-review.json",
+    "approved_design_06_record":  "tools/avatar-design-06-review.json",
+    "approved_design_07_record":  "tools/avatar-design-07-review.json",
+    "approved_design_08_record":  "tools/avatar-design-08-review.json"
+}

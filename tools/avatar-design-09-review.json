@@ -1,0 +1,34 @@
+{
+  "number": "09",
+  "status": "awaiting_user_approval",
+  "engine": "built_in_imagegen",
+  "preview_source": "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-ce6f5c6f-aee9-47f1-acd2-9eb1555c1325.png",
+  "selection_labels": {
+    "style": "CUTE",
+    "type": "Type A",
+    "eyes": "丸目",
+    "iris": "琥珀",
+    "eyebrows": "すっきり平行眉",
+    "hair": "横流しショート",
+    "hair_color": "銀白",
+    "outfit": "和洋テーラードジャケット",
+    "outfit_color": "墨×生成り×金",
+    "accessory": "雫のイヤーカフ・チェーン"
+  },
+  "references": [
+    "assets/avatars/designs/kyara_02_cute_a_iceblue.png",
+    "assets/avatars/designs/kyara_04_cute_b_sakura.png"
+  ],
+  "reuse": "02 face/anatomy/accessory vocabulary and 04 adopted silver-white palette referenced; no extracted pixel parts reused.",
+  "parts_candidates": [
+    "short hair without braid",
+    "modern wrap tailored jacket and trousers",
+    "existing ear accessory fit"
+  ],
+  "limitations": [
+    "Outer glow remains, clean transparency pending.",
+    "Three-head anatomy, registration and eye-shape label need verification.",
+    "Flattened review design; masks/layers/store compatibility untested."
+  ],
+  "prompt": "KYARA design No.09: ONE CUTE Type A three-head avatar coordinate. Image 1 approved blue-haired CUTE A No.02 is the PRIMARY face identity, three-head anatomy/registration, neutral open-palmed pose, delicate Japanese fantasy/social-game rendering and refined embroidery standard. Image 2 approved No.04 is ONLY the adopted SILVER-WHITE hair color/shading reference, not its long hair or pink skirt.\nCoordinate: SILVER-WHITE short softly layered SIDE-SWEPT hair, smooth softly separated strands with faint cool lavender shadows, no braid or ponytail. Luminous AMBER ROUND eyes, natural open gaze, fine STRAIGHT eyebrows, tiny neutral closed mouth. Preserve image 1's face identity and three-head scale, adapting eye shape. Same already-adopted pale-gold ear cuff with fine chain and small BLUE teardrop on image-right ear. No new accessory category.\nNEW outfit candidate: refined short CHARCOAL kimono-inspired tailored jacket, asymmetric overlapping front, fine pale-gold botanical embroidery along collar/cuffs, ivory high-collared blouse without large neck ruffles, narrow ivory sash, charcoal tapered ankle-length trousers, ivory/navy low ankle shoes with subtle gold detail. Neat restrained silhouette, softly full sleeves but NOT a long robe, skirt, long coat or armored costume. Keep textile texture and rich charcoal shadows visible, balanced charcoal/ivory/gold palette. No new hair colors and no extra accent or accessory categories. Luxurious delicate detail rather than flat simplified icon.\nImage 1 EXACT three-head CUTE A proportions, front-facing basic stance, both open palms slightly out, head/eye centers fixed, canvas 1024x1536, x center512, crown near y80, feet bottom near y1440. Healthy balanced anatomy, not skinny. Hands/eyes/front torso visible, no hair covering eyes. No held items, motions or poses.\nOne assembled design preview, not yet composited parts. Future candidates short hair, modern kimono-jacket outfit and fitting of existing ear ornament.\nGenuinely transparent alpha background with CLEAN outer edge, no outside glow, halo, vignette, haze, cast shadow, aura or scenery. Retain light inside character fabrics/hair only. No panels, text, logos, watermark, palette swatches, parts sheet or extra figures."
+}

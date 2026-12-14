@@ -1,0 +1,37 @@
+﻿{
+    "number":  "06",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-8e707f28-fa78-42b4-bd93-d5a63467422e.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type B",
+                             "eyes":  "丸目",
+                             "iris":  "藤色",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "ストレートロング・サイド留め",
+                             "hair_color":  "銀白",
+                             "outfit":  "透け袖の和洋ラップジャケット",
+                             "outfit_color":  "薄桜×生成り×金",
+                             "accessory":  "真珠とリボンのヘアピン"
+                         },
+    "mouth_policy":  "Fixed basic closed smile, not selectable in MAKE.",
+    "references":  [
+                       "assets/references/cute_female_02.png",
+                       "assets/avatars/anime_b_base.png",
+                       "assets/avatars/designs/kyara_04_cute_b_sakura.png"
+                   ],
+    "reuse":  "04\u0027s adopted hair/outfit/accessory design and color categories adapted to ANIME B; no extracted pixels reused.",
+    "parts_candidates":  [
+                             "ANIME B straight long hair",
+                             "ANIME B wrap jacket/skirt",
+                             "ANIME B fitted existing pearl ribbon hairpin"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; transparent finishing pending.",
+                        "Seven-head anatomy and registration require measurement.",
+                        "Flattened design, not actual customization assembly; layers/masks and store compatibility untested."
+                    ],
+    "prompt":  "KYARA production design No.06: ONE ANIME Type B full-body static avatar for approval.\nImage 1 blue-haired flower character sets PRIMARY artistic world and quality: exquisite Japanese fantasy fashion, transparent luminous hair/eyes, fine pale-gold embroidery, refined silky fabrics and delicate linework. Image 2 brown ANIME B is ONLY anatomical template: reproduce exactly its adult seven-head proportions, face/body scale, balanced build, pose and placement, NOT chibi. Image 3 adopted silver-white CUTE design No.04 provides the EXISTING coordinate to adapt into seven-head ANIME B, not a new palette or accessory.\nConfiguration: naturally open ROUND eyes adapted elegantly to adult anime face, luminous WISTERIA VIOLET irises; gently arched fine eyebrows; small calm closed smile. SILVER-WHITE straight waist-length hair with cool faint lavender shadows, wispy parted bangs above eyes, small gathered side section on image-right. Exactly existing No.04 pearl-in-gold-geometric-frame hairpin with dusty-rose narrow ribbon. No flowers, additional jewelry or new accessory types.\nAdapt No.04 outfit faithfully to seven-head anatomy: PALE SAKURA PINK kimono-inspired wrap jacket, fine pale-gold flowing grass embroidery, ivory high collar and inner blouse, soft wide translucent sleeves with refined embroidery, narrow ivory sash with gold clasp; softly flared knee-to-mid-calf layered ivory skirt with pale rose inset panels; ivory strap shoes with dusty-rose toe accents. Maintain sophisticated adult fashion fit, healthy natural proportions, not excessively narrow shoulders, pencil-thin waist or limbs. No corset exaggeration. Preserve subtle textile shading, translucency and fine decorative details. Same adopted SILVER-WHITE, VIOLET, SAKURA/IVORY/GOLD colors only.\nFront-facing upright basic pose, both arms slightly out and palms open, image 2\u0027s hand placement, no held objects, no motion. Whole body on 1024x1536 portrait canvas, centered x512, crown near y80, feet bottom near y1440. Keep image 2\u0027s seven-head head size and leg lengths; don\u0027t enlarge head to chibi. Hair behind sleeves; hands, eyes and front bodice visible for future part separation.\nPremium softly painterly Japanese social-game anime illustration, not photorealism, plastic 3D, flat vector or chibi. One assembled design preview, no part sheet.\nCompletely transparent alpha background with clean silhouette, no background color, outside glow, haze, aura, vignette or ground shadow. No extra figures, text, panels, swatches, watermark or logos.",
+    "file":  "assets/avatars/designs/kyara_06_anime_b_sakura.png"
+}

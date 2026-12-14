@@ -1,0 +1,37 @@
+﻿{
+    "number":  "05",
+    "status":  "revision_requested",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-961385b8-519d-4bc2-ba7d-75b1ba52d5c8.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type A",
+                             "eyes":  "たれ目",
+                             "iris":  "琥珀",
+                             "eyebrows":  "すっきり平行眉",
+                             "hair":  "横流しショート",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "刺繍ロングコート",
+                             "outfit_color":  "藍×生成り×金",
+                             "accessory":  "雫のイヤーカフ・チェーン"
+                         },
+    "mouth_policy":  "Fixed basic mouth in MAKE, not a selectable field.",
+    "references":  [
+                       "assets/references/cute_male_01.png",
+                       "assets/avatars/anime_a_base.png"
+                   ],
+    "reuse":  "Existing artistic design vocabulary, adopted ice-blue palette and ear cuff motif referenced; no pixel extraction or functional reuse yet.",
+    "parts_candidates":  [
+                             "ANIME A short hair",
+                             "ANIME A coat outfit",
+                             "ear ornament adapted from 02"
+                         ],
+    "limitations":  [
+                        "Outer glow remains; transparent finishing pending.",
+                        "Seven-head proportion and registration must be measured before integration.",
+                        "Eye opening and droop shape require compatibility checks.",
+                        "Flattened design; masks/layers/store compatibility untested."
+                    ],
+    "prompt":  "KYARA design No.05, ONE ANIME Type A full-body avatar. Image 1 blue-haired CUTE aristocrat is PRIMARY artistic/world reference: translucent ice-blue hair, refined eyes, ivory/indigo/pale-gold couture, delicate embroidery, sophisticated Japanese fantasy fashion and high-end game illustration. Image 2 brown ANIME A is ONLY the anatomical/pose/registration template. IMPORTANT: output MUST have image 2\u0027s adult ANIME seven-head proportions, small head and long limbs, NOT image 1\u0027s chibi anatomy. Preserve target slim build and face position.\nCoordinate: short softly layered side-swept ICE BLUE hair (same adopted ice-blue palette, no new hair color, no long braid or ponytail), luminous AMBER eyes with subtly downturned gentle outer corners (soft tareme, clearly open, not sleepy), fine straight eyebrows, small calm closed-mouth smile. Refined young adult face. Pale-gold ear cuff with fine chain and small blue teardrop at image-right ear: reuse adopted accessory design vocabulary, no new accessory category.\nOutfit: INK INDIGO tailored knee-length split-front long coat inspired by Japanese haori, clean fitted shoulders, subtle pale-gold leaf embroidery confined to lapels/cuffs/hem, sheer ivory insert near sleeve edges, ivory high-collared shirt with discreet small neck tie, indigo waistcoat, ivory narrow waist sash, slim indigo straight trousers and polished navy ankle boots. Sophisticated modern tailoring with Japanese layering, premium textures, not a battle costume, no armor or weapons. Restrained INDIGO/IVORY/GOLD adopted palette, no extra accent colors.\nTechnical: 1024x1536 portrait, whole body centered x512, feet bottom y1440, crown near y80, reproduce image 2 exact seven-head scale, eye centers/body/hand placement. Front-facing upright basic stance, arms slightly out, both palms open exactly as image 2, no props or motions. Hair does not cover eyes; coat split reveals trouser silhouette and hands unobstructed.\nPremium softly painterly anime illustration, delicate linework, intricate realistic textile folds, translucent luminous eyes, no plastic 3D or chibi. One assembled design for review, not yet separate customization parts. Future candidate layers hair, eyes, brows, longcoat outfit and existing ear accessory.\nGenuinely TRANSPARENT alpha background with clean silhouette: absolutely no aura, halo, vignette, colored haze, ground shadow or glow outside character. No scenery, background, text, panels, swatches, logo or watermark. ONE figure only.",
+    "latest_revision_record":  "tools/avatar-design-05-r2-review.json"
+}
