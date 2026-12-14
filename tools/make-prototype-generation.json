@@ -1,0 +1,49 @@
+{
+  "status": "prototype_review_required",
+  "date": "2026-12-14",
+  "engine": "built_in_imagegen",
+  "approved_design_count": 6,
+  "target": "cute_b",
+  "reference": "assets/avatars/cute_b_base.png",
+  "future_almond_eyes_reference": {
+    "user_instruction_date": "2026-12-14",
+    "status": "implemented_for_cute_b_only",
+    "character_references": [
+      "assets/references/cute_female_02.png",
+      "assets/references/cute_male_01.png",
+      "assets/references/cute_neutral_03.png"
+    ],
+    "shape_comparison": "assets/references/parts/avatar_eyes_selection_3types.png",
+    "cute_b_layout_reference": "assets/references/ui_eyes_cute_b.png",
+    "anime_a_layout_reference": "assets/references/ui_eyes_anime_a.png",
+    "direction": "Use the slender, horizontally elongated eyes and refined outer-corner contours shown in the user-designated character references. Cross-check the rightmost almond-eye examples in the comparison and UI sheets. Preserve iris highlights and refined lashes; do not merely shrink round eyes or substitute closed or drooping eyes.",
+    "invariants": "Apply eye shape only to the approved target avatar. Preserve the target's brown iris default, face identity, original eye centers, skin, eyebrows, hair, outfit, three/seven-head proportions and canvas registration. Do not import the reference characters' blue hair, blue irises, clothing, accessories or mouth expression.",
+    "scope": "The user explicitly requested selectable almond eyes after reference registration. One additional CUTE B eye design was generated and integrated. Other avatar types have not been rolled out."
+  },
+  "shared_prompt": "Use case: identity-preserve / precise-object-edit. Technical prototype asset for KYARA CUTE B. Edit the attached approved character. Output exactly 1024x1536 transparent PNG, same original canvas, character center x512, feet y1440, no rescaling or reframing. Preserve fine Japanese social-game quality, original brown palette, lighting, soft outlines, three-head proportions. No text, labels, border, scenery, extra characters, glow or watermark. Do not invent a new character.",
+  "edits": {
+    "almond_eyes": "Use case: precise-object-edit / identity-preserve. Image 1 is the EDIT TARGET, approved KYARA CUTE Type B, brown bob, brown eyes, ivory embroidered costume, full body. Image 2 is an eye-shape UI reference: use ONLY the rightmost portrait labelled 切れ長. Image 3 is an additional eye-shape/style reference: slender horizontally elongated eyes with refined outer corners, NOT its blue coloring or costume. Change ONLY both open eye shapes of Image 1 into distinct elegant almond-shaped kirenaga eyes, a narrower vertical opening than the round original and gently extended pointed outer corners; preserve rich brown irises, iris centers, reflections and soft fine lashes. Eyes must remain open and visibly different from drooping eyes. Do NOT make sleepy slit eyes or angry eyes. Preserve the original face identity, eyebrow shape and position, nose, closed calm mouth, brown hair, costume, hands, pose and 3-head proportions EXACTLY. Output 1024x1536 transparent PNG with the same canvas and eye centers, no reframing, full body at original position center x512 feet y1440. No labels, background, shadow halo, particles, text or logo. This will be used as a small local eyes-only patch over the unchanged approved base.",
+    "eyes": "Change ONLY both eye shapes to gently drooping eyes (tareme). Preserve brown iris color, highlights, eyebrows, nose, mouth, hair, costume and all geometry. Keep both pupils at EXACT original centers. Return the full character canvas for a local eye patch extraction.",
+    "brows": "Change ONLY both eyebrows to delicately arched eyebrows. Preserve both eyes, iris color, hair, nose, mouth, costume and all geometry. Return full character canvas for local brow patch extraction.",
+    "hair": "Replace ONLY the brown short bob with brown shoulder-length softly layered hair with the same delicate side braid. Keep the entire FACE pixel-position and face geometry absolutely fixed, same eye centers, skin, costume, hands, legs, feet and basic pose. No hair over the eyes. Return full character canvas; old bob must be fully replaced without changing identity.",
+    "outfit": "Replace ONLY the clothes from the neck down with a tasteful ivory and muted-taupe modern Japanese layered jacket outfit, matching fine gold botanical embroidery. Keep head, hair, face, exposed hands, legs, shoes and exact basic open-palms pose unchanged. Preserve three-head doll proportions and foot position. Return full character canvas.",
+    "ornament": "Add ONLY one small elegant ivory flower with subtle pale-gold detailing at the right side of the image in the hair, near x725,y260 in a 1024x1536 canvas. Keep all existing hair, face, eyes, clothes, pose and silhouette fixed elsewhere. No other jewelry changes. Return full character canvas for accessory patch extraction."
+  },
+  "derived_files": {
+    "head_layers": 2,
+    "body_layers": 3,
+    "eye_patch": 2,
+    "eyebrow_patch": 1,
+    "ornament_patch": 1,
+    "cloth_masks": 2,
+    "png_total": 11,
+    "embedded_mask_script": 1
+  },
+  "limitations": [
+    "Head layers include the matching face; this does not yet prove a universal clean-head/body asset architecture.",
+    "Hair color boundaries require further quality work, especially at forehead and lower hair.",
+    "Cloth masks use color-based extraction; embroidery preservation requires further full-size inspection for all colors.",
+    "The modern outfit has no compatible bottle-holding sleeves. The probe refuses to replace it with the default outfit.",
+    "No store screen, movement, automatic reactions in MAKE, or four-avatar rollout was implemented."
+  ]
+}

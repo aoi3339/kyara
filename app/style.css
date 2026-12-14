@@ -8,3 +8,40 @@
 .plant{width:38px;height:34px;top:125px;right:42px;font-size:0;background:#b49b7b;border-radius:3px 3px 14px 14px;filter:none}
 .plant:before,.plant:after{content:"";position:absolute;width:24px;height:62px;top:-52px;background:#7a8969;border-radius:90% 10% 80% 15%;transform:rotate(-22deg);left:-2px}
 .plant:after{left:18px;top:-46px;transform:rotate(22deg);height:56px;background:#96a080}
+
+/* 採用アバター：基本画像と表情差分を同じ座標で重ねる。 */
+h1,h2{text-wrap:balance}
+.avatar-stack{position:relative;aspect-ratio:2 / 3;isolation:isolate}
+.avatar-stack img{display:block;width:100%;height:100%;object-fit:contain}
+.avatar-stack .avatar-expression{position:absolute;inset:0;pointer-events:none}
+[data-avatar]{position:relative;z-index:2}
+.character-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.character-choices .choice{padding:8px 4px;font-size:11px;letter-spacing:.03em;background:#fff8}
+.character-choices .choice img{display:block;width:100%;height:112px;object-fit:contain;margin-bottom:8px}
+.character-choices .choice[aria-pressed=true]{background:#e0e8dc;color:var(--ink);box-shadow:inset 0 0 0 2px var(--accent)}
+.choice:disabled{opacity:.45;cursor:default;box-shadow:none}
+#expression-hint{padding:12px;border-left:2px solid var(--gold);margin-bottom:16px}
+@media(max-width:420px){.character-choices .choice img{height:96px}}
+
+/* 拡大はMAKEのプレビューだけに適用し、表情差分も一緒に動かす。 */
+#character-preview{display:flex;flex-direction:column;align-items:center;padding:20px;gap:12px}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;z-index:3}
+.preview-toolbar .preview-label{position:static}
+.preview-toolbar .choice{background:var(--paper)}
+.preview-toolbar .choice[aria-pressed=true]{background:var(--accent)}
+.preview-viewport{position:relative;display:grid;place-items:center;width:100%;max-width:360px;height:360px;overflow:hidden}
+.preview-hint{text-align:center}
+#character-preview[data-mode=face] .preview-viewport [data-avatar]{position:absolute;inset:0}
+#character-preview[data-mode=face] .avatar-stack{position:absolute;max-width:none;width:170%;height:auto;left:50%;top:50%;transform:translate(-50%,-22.8%)}
+#character-preview[data-mode=face][data-type=anime] .avatar-stack{width:330%;transform:translate(-50%,-14.3%)}
+@media(max-width:800px){.preview-viewport{height:300px;max-width:300px}}
+.avatar-stack .avatar-tint{position:absolute;inset:0;pointer-events:none}
+.avatar-art,.avatar-art img,.avatar-stack>img{position:absolute;inset:0;width:100%;height:100%}
+.make-panel>h2{font-size:1.65rem;margin:18px 0 24px}
+#make-progress{display:block;width:100%;height:7px;margin-top:12px;accent-color:var(--accent)}
+.make-step-choices .choice img{display:block;width:105px;height:150px;object-fit:contain;margin:0 auto 12px}
+.make-step-choices .choice span{display:block;color:inherit;margin-top:6px}
+.make-review{display:grid;grid-template-columns:1fr 1.5fr;gap:0;margin:0}
+.make-review dt,.make-review dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.make-review dd .reset{margin-left:8px}
+.make-panel .actions{margin-bottom:20px}
