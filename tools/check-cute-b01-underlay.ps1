@@ -32,7 +32,7 @@ public static class UnderlayCompare {
 }
 '@
 $sourcePath=Join-Path $root 'assets/avatars/designs/kyara_01_cute_b_iceblue.png'
-$repairPath=Join-Path $root 'assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png'
+$repairPath=Join-Path $root 'assets/avatars/studies/cute_b_01_clean_underlay_review.png'
 $source=[Drawing.Bitmap]::new($sourcePath);$repair=[Drawing.Bitmap]::new($repairPath)
 try{
  if($source.Width-ne1024-or$source.Height-ne1536-or$repair.Width-ne1024-or$repair.Height-ne1536){throw 'Unexpected canvas dimensions'}
@@ -49,7 +49,7 @@ try{
   $board.Save((Join-Path $out 'underlay-face-comparison.png'),[Drawing.Imaging.ImageFormat]::Png);$font.Dispose()
  }finally{$g.Dispose();$board.Dispose()}
  $result=[ordered]@{
-  status='awaiting_user_review_not_production_ready';source='assets/avatars/designs/kyara_01_cute_b_iceblue.png';repair='assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png';canvas=@{width=$repair.Width;height=$repair.Height};source_sha256=(Get-FileHash $sourcePath).Hash;repair_sha256=(Get-FileHash $repairPath).Hash
+  status='awaiting_user_review_not_production_ready';source='assets/avatars/designs/kyara_01_cute_b_iceblue.png';repair='assets/avatars/studies/cute_b_01_clean_underlay_review.png';canvas=@{width=$repair.Width;height=$repair.Height};source_sha256=(Get-FileHash $sourcePath).Hash;repair_sha256=(Get-FileHash $repairPath).Hash
   eye_patch_registration_estimate=@{left=@{dx=$left[0];dy=$left[1];rgb_rmse=$left[2]};right=@{dx=$right[0];dy=$right[1];rgb_rmse=$right[2]};within_one_pixel=([Math]::Abs($left[0])-le1-and[Math]::Abs($left[1])-le1-and[Math]::Abs($right[0])-le1-and[Math]::Abs($right[1])-le1);method='RGB patch RMSE over +-10px; not an anatomical landmark measurement'}
   unedited_body_comparison=@{sampled_visible_pixels=$body[0];changed_pixels=$body[1];changed_percent=$body[2];mean_rgba_absolute_error=$body[3];raw_pixel_identity_pass=($body[1]-eq0)}
   transparency=@{corner_alpha=$repair.GetPixel(0,0).A;outside_left_alpha=$repair.GetPixel(100,400).A;outside_right_alpha=$repair.GetPixel(900,400).A}

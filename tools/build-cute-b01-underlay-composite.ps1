@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-$folder=Join-Path $root 'assets/avatars/studies/cute-b-01'
+$folder=Join-Path $root 'assets/avatars/studies'
 $qa=Join-Path $root 'qa-output/material-study-01'
 Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
@@ -42,8 +42,8 @@ public static class UnderlayComposite {
     }
    }
    result.Save(System.IO.Path.Combine(folder,"cute_b_01_underlay_composite_trial.png"),ImageFormat.Png);
-   keepMask.Save(System.IO.Path.Combine(folder,"mask_underlay_original_preserve.png"),ImageFormat.Png);
-   fillMask.Save(System.IO.Path.Combine(folder,"mask_underlay_repair_fill.png"),ImageFormat.Png);
+   keepMask.Save(System.IO.Path.Combine(folder,"cute_b_01_mask_underlay_original_preserve.png"),ImageFormat.Png);
+   fillMask.Save(System.IO.Path.Combine(folder,"cute_b_01_mask_underlay_repair_fill.png"),ImageFormat.Png);
    using(Bitmap saved=new Bitmap(System.IO.Path.Combine(folder,"cute_b_01_underlay_composite_trial.png"))) {
     long changed=0,bodyChanged=0,eyeChanged=0;int max=0;
     for(int y=0;y<1536;y++)for(int x=0;x<1024;x++) {
@@ -90,7 +90,7 @@ try{
    }finally{$font.Dispose();$g.Dispose();$board.Dispose()}
   }
  }finally{$composite.Dispose()}
- $record=[ordered]@{status='partial_composite_trial_visual_review_required';date='2026-12-14';source='assets/avatars/designs/kyara_01_cute_b_iceblue.png';approved_repair='assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png';output='assets/avatars/studies/cute-b-01/cute_b_01_underlay_composite_trial.png';generation_count=0;metrics=@{original_visible_pixels_preserved=$metrics[0];repair_or_blended_pixels_used=$metrics[1];protected_face_pixels=$metrics[2];protected_body_pixels=$metrics[3];protected_pixel_changes=$metrics[4];body_changes_below_y610=$metrics[5];protected_eye_pixel_changes=$metrics[6];max_protected_rgba_error=$metrics[7];original_style_restore_extra_pixels=$metrics[8];original_style_restore_changed_visible_pixels=$metrics[9]};quality=@{protected_pixel_identity_pass=($metrics[4]-eq0);protected_eye_pixel_identity_pass=($metrics[6]-eq0);original_body_below_y610_identity_pass=($metrics[5]-eq0);all_face_skin_and_brow_boundaries_verified=$false;clean_hair_removal_pass='manual_review_required';free_hair_or_ornament_swap=$false;production_ready=$false};limitations=@('Face core and retained eye/brow pixels are original; removed cast-shadow boundaries use repair source and feathering. Not all face pixels are identical.','Hair/ornament and shoulder hair-boundary pixels are deliberately removed, not counted as protected pixels.','Eyes/brows remain baked into the underlay; not a clean neutral face.','Original style restore uses original visible pixels, not an independent interchangeable hair asset.','No head/body resizing or additional image generation. No application integration.')}
+ $record=[ordered]@{status='partial_composite_trial_visual_review_required';date='2026-12-14';source='assets/avatars/designs/kyara_01_cute_b_iceblue.png';approved_repair='assets/avatars/studies/cute_b_01_clean_underlay_review.png';output='assets/avatars/studies/cute_b_01_underlay_composite_trial.png';generation_count=0;metrics=@{original_visible_pixels_preserved=$metrics[0];repair_or_blended_pixels_used=$metrics[1];protected_face_pixels=$metrics[2];protected_body_pixels=$metrics[3];protected_pixel_changes=$metrics[4];body_changes_below_y610=$metrics[5];protected_eye_pixel_changes=$metrics[6];max_protected_rgba_error=$metrics[7];original_style_restore_extra_pixels=$metrics[8];original_style_restore_changed_visible_pixels=$metrics[9]};quality=@{protected_pixel_identity_pass=($metrics[4]-eq0);protected_eye_pixel_identity_pass=($metrics[6]-eq0);original_body_below_y610_identity_pass=($metrics[5]-eq0);all_face_skin_and_brow_boundaries_verified=$false;clean_hair_removal_pass='manual_review_required';free_hair_or_ornament_swap=$false;production_ready=$false};limitations=@('Face core and retained eye/brow pixels are original; removed cast-shadow boundaries use repair source and feathering. Not all face pixels are identical.','Hair/ornament and shoulder hair-boundary pixels are deliberately removed, not counted as protected pixels.','Eyes/brows remain baked into the underlay; not a clean neutral face.','Original style restore uses original visible pixels, not an independent interchangeable hair asset.','No head/body resizing or additional image generation. No application integration.')}
  if((Get-FileHash $originalPath).Hash-ne$beforeOriginal-or(Get-FileHash $repairPath).Hash-ne$beforeRepair){throw 'Input images changed'}
  if($metrics[4]-ne0){throw 'Original protected pixels were not preserved'}
  [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'avatar-material-study/underlay-composite.json'),($record|ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))

@@ -1,7 +1,7 @@
 ﻿{
     "status":  "shape_approved_raw_frame_not_pixel_identical",
     "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
-    "repair":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
+    "repair":  "assets/avatars/studies/cute_b_01_clean_underlay_review.png",
     "canvas":  {
                    "height":  1536,
                    "width":  1024

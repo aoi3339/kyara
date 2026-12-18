@@ -16,7 +16,7 @@
                              "accessory":  "真珠とリボンのヘアピン"
                          },
     "references":  [
-                       "assets/avatars/cute_b_base.png",
+                       "assets/avatars/base/cute_b_base.png",
                        "assets/avatars/designs/kyara_04_cute_b_sakura.png",
                        "assets/avatars/designs/kyara_03_cute_a_celadon.png"
                    ],

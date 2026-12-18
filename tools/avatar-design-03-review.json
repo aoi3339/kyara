@@ -17,7 +17,7 @@
                          },
     "references":  [
                        "assets/references/cute_neutral_03.png",
-                       "assets/avatars/cute_a_base.png"
+                       "assets/avatars/base/cute_a_base.png"
                    ],
     "reuse":  "Reference design and anatomy only; no extracted pixel parts reused.",
     "parts_candidates":  [

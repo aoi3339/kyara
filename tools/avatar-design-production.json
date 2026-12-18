@@ -35,7 +35,7 @@
                                              },
                         "references":  [
                                            "assets/references/cute_female_02.png",
-                                           "assets/avatars/cute_b_base.png"
+                                           "assets/avatars/base/cute_b_base.png"
                                        ],
                         "reuse":  "Design and proportions referenced; no extracted source pixels or functional compositing claimed.",
                         "parts_candidates":  [

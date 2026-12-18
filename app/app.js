@@ -65,7 +65,7 @@ function choiceGroup(key,container) {
     const button=document.createElement('button');button.type='button';button.className='choice';button.textContent=label;button.dataset.key=key;button.dataset.value=id;
     if(key==='avatarType'){
       row.classList.add('character-choices');
-      const image=document.createElement('img');image.src=`../assets/avatars/${id}_base.png`;image.alt='';image.width=1024;image.height=1536;image.loading='lazy';button.prepend(image);
+      const image=document.createElement('img');image.src=`../assets/avatars/base/${id}_base.png`;image.alt='';image.width=1024;image.height=1536;image.loading='lazy';button.prepend(image);
     }
     button.addEventListener('click',()=>{state[key]=id;sampleRoom=false;save();render();});row.append(button);
   });group.append(row);container.append(group);
@@ -105,7 +105,7 @@ function renderMake(){
       makeOptions(key).forEach(([id,name])=>{
         const button=document.createElement('button');button.type='button';button.className='choice';button.dataset.makeKey=key;button.dataset.makeValue=id;button.textContent=name;
         if(key==='style'||key==='type'){
-          const image=document.createElement('img');image.alt='';image.width=1024;image.height=1536;image.src=`../assets/avatars/${key==='style'?id:makeValue('style')}_${key==='type'?id:makeValue('type')}_base.png`;button.prepend(image);
+          const image=document.createElement('img');image.alt='';image.width=1024;image.height=1536;image.src=`../assets/avatars/base/${key==='style'?id:makeValue('style')}_${key==='type'?id:makeValue('type')}_base.png`;button.prepend(image);
         }
         button.disabled=!KyaraMake.supported(key,id,makeDraft);
         if(button.disabled){const status=document.createElement('span');status.className='fine';status.textContent='素材検証待ち';button.append(status);}
@@ -163,7 +163,7 @@ function renderAvatar(container, selection) {
   const safe=validateState(selection);
   const frame=document.createElement('div');frame.className='avatar avatar-stack';
   const image=document.createElement('img');
-  image.src=`../assets/avatars/${safe.avatarType}_base.png`;
+  image.src=`../assets/avatars/base/${safe.avatarType}_base.png`;
   image.width=1024;image.height=1536;image.alt='';
   const type=choices.avatarType.find(([id])=>id===safe.avatarType)[1];
   frame.setAttribute('role','img');

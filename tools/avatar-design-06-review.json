@@ -18,7 +18,7 @@
     "mouth_policy":  "Fixed basic closed smile, not selectable in MAKE.",
     "references":  [
                        "assets/references/cute_female_02.png",
-                       "assets/avatars/anime_b_base.png",
+                       "assets/avatars/base/anime_b_base.png",
                        "assets/avatars/designs/kyara_04_cute_b_sakura.png"
                    ],
     "reuse":  "04\u0027s adopted hair/outfit/accessory design and color categories adapted to ANIME B; no extracted pixels reused.",

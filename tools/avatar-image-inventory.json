@@ -1,0 +1,367 @@
+[
+    {
+        "source":  "assets/avatars/anime_a_base.png",
+        "destination":  "assets/avatars/base/anime_a_base.png",
+        "sha256":  "1770489F2262CBE728985E54C21EC32828C5EC04837036A5E837016E0DBA9170"
+    },
+    {
+        "source":  "assets/avatars/anime_a_enjoy_fragrance.png",
+        "destination":  "assets/avatars/base/anime_a_enjoy_fragrance.png",
+        "sha256":  "9F6A2BB8AC88C411005240B7B6BF60BFD116037F758334D6CC1B153FBE81DACE"
+    },
+    {
+        "source":  "assets/avatars/anime_a_eyes_closed.png",
+        "destination":  "assets/avatars/base/anime_a_eyes_closed.png",
+        "sha256":  "CF8595CE3BD11200CB7961F5445656483B3BC151D903843E72A4A3DE55474D1B"
+    },
+    {
+        "source":  "assets/avatars/anime_a_hold_perfume.png",
+        "destination":  "assets/avatars/base/anime_a_hold_perfume.png",
+        "sha256":  "DA2620DD3056ADFAF4EEAA9DA369C7F256D011E0B5B6DA41BAAB7C297E973B5B"
+    },
+    {
+        "source":  "assets/avatars/anime_a_mouth_smile.png",
+        "destination":  "assets/avatars/base/anime_a_mouth_smile.png",
+        "sha256":  "DFC0F2EDFBF5B935678C2296AA253FB3927C8A87DF7B34CD871E43800ADB2862"
+    },
+    {
+        "source":  "assets/avatars/anime_a_mouth_soft_smile.png",
+        "destination":  "assets/avatars/base/anime_a_mouth_soft_smile.png",
+        "sha256":  "277116439866E54DC42E0ED843B58755DFA30823510519BC6BE97F4BE41E3AFE"
+    },
+    {
+        "source":  "assets/avatars/anime_b_base.png",
+        "destination":  "assets/avatars/base/anime_b_base.png",
+        "sha256":  "D755400BECF21BBCE01B0C6569ADADB326F74B172AFA5E876930ADEC1FA7095E"
+    },
+    {
+        "source":  "assets/avatars/anime_b_enjoy_fragrance.png",
+        "destination":  "assets/avatars/base/anime_b_enjoy_fragrance.png",
+        "sha256":  "CBEDF730B92501246177F618A45853A87370A6344824D749A8A1D4DD4C43F54C"
+    },
+    {
+        "source":  "assets/avatars/anime_b_eyes_closed.png",
+        "destination":  "assets/avatars/base/anime_b_eyes_closed.png",
+        "sha256":  "FA2B5EB0005A4003395A412783B9986044ED1B7233CE75CC6E90C0D13576EAF9"
+    },
+    {
+        "source":  "assets/avatars/anime_b_hold_perfume.png",
+        "destination":  "assets/avatars/base/anime_b_hold_perfume.png",
+        "sha256":  "495B20C4D4281F6448B7C0BB036F4AACE30BEEEF5F0C89917ABB4BF74AD6663F"
+    },
+    {
+        "source":  "assets/avatars/anime_b_mouth_smile.png",
+        "destination":  "assets/avatars/base/anime_b_mouth_smile.png",
+        "sha256":  "14C15873E84165F8709BBC666FD2F5596CE69FD2BB2FC89EC8A40001765AB661"
+    },
+    {
+        "source":  "assets/avatars/anime_b_mouth_soft_smile.png",
+        "destination":  "assets/avatars/base/anime_b_mouth_soft_smile.png",
+        "sha256":  "1FC5B11FAA48AC535F87EA1E931A6C1970784B1C3538B1AF4B834F876BA02AD3"
+    },
+    {
+        "source":  "assets/avatars/cute_a_base.png",
+        "destination":  "assets/avatars/base/cute_a_base.png",
+        "sha256":  "C0B54AC1BAD4538D2A735BB92D52906B2BB9BD596883731FE9993451DA51C749"
+    },
+    {
+        "source":  "assets/avatars/cute_a_enjoy_fragrance.png",
+        "destination":  "assets/avatars/base/cute_a_enjoy_fragrance.png",
+        "sha256":  "C7735D12699370667E207001CD8E94F433772390991E091A7A701BB348EF59D8"
+    },
+    {
+        "source":  "assets/avatars/cute_a_eyes_closed.png",
+        "destination":  "assets/avatars/base/cute_a_eyes_closed.png",
+        "sha256":  "BC6C8796AC2EC5DEC63AF410E26D46153E33073EB4F2EBCDE9196D8784A6B3C8"
+    },
+    {
+        "source":  "assets/avatars/cute_a_hold_perfume.png",
+        "destination":  "assets/avatars/base/cute_a_hold_perfume.png",
+        "sha256":  "9DBBA7071D1107E821EC3014508E25023CC380A236FD03FCEE73C2296FBD8AE5"
+    },
+    {
+        "source":  "assets/avatars/cute_a_mouth_smile.png",
+        "destination":  "assets/avatars/base/cute_a_mouth_smile.png",
+        "sha256":  "858C807911FC242088D77E845C7007C0802B95AF312C990D23DD383CCADA5109"
+    },
+    {
+        "source":  "assets/avatars/cute_a_mouth_soft_smile.png",
+        "destination":  "assets/avatars/base/cute_a_mouth_soft_smile.png",
+        "sha256":  "EBFE8A8CF76D43C1DD303EF89994394E0605BD0A94A61B060818D04C93BA9149"
+    },
+    {
+        "source":  "assets/avatars/cute_b_base.png",
+        "destination":  "assets/avatars/base/cute_b_base.png",
+        "sha256":  "45BBC29C9F6FF09B3EA75948633010DC8BADAEAF5012927B077CFBD1D7F20E3C"
+    },
+    {
+        "source":  "assets/avatars/cute_b_enjoy_fragrance.png",
+        "destination":  "assets/avatars/base/cute_b_enjoy_fragrance.png",
+        "sha256":  "E072B3DE1DCCD35018A7476300F1021029990EA79B5D3DD9725ADD72FDE3F4AA"
+    },
+    {
+        "source":  "assets/avatars/cute_b_eyes_closed.png",
+        "destination":  "assets/avatars/base/cute_b_eyes_closed.png",
+        "sha256":  "8820886421BAD4F0A06337689DDB9D7B89E0C0F791A87DF3F33B8E198849606E"
+    },
+    {
+        "source":  "assets/avatars/cute_b_hold_perfume.png",
+        "destination":  "assets/avatars/base/cute_b_hold_perfume.png",
+        "sha256":  "F6604144BF65A2F3906C16BAF883B33C2F0CBB5A18C7F4DFDA3699D906AEFE50"
+    },
+    {
+        "source":  "assets/avatars/cute_b_mouth_smile.png",
+        "destination":  "assets/avatars/base/cute_b_mouth_smile.png",
+        "sha256":  "55E320C67CFBB1D13388CF3A5CB559482C328C39E4B9C9EBFEA999AF172399B6"
+    },
+    {
+        "source":  "assets/avatars/cute_b_mouth_soft_smile.png",
+        "destination":  "assets/avatars/base/cute_b_mouth_soft_smile.png",
+        "sha256":  "85E2BB8F49B60872576A12E3FD2DF1CC398F52F9FED2F9627E134E9815C7E0F5"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+        "destination":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+        "sha256":  "D364BC57ECB67F202EBA4C3C0DE6B4734D41A29C31007831C4FF22A0157F64AE"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_02_cute_a_iceblue.png",
+        "destination":  "assets/avatars/designs/kyara_02_cute_a_iceblue.png",
+        "sha256":  "64F896F5205AFDC1FA1DE4737DF2EC34B5FF269EC3631094A8912558677DE8E8"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_03_cute_a_celadon.png",
+        "destination":  "assets/avatars/designs/kyara_03_cute_a_celadon.png",
+        "sha256":  "69E0EC7387B38BB2C3D2149B3E8E2087FF7C30594D175D174E7CAD64CE6F6F8E"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_04_cute_b_sakura.png",
+        "destination":  "assets/avatars/designs/kyara_04_cute_b_sakura.png",
+        "sha256":  "BBF0EA6216D24077AD7028D45DFE366909EECBC858EDA2F3C67B4D44185026A3"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png",
+        "destination":  "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png",
+        "sha256":  "06159BFEA8FF63421938887CAA498E23749DAF4C6CCD0EAA7B7B55C610D64173"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_06_anime_b_sakura.png",
+        "destination":  "assets/avatars/designs/kyara_06_anime_b_sakura.png",
+        "sha256":  "3A038D9825E360E9E700673B78105E7D74499D25FF6126953862ED4BCD637CCE"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_07_anime_b_iceblue.png",
+        "destination":  "assets/avatars/designs/kyara_07_anime_b_iceblue.png",
+        "sha256":  "81E37C90E9CE70BCCFAF06B8360B38F16076B511D8897D1BC983E6CC03E57737"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_08_anime_a_celadon.png",
+        "destination":  "assets/avatars/designs/kyara_08_anime_a_celadon.png",
+        "sha256":  "2C9AEBC24E61D31E76DCA9BD20E4A3486F760D6D6C1790F9590E4ED0E01A735F"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_09_cute_a_charcoal.png",
+        "destination":  "assets/avatars/designs/kyara_09_cute_a_charcoal.png",
+        "sha256":  "C00D1973689C68454785C4F495CB6DD2584CD6F2EEA12DE603090D30ED9106BC"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_10_cute_b_charcoal.png",
+        "destination":  "assets/avatars/designs/kyara_10_cute_b_charcoal.png",
+        "sha256":  "044DC394AD655A6AFA6C06CB0BBFCDBB87B034AAAC4061CC025F0F57842618BB"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_11_cute_b_celadon_bob.png",
+        "destination":  "assets/avatars/designs/kyara_11_cute_b_celadon_bob.png",
+        "sha256":  "8A1745A2380C1CEA945D348257E84FD0D0DAFC18F082DD76B25E35B85B40977D"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_12_anime_a_charcoal.png",
+        "destination":  "assets/avatars/designs/kyara_12_anime_a_charcoal.png",
+        "sha256":  "D3AD77AF8CF4382FDFBEFA01A2723AE820351E5CB87F52A29F83A8CAAC0B9B1F"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_13_anime_b_charcoal.png",
+        "destination":  "assets/avatars/designs/kyara_13_anime_b_charcoal.png",
+        "sha256":  "CD3680503EACBECDCFFF51BB7F8EC14DF452F7E5D6A94C572B4C41C7C5D9472F"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_14_anime_a_indigo_braid.png",
+        "destination":  "assets/avatars/designs/kyara_14_anime_a_indigo_braid.png",
+        "sha256":  "345F2DB157DB284AE3F6DB07F85E8F1453A27E22DBAF7FCFE1D0D2ECE769385D"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_15_anime_b_celadon_bob.png",
+        "destination":  "assets/avatars/designs/kyara_15_anime_b_celadon_bob.png",
+        "sha256":  "04EF36773C7142CA7F7A516ADB59EF7AE2C1ED067A69F17E66C56B82BD90A55B"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_16_anime_a_silver_long_r2.png",
+        "destination":  "assets/avatars/designs/kyara_16_anime_a_silver_long_r2.png",
+        "sha256":  "B10746EA7D9DAAFDCCA9850F659A4717960E8CCB490F785081635266BC96A353"
+    },
+    {
+        "source":  "assets/avatars/designs/kyara_17_anime_b_ivory.png",
+        "destination":  "assets/avatars/designs/kyara_17_anime_b_ivory.png",
+        "sha256":  "1FB9929C3B13F20BD19F8B038E47E58552B13C288D2267673D9EB7343814B71C"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_body_hold_original.png",
+        "destination":  "assets/avatars/parts/cute_b_body_hold_original.png",
+        "sha256":  "5CECEAE956601C0A3F154088F5494F7C9D47DE0489C5AB72BA835995DCA7FE2C"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_body_modern.png",
+        "destination":  "assets/avatars/parts/cute_b_body_modern.png",
+        "sha256":  "8AF0A859EFF5B012AD6F22209502EE6EFCC483B6DCA0C14E432186893383DBF5"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_body_modern_mask.png",
+        "destination":  "assets/avatars/parts/cute_b_body_modern_mask.png",
+        "sha256":  "8FCD313C04960A08FC27B5BCC9736C16CAA37C90537449C3D1EC61328C9B2C0F"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_body_original.png",
+        "destination":  "assets/avatars/parts/cute_b_body_original.png",
+        "sha256":  "2E24361C98FDB3BDE36E01EAA55829E2633E013BD951193E35C5C940C56EBC1E"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_body_original_mask.png",
+        "destination":  "assets/avatars/parts/cute_b_body_original_mask.png",
+        "sha256":  "1279686BFCADC930CBD9A306E7044EE6265F144F711DFDE4581FA7CCFA780769"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_body_overlap_mask.png",
+        "destination":  "assets/avatars/parts/cute_b_body_overlap_mask.png",
+        "sha256":  "93BBF4B4BB04684E249722ED115E01008BE02F092A63FB42017C2CE8424285A7"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_brows_arch.png",
+        "destination":  "assets/avatars/parts/cute_b_brows_arch.png",
+        "sha256":  "819DEB8CC84377A3348A894011C57EA16295EB26789B8FCC5ED28F0260394687"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_eyes_almond.png",
+        "destination":  "assets/avatars/parts/cute_b_eyes_almond.png",
+        "sha256":  "60D2BB2B41C49DAC59F12F3384AA04C378B3C7F3D7824A81A9C675A6303161BC"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_eyes_droop.png",
+        "destination":  "assets/avatars/parts/cute_b_eyes_droop.png",
+        "sha256":  "C5FB719B89EDA0114AA10DA6A8DC25D202D07DC8572AEC6549195DA16FA49D19"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_hair_medium_mask.png",
+        "destination":  "assets/avatars/parts/cute_b_hair_medium_mask.png",
+        "sha256":  "DB6615416737A0D3ABE87D8FBB9F7A5B3F71CD2DFCFA9BE800A66C0C0173ECC1"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_hair_original_mask.png",
+        "destination":  "assets/avatars/parts/cute_b_hair_original_mask.png",
+        "sha256":  "A52D6CD2DD91248933A98A9C9D15BD0BB64F10CF7CB8C5847F9DCCD7C0DD12EF"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_head_medium.png",
+        "destination":  "assets/avatars/parts/cute_b_head_medium.png",
+        "sha256":  "30D423787D89DD48116463DA0F8BFE87CDED2500532505375D60F71C01243AFD"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_head_original.png",
+        "destination":  "assets/avatars/parts/cute_b_head_original.png",
+        "sha256":  "8665D05928BF161620D6B03F9ED734103A53C99F33AC9721CB73602D354FDEAA"
+    },
+    {
+        "source":  "assets/avatars/prototype/cute_b_ornament_flower.png",
+        "destination":  "assets/avatars/parts/cute_b_ornament_flower.png",
+        "sha256":  "4D035F4A8963F9D1E355CBB54638828096A85789B8F2C815356F30227FB4D746"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
+        "destination":  "assets/avatars/studies/cute_b_01_clean_underlay_review.png",
+        "sha256":  "07919388C46436A76F5F6A9B38E92D1FA352EDFD76A5D3538C6BE44594398318"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/cute_b_01_original_style_restore_trial.png",
+        "destination":  "assets/avatars/studies/cute_b_01_original_style_restore_trial.png",
+        "sha256":  "9E0C1BF944B5867DD677FA2277BED4E585C0B027AE41289F3D8CE1245A410E88"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/cute_b_01_underlay_composite_trial.png",
+        "destination":  "assets/avatars/studies/cute_b_01_underlay_composite_trial.png",
+        "sha256":  "0B0D17347C7E3564A76167A1940F7715F5F8E4A4581F3F26BAF517B65011D6C8"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/cute_b_rising_brow_approved_preview.png",
+        "destination":  "assets/avatars/studies/cute_b_rising_brow_approved_preview.png",
+        "sha256":  "E3C561322C636B97BAC9F0E501B9B67B42676EF42251C2C5FA30EF11ADA3BBF2"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/layer_body.png",
+        "destination":  "assets/avatars/studies/cute_b_01_layer_body.png",
+        "sha256":  "551BDE0BF1B1B4EB07C05A49B7B481083D35EDFA845ADF90CBF0723C5E27E935"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/layer_brows.png",
+        "destination":  "assets/avatars/studies/cute_b_01_layer_brows.png",
+        "sha256":  "4C10DB2F302E45F03F0E9164C61DD3E0525CD2F5F2492ED81A5F1758292A7990"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/layer_eyes.png",
+        "destination":  "assets/avatars/studies/cute_b_01_layer_eyes.png",
+        "sha256":  "8733DC87B55101FD8C3F107487DE3F8ABAF2BBA23001AE5F107236F049234DDB"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/layer_face.png",
+        "destination":  "assets/avatars/studies/cute_b_01_layer_face.png",
+        "sha256":  "E1059F4BC8B086CE555ED5044D6B422CACFD3B0B347DFF6AE1A9BD2EE841F613"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/layer_hair.png",
+        "destination":  "assets/avatars/studies/cute_b_01_layer_hair.png",
+        "sha256":  "9BD4F11C693FA96802D1F606762C2D392EDB2C73DB10230524F4E831CF2CA896"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/layer_ornament.png",
+        "destination":  "assets/avatars/studies/cute_b_01_layer_ornament.png",
+        "sha256":  "88A7E3A6739AACB65267CB543F3E27F86C6891A64C6F1A5EC89B7AFD6993C806"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/mask_cloth.png",
+        "destination":  "assets/avatars/studies/cute_b_01_mask_cloth.png",
+        "sha256":  "8DC585429B0AFDD713ACAA547E1037CD2F397FD62F9E84ADFEAC69F855CDECB6"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/mask_hair.png",
+        "destination":  "assets/avatars/studies/cute_b_01_mask_hair.png",
+        "sha256":  "9BC4D7D753BF490DAFE2D1A6C1A4686045622ED99A6E2E859A66A2B768E252B7"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/mask_iris.png",
+        "destination":  "assets/avatars/studies/cute_b_01_mask_iris.png",
+        "sha256":  "4C4E515CBFA96A1FF621EA2EB2D582E82A929E3143560A81F65C31926C4D5C7F"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/mask_underlay_original_preserve.png",
+        "destination":  "assets/avatars/studies/cute_b_01_mask_underlay_original_preserve.png",
+        "sha256":  "F106F7321E4C312FC2A76C1EDD23F20DE999125F07E1F16D39B0A32D26A1FEAF"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/mask_underlay_repair_fill.png",
+        "destination":  "assets/avatars/studies/cute_b_01_mask_underlay_repair_fill.png",
+        "sha256":  "A399965A1762E750A56439CA42DD74C9FC029711BFCF64F4AB0178A683B4EA96"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/previews/cute_b_brows_up_v1_review.png",
+        "destination":  "assets/avatars/studies/cute_b_brows_up_v1_review.png",
+        "sha256":  "0EFCDF9720EE2836F3FF5870A68DE6B35AE1C810A78D97C4E46E4E6F3187FFBB"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/previews/cute_b_eyes_almond_v1_review.png",
+        "destination":  "assets/avatars/studies/cute_b_eyes_almond_v1_review.png",
+        "sha256":  "E49E806A58F43B42C4475DBE9FF975A2B19F76F4B027DAE5B1FE8403566BDC12"
+    },
+    {
+        "source":  "assets/avatars/studies/cute-b-01/previews/cute_b_eyes_reference_v2_review.png",
+        "destination":  "assets/avatars/studies/cute_b_eyes_reference_v2_review.png",
+        "sha256":  "71842A558C0F90432C7743F1EAD7AB53744AFB03F3EE03155F5A7F082D2E2EF3"
+    }
+]

@@ -36,7 +36,7 @@ public static class MakePrototype {
 }
 '@
 $root=Split-Path -Parent $PSScriptRoot
-$output=Join-Path $root 'assets/avatars/prototype'
+$output=Join-Path $root 'assets/avatars/parts'
 $raw=Join-Path $root 'qa-output/make-prototype/sources'
 [void][IO.Directory]::CreateDirectory($output)
 [void][IO.Directory]::CreateDirectory($raw)
@@ -74,9 +74,9 @@ if(Test-Path -LiteralPath (Join-Path $raw 'eyes_almond.png')){
  $jobs+=,@('eyes_almond','eyes','cute_b_eyes_almond.png')
  $records+=@{id='eyes_almond';source_filename=if($AlmondSource){Split-Path -Leaf $AlmondSource}else{'eyes_almond.png'};sha256=(Get-FileHash -LiteralPath (Join-Path $raw 'eyes_almond.png') -Algorithm SHA256).Hash}
 }
-$original=[Drawing.Bitmap]::new((Join-Path $root 'assets/avatars/cute_b_base.png'))
+$original=[Drawing.Bitmap]::new((Join-Path $root 'assets/avatars/base/cute_b_base.png'))
 foreach($job in $jobs){
- $source=if($job[0] -eq 'original'){Join-Path $root 'assets/avatars/cute_b_base.png'}elseif($job[0] -eq 'hold'){Join-Path $root 'assets/avatars/cute_b_hold_perfume.png'}else{Join-Path $raw ($job[0]+'.png')}
+ $source=if($job[0] -eq 'original'){Join-Path $root 'assets/avatars/base/cute_b_base.png'}elseif($job[0] -eq 'hold'){Join-Path $root 'assets/avatars/base/cute_b_hold_perfume.png'}else{Join-Path $raw ($job[0]+'.png')}
  $bitmap=[Drawing.Bitmap]::new($source)
  try{
   if($bitmap.Width -ne 1024 -or $bitmap.Height -ne 1536){throw 'Unexpected image dimensions'}

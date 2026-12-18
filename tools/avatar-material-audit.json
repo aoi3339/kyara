@@ -429,7 +429,7 @@
                     },
                     {
                         "number":  "base_cute_a",
-                        "file":  "assets/avatars/cute_a_base.png",
+                        "file":  "assets/avatars/base/cute_a_base.png",
                         "settings":  {
                                          "accessory":  "なし",
                                          "eyes":  "丸目",
@@ -454,7 +454,7 @@
                     },
                     {
                         "number":  "base_cute_b",
-                        "file":  "assets/avatars/cute_b_base.png",
+                        "file":  "assets/avatars/base/cute_b_base.png",
                         "settings":  {
                                          "accessory":  "なし",
                                          "eyes":  "丸目",
@@ -479,7 +479,7 @@
                     },
                     {
                         "number":  "base_anime_a",
-                        "file":  "assets/avatars/anime_a_base.png",
+                        "file":  "assets/avatars/base/anime_a_base.png",
                         "settings":  {
                                          "accessory":  "なし",
                                          "eyes":  "丸目",
@@ -504,7 +504,7 @@
                     },
                     {
                         "number":  "base_anime_b",
-                        "file":  "assets/avatars/anime_b_base.png",
+                        "file":  "assets/avatars/base/anime_b_base.png",
                         "settings":  {
                                          "accessory":  "なし",
                                          "eyes":  "丸目",

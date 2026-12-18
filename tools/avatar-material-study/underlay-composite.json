@@ -2,8 +2,8 @@
     "status":  "partial_composite_trial_visual_review_required",
     "date":  "2026-12-14",
     "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
-    "approved_repair":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
-    "output":  "assets/avatars/studies/cute-b-01/cute_b_01_underlay_composite_trial.png",
+    "approved_repair":  "assets/avatars/studies/cute_b_01_clean_underlay_review.png",
+    "output":  "assets/avatars/studies/cute_b_01_underlay_composite_trial.png",
     "generation_count":  0,
     "metrics":  {
                     "protected_face_pixels":  22887,

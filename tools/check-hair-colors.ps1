@@ -4,7 +4,7 @@ $marker=$helper.IndexOf("try{`n for(")
 if($marker-lt0){throw 'Browser helper boundary not found'}
 $prefix=$helper.Substring(0,$marker).Replace('$PSScriptRoot',("'"+$PSScriptRoot.Replace("'","''")+"'")).Replace('qa-output/frontend','qa-output/hair-colors')
 Invoke-Expression $prefix
-$sourceHashes=@{};foreach($style in @('original','medium')){$sourceHashes[$style]=(Get-FileHash (Join-Path $root ('assets/avatars/prototype/cute_b_head_'+$style+'.png'))).Hash}
+$sourceHashes=@{};foreach($style in @('original','medium')){$sourceHashes[$style]=(Get-FileHash (Join-Path $root ('assets/avatars/parts/cute_b_head_'+$style+'.png'))).Hash}
 try{
  for($i=0;$i-lt100-and-not(Test-Path $portFile);$i++){Start-Sleep -Milliseconds 100}
  $port=[IO.File]::ReadAllLines($portFile)[0];$target=@((Invoke-RestMethod "http://127.0.0.1:$port/json/list")|Where-Object type -eq 'page')[0]
@@ -31,7 +31,7 @@ try{
    $cases.Add(@{style=$style;color=$color;pixels=$pixels})
   }
  }
- foreach($style in $sourceHashes.Keys){if($sourceHashes[$style]-ne(Get-FileHash (Join-Path $root ('assets/avatars/prototype/cute_b_head_'+$style+'.png'))).Hash){throw 'Original head changed'}};$checks.Add('Original head images unchanged')
+ foreach($style in $sourceHashes.Keys){if($sourceHashes[$style]-ne(Get-FileHash (Join-Path $root ('assets/avatars/parts/cute_b_head_'+$style+'.png'))).Hash){throw 'Original head changed'}};$checks.Add('Original head images unchanged')
  if($script:runtimeErrors.Count){throw ($script:runtimeErrors-join"`n")};$checks.Add('No JavaScript exceptions')
  [IO.File]::WriteAllText((Join-Path $out 'results.json'),(@{checks=$checks.ToArray();cases=$cases.ToArray();scope='Two selectable CUTE B hairstyles, six existing colors; sampled skin/eyes, full visual review required.'}|ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
  Write-Output ('PASS: '+$checks.Count+' hair checks; twelve screenshots in qa-output/hair-colors')

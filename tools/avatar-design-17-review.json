@@ -17,7 +17,7 @@
                          },
     "references":  [
                        "assets/avatars/designs/kyara_07_anime_b_iceblue.png",
-                       "assets/avatars/anime_b_base.png",
+                       "assets/avatars/base/anime_b_base.png",
                        "assets/avatars/designs/kyara_06_anime_b_sakura.png"
                    ],
     "reuse":  "07 adopted medium hairstyle, original base outfit silhouette, 06 adult body referenced; no extracted pixel reuse.",

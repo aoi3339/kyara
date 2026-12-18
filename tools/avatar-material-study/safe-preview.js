@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const source = '../../assets/avatars/designs/kyara_01_cute_b_iceblue.png';
-  const underlay = '../../assets/avatars/studies/cute-b-01/cute_b_01_underlay_composite_trial.png';
+  const underlay = '../../assets/avatars/studies/cute_b_01_underlay_composite_trial.png';
   const recipes = Object.freeze({original: [source], composite: [underlay, source]});
   const canvas = document.querySelector('#preview');
   const fallback = document.querySelector('#fallback');

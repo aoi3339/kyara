@@ -1,84 +1,84 @@
 {
     "assets":  [
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_body_hold_original.png",
+                       "file_path":  "assets/avatars/parts/cute_b_body_hold_original.png",
                        "sha256":  "5CECEAE956601C0A3F154088F5494F7C9D47DE0489C5AB72BA835995DCA7FE2C",
                        "width":  1024,
                        "id":  "cute_b_body_hold_original",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_body_modern.png",
+                       "file_path":  "assets/avatars/parts/cute_b_body_modern.png",
                        "sha256":  "8AF0A859EFF5B012AD6F22209502EE6EFCC483B6DCA0C14E432186893383DBF5",
                        "width":  1024,
                        "id":  "cute_b_body_modern",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_body_modern_mask.png",
+                       "file_path":  "assets/avatars/parts/cute_b_body_modern_mask.png",
                        "sha256":  "8FCD313C04960A08FC27B5BCC9736C16CAA37C90537449C3D1EC61328C9B2C0F",
                        "width":  1024,
                        "id":  "cute_b_body_modern_mask",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_body_original.png",
+                       "file_path":  "assets/avatars/parts/cute_b_body_original.png",
                        "sha256":  "2E24361C98FDB3BDE36E01EAA55829E2633E013BD951193E35C5C940C56EBC1E",
                        "width":  1024,
                        "id":  "cute_b_body_original",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_body_original_mask.png",
+                       "file_path":  "assets/avatars/parts/cute_b_body_original_mask.png",
                        "sha256":  "1279686BFCADC930CBD9A306E7044EE6265F144F711DFDE4581FA7CCFA780769",
                        "width":  1024,
                        "id":  "cute_b_body_original_mask",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_brows_arch.png",
+                       "file_path":  "assets/avatars/parts/cute_b_brows_arch.png",
                        "sha256":  "819DEB8CC84377A3348A894011C57EA16295EB26789B8FCC5ED28F0260394687",
                        "width":  1024,
                        "id":  "cute_b_brows_arch",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_eyes_almond.png",
+                       "file_path":  "assets/avatars/parts/cute_b_eyes_almond.png",
                        "sha256":  "60D2BB2B41C49DAC59F12F3384AA04C378B3C7F3D7824A81A9C675A6303161BC",
                        "width":  1024,
                        "id":  "cute_b_eyes_almond",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_eyes_droop.png",
+                       "file_path":  "assets/avatars/parts/cute_b_eyes_droop.png",
                        "sha256":  "C5FB719B89EDA0114AA10DA6A8DC25D202D07DC8572AEC6549195DA16FA49D19",
                        "width":  1024,
                        "id":  "cute_b_eyes_droop",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_head_medium.png",
+                       "file_path":  "assets/avatars/parts/cute_b_head_medium.png",
                        "sha256":  "30D423787D89DD48116463DA0F8BFE87CDED2500532505375D60F71C01243AFD",
                        "width":  1024,
                        "id":  "cute_b_head_medium",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_head_original.png",
+                       "file_path":  "assets/avatars/parts/cute_b_head_original.png",
                        "sha256":  "8665D05928BF161620D6B03F9ED734103A53C99F33AC9721CB73602D354FDEAA",
                        "width":  1024,
                        "id":  "cute_b_head_original",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_ornament_flower.png",
+                       "file_path":  "assets/avatars/parts/cute_b_ornament_flower.png",
                        "sha256":  "4D035F4A8963F9D1E355CBB54638828096A85789B8F2C815356F30227FB4D746",
                        "width":  1024,
                        "id":  "cute_b_ornament_flower",
                        "height":  1536
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_hair_original_mask.png",
+                       "file_path":  "assets/avatars/parts/cute_b_hair_original_mask.png",
                        "sha256":  "A52D6CD2DD91248933A98A9C9D15BD0BB64F10CF7CB8C5847F9DCCD7C0DD12EF",
                        "width":  1024,
                        "id":  "cute_b_hair_original_mask",
@@ -86,7 +86,7 @@
                        "kind":  "derived_alpha_mask_no_generation"
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_hair_medium_mask.png",
+                       "file_path":  "assets/avatars/parts/cute_b_hair_medium_mask.png",
                        "sha256":  "DB6615416737A0D3ABE87D8FBB9F7A5B3F71CD2DFCFA9BE800A66C0C0173ECC1",
                        "width":  1024,
                        "id":  "cute_b_hair_medium_mask",
@@ -94,7 +94,7 @@
                        "kind":  "derived_alpha_mask_no_generation"
                    },
                    {
-                       "file_path":  "assets/avatars/prototype/cute_b_body_overlap_mask.png",
+                       "file_path":  "assets/avatars/parts/cute_b_body_overlap_mask.png",
                        "sha256":  "93BBF4B4BB04684E249722ED115E01008BE02F092A63FB42017C2CE8424285A7",
                        "width":  1024,
                        "id":  "cute_b_body_overlap_mask",
@@ -114,7 +114,7 @@
     "hair_recolor":  {
                          "date":  "2026-12-14",
                          "builder":  "tools/build-hair-masks.ps1",
-                         "packed_masks":  "assets/avatars/prototype/hair-masks.js",
+                         "packed_masks":  "assets/avatars/parts/hair-masks.js",
                          "new_image_generation_count":  0,
                          "original_head_images_unchanged":  true,
                          "scope":  "Currently selectable CUTE B original and medium hair only",

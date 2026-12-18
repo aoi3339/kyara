@@ -10,7 +10,7 @@ $g=[Drawing.Graphics]::FromImage($sheet);$g.Clear([Drawing.Color]::FromArgb(242,
 for($i=0;$i -lt 4;$i++){
  for($j=0;$j -lt $states.Count;$j++){
   $state=$states[$j]
-  $relative=if($state -eq 'base' -or $FullBody){'assets/avatars/'+$ids[$i]+'_'+$state+'.png'}else{'qa-output/avatars/'+$ids[$i]+'_'+$state+'_composite.png'}
+  $relative=if($state -eq 'base' -or $FullBody){'assets/avatars/base/'+$ids[$i]+'_'+$state+'.png'}else{'qa-output/avatars/'+$ids[$i]+'_'+$state+'_composite.png'}
   $path=Join-Path $root $relative
   if(-not (Test-Path -LiteralPath $path)){continue}
   $b=[Drawing.Bitmap]::new($path)

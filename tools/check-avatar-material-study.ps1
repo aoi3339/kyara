@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $out=Join-Path $root 'qa-output/material-study-01'
-$parts=Join-Path $root 'assets/avatars/studies/cute-b-01'
+$parts=Join-Path $root 'assets/avatars/studies'
 [void][IO.Directory]::CreateDirectory($out)
 [void][IO.Directory]::CreateDirectory($parts)
 $profile=Join-Path $out 'chrome-profile'
@@ -39,7 +39,7 @@ try{
  Check 'Original reproduced by six visible layers' 'study.statistics.reconstructionPass'
  foreach($kind in @('hair','iris','cloth')){Check ($kind+' recolor changes pixels only in mask, alpha retained') ('study.statistics.'+$kind+'OutsideMaskChanges===0 && study.statistics.'+$kind+'AlphaChanges===0 && study.statistics.'+$kind+'ChangedPixels>0')}
  Snapshot 'review-original-desktop' 1200
- foreach($name in @(JS 'Object.keys(study.exportsByName)')){$data=JS ('study.exportsByName['+($name|ConvertTo-Json -Compress)+']');[IO.File]::WriteAllBytes((Join-Path $parts ($name+'.png')),[Convert]::FromBase64String(($data -split ',',2)[1]))}
+ foreach($name in @(JS 'Object.keys(study.exportsByName)')){$data=JS ('study.exportsByName['+($name|ConvertTo-Json -Compress)+']');[IO.File]::WriteAllBytes((Join-Path $parts ('cute_b_01_'+$name+'.png')),[Convert]::FromBase64String(($data -split ',',2)[1]))}
  $null=JS 'document.querySelector("#background").value="dark";study.draw()';Snapshot 'review-dark' 1200
  $null=JS 'document.querySelector("#hair").value="silver";document.querySelector("#iris").value="jade";document.querySelector("#cloth").value="rose";study.draw()';Snapshot 'review-recolored' 1200
  $null=JS 'document.querySelector("#zoom").checked=true;study.draw()';Snapshot 'review-face-recolored' 1200
@@ -55,8 +55,8 @@ try{
  if($before -ne $after){throw 'Source image changed'};$checks.Add('Source image hash unchanged')
  foreach($name in $appBefore.Keys){if($appBefore[$name] -ne (Get-FileHash (Join-Path $root $name)).Hash){throw "App changed: $name"}};$checks.Add('Production app files unchanged')
  if($errors.Count){throw ($errors -join "`n")};$checks.Add('No browser exceptions')
- $result=@{status='partial_technical_success_not_production_ready';source_sha256=$before;checks=$checks.ToArray();statistics=$stats;files=@(Get-ChildItem $parts -Filter '*.png' -File|ForEach-Object{@{name=$_.Name;sha256=(Get-FileHash $_.FullName).Hash}});quality_gates=@{reconstruction=$stats.reconstructionPass;mask_isolation=$true;visual_mask_quality='not_passed_hair_boundary_and_hidden_regions_need_repair';free_hair_swap=$false;free_ornament_swap=$false;full_outfit_swap=$false;store_compatibility=$false};scope='01 CUTE B only. Visible partitions are not interchangeable complete parts. No production app changes.'}
- [IO.File]::WriteAllText((Join-Path $parts 'manifest.json'),($result|ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
+ $result=@{status='partial_technical_success_not_production_ready';source_sha256=$before;checks=$checks.ToArray();statistics=$stats;files=@(Get-ChildItem $parts -Filter 'cute_b_01_*.png' -File|ForEach-Object{@{name=$_.Name;sha256=(Get-FileHash $_.FullName).Hash}});quality_gates=@{reconstruction=$stats.reconstructionPass;mask_isolation=$true;visual_mask_quality='not_passed_hair_boundary_and_hidden_regions_need_repair';free_hair_swap=$false;free_ornament_swap=$false;full_outfit_swap=$false;store_compatibility=$false};scope='01 CUTE B only. Visible partitions are not interchangeable complete parts. No production app changes.'}
+ [IO.File]::WriteAllText((Join-Path $parts 'cute_b_01_manifest.json'),($result|ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
  [IO.File]::WriteAllText((Join-Path $out 'results.json'),($result|ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
  Write-Output ('PASS '+$checks.Count+' technical checks; free interchange and store gates NOT PASSED.')
  Write-Output ($stats|ConvertTo-Json -Compress)

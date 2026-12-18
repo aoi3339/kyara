@@ -18,7 +18,7 @@
     "mouth_policy":  "Fixed basic closed mouth in MAKE; not a selectable customization field. Automatic expressions only in post-creation store experience.",
     "references":  [
                        "assets/references/cute_female_02.png",
-                       "assets/avatars/cute_b_base.png"
+                       "assets/avatars/base/cute_b_base.png"
                    ],
     "reuse":  "Design/proportion references only, no extracted pixels reused.",
     "parts_candidates":  [

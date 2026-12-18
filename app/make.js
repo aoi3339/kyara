@@ -25,7 +25,7 @@ window.KyaraMake = (() => {
     return id===defaults[key];
   }
   function part(name){
-    const image=document.createElement('img');image.src=`../assets/avatars/prototype/cute_b_${name}.png`;
+    const image=document.createElement('img');image.src=`../assets/avatars/parts/cute_b_${name}.png`;
     if(name.startsWith('body_')){
       const mask=`url("${KyaraHairMasks.body}")`;
       image.style.maskImage=mask;image.style.webkitMaskImage=mask;image.style.maskSize='100% 100%';image.style.webkitMaskSize='100% 100%';
@@ -41,10 +41,10 @@ window.KyaraMake = (() => {
     if(draft.eyeShape==='droop'||draft.eyeShape==='almond')art.append(part(`eyes_${draft.eyeShape}`));
     if(draft.eyebrow==='arch')art.append(part('brows_arch'));
     if(reaction==='smile'||reaction==='enjoy'){
-      const mouth=document.createElement('img');mouth.alt='';mouth.width=1024;mouth.height=1536;mouth.src=`../assets/avatars/cute_b_${reaction==='smile'?'mouth_smile':'mouth_soft_smile'}.png`;art.append(mouth);
+      const mouth=document.createElement('img');mouth.alt='';mouth.width=1024;mouth.height=1536;mouth.src=`../assets/avatars/base/cute_b_${reaction==='smile'?'mouth_smile':'mouth_soft_smile'}.png`;art.append(mouth);
     }
     if(reaction==='enjoy'){
-      const eyes=document.createElement('img');eyes.alt='';eyes.width=1024;eyes.height=1536;eyes.src='../assets/avatars/cute_b_eyes_closed.png';art.append(eyes);
+      const eyes=document.createElement('img');eyes.alt='';eyes.width=1024;eyes.height=1536;eyes.src='../assets/avatars/base/cute_b_eyes_closed.png';art.append(eyes);
     }
     return art;
   }

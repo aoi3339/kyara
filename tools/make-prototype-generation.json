@@ -4,7 +4,7 @@
   "engine": "built_in_imagegen",
   "approved_design_count": 6,
   "target": "cute_b",
-  "reference": "assets/avatars/cute_b_base.png",
+  "reference": "assets/avatars/base/cute_b_base.png",
   "future_almond_eyes_reference": {
     "user_instruction_date": "2026-12-14",
     "status": "implemented_for_cute_b_only",

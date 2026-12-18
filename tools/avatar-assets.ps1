@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $root=Split-Path -Parent $PSScriptRoot
-$assetRoot=Join-Path $root 'assets/avatars'
+$assetRoot=Join-Path $root 'assets/avatars/base'
 $qaRoot=Join-Path $root 'qa-output/avatars'
 [void][IO.Directory]::CreateDirectory($qaRoot)
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
@@ -87,7 +87,7 @@ if($Action -eq 'base'){
  [AvatarPixels]::ClearInvisible($output)
  $output.Save($dest,[Drawing.Imaging.ImageFormat]::Png)
  $record=$manifest.assets|Where-Object id -eq ($Id+'_base')
- $record.file_path='assets/avatars/'+$Id+'_base.png'
+ $record.file_path='assets/avatars/base/'+$Id+'_base.png'
  $record.image_size=@(1024,1536)
  $record.anchor=[PSCustomObject]@{center_x=512;feet_y=1440;visible_bounds=@($x,$y,$w,$h)}
  $record.transparent_background=$true
@@ -126,7 +126,7 @@ if($Action -eq 'expression'){
  $patch.Save($dest,[Drawing.Imaging.ImageFormat]::Png)
  $composite.Save((Join-Path $qaRoot ($Id+'_'+$State+'_composite.png')),[Drawing.Imaging.ImageFormat]::Png)
  $record=$manifest.assets|Where-Object id -eq ($Id+'_'+$State)
- $record.file_path='assets/avatars/'+$Id+'_'+$State+'.png'
+ $record.file_path='assets/avatars/base/'+$Id+'_'+$State+'.png'
  $record.image_size=@(1024,1536)
  $record.anchor=($manifest.assets|Where-Object id -eq ($Id+'_base')).anchor
  $record.difference_region=$Region
@@ -167,7 +167,7 @@ if($Action -eq 'pose' -or $Action -eq 'enjoy'){
  if(Test-Path -LiteralPath $dest){throw 'Pose output exists'}
  $output.Save($dest,[Drawing.Imaging.ImageFormat]::Png)
  $record=$manifest.assets|Where-Object id -eq ($Id+'_'+$State)
- $record.file_path='assets/avatars/'+$Id+'_'+$State+'.png'
+ $record.file_path='assets/avatars/base/'+$Id+'_'+$State+'.png'
  $record.image_size=@(1024,1536)
  $record.anchor=($manifest.assets|Where-Object id -eq ($Id+'_base')).anchor
  $record.difference_region=@($rect.X,$rect.Y,$rect.Width,$rect.Height)

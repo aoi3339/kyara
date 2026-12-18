@@ -18,7 +18,7 @@
     "mouth_policy":  "Fixed basic mouth in MAKE, not a selectable field.",
     "references":  [
                        "assets/references/cute_male_01.png",
-                       "assets/avatars/anime_a_base.png"
+                       "assets/avatars/base/anime_a_base.png"
                    ],
     "reuse":  "Existing artistic design vocabulary, adopted ice-blue palette and ear cuff motif referenced; no pixel extraction or functional reuse yet.",
     "parts_candidates":  [

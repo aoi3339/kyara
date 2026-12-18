@@ -4,39 +4,39 @@
     "files":  [
                   {
                       "sha256":  "551BDE0BF1B1B4EB07C05A49B7B481083D35EDFA845ADF90CBF0723C5E27E935",
-                      "name":  "layer_body.png"
+                      "name":  "cute_b_01_layer_body.png"
                   },
                   {
                       "sha256":  "4C10DB2F302E45F03F0E9164C61DD3E0525CD2F5F2492ED81A5F1758292A7990",
-                      "name":  "layer_brows.png"
+                      "name":  "cute_b_01_layer_brows.png"
                   },
                   {
                       "sha256":  "8733DC87B55101FD8C3F107487DE3F8ABAF2BBA23001AE5F107236F049234DDB",
-                      "name":  "layer_eyes.png"
+                      "name":  "cute_b_01_layer_eyes.png"
                   },
                   {
                       "sha256":  "E1059F4BC8B086CE555ED5044D6B422CACFD3B0B347DFF6AE1A9BD2EE841F613",
-                      "name":  "layer_face.png"
+                      "name":  "cute_b_01_layer_face.png"
                   },
                   {
                       "sha256":  "9BD4F11C693FA96802D1F606762C2D392EDB2C73DB10230524F4E831CF2CA896",
-                      "name":  "layer_hair.png"
+                      "name":  "cute_b_01_layer_hair.png"
                   },
                   {
                       "sha256":  "88A7E3A6739AACB65267CB543F3E27F86C6891A64C6F1A5EC89B7AFD6993C806",
-                      "name":  "layer_ornament.png"
+                      "name":  "cute_b_01_layer_ornament.png"
                   },
                   {
                       "sha256":  "8DC585429B0AFDD713ACAA547E1037CD2F397FD62F9E84ADFEAC69F855CDECB6",
-                      "name":  "mask_cloth.png"
+                      "name":  "cute_b_01_mask_cloth.png"
                   },
                   {
                       "sha256":  "9BC4D7D753BF490DAFE2D1A6C1A4686045622ED99A6E2E859A66A2B768E252B7",
-                      "name":  "mask_hair.png"
+                      "name":  "cute_b_01_mask_hair.png"
                   },
                   {
                       "sha256":  "4C4E515CBFA96A1FF621EA2EB2D582E82A929E3143560A81F65C31926C4D5C7F",
-                      "name":  "mask_iris.png"
+                      "name":  "cute_b_01_mask_iris.png"
                   }
               ],
     "checks":  [

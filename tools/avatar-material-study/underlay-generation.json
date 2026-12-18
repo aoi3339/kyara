@@ -4,7 +4,7 @@
     "engine":  "built_in_imagegen",
     "authorization":  "User approved one underlay-repair image only: いいよ、おすすめでまずやってみて",
     "target":  "01 CUTE B",
-    "file":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
+    "file":  "assets/avatars/studies/cute_b_01_clean_underlay_review.png",
     "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
     "generation_count":  1,
     "completed_avatar_count_increment":  0,

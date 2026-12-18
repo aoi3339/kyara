@@ -6,7 +6,7 @@
     "approved_avatar_count_unchanged":  17,
     "files":  [
                   {
-                      "file":  "assets/avatars/studies/cute-b-01/previews/cute_b_brows_up_v1_review.png",
+                      "file":  "assets/avatars/studies/cute_b_brows_up_v1_review.png",
                       "source_filename":  "exec-f071672b-7ec2-41b6-aacf-b4284469f981.png",
                       "status":  "superseded_preview",
                       "item":  "上がり眉・初稿（アーチ寄りのため修正）",
@@ -17,7 +17,7 @@
                       "prompt":  "Use case: identity-preserve, precise-object-edit. Asset type: ONE eyebrow design approval preview for KYARA CUTE Type B, not a new avatar or production sprite. Image 1 is the adopted blue-haired No.01 character and the EDIT TARGET. Make a close-up crop of this exact character\u0027s head and upper shoulders on transparent background. Preserve identity, face proportions, exact eyes and blue irises, lashes, tiny closed smile, ice-blue/lavender braided bob, flower/branch/tassel accessory, costume neckline, refined soft Japanese fantasy rendering and delicate lines. Change ONLY the two EYEBROWS to a subtle rising-eyebrow variant: thin elegant blue-gray brows, gently ascending from the inner ends toward the outer tails, approximately 6 degrees upward, soft tapered tips, relaxed inner brow spacing. Clearly distinguish from the existing downward outer tails without an angry V, furrowed brow, thick brow, surprised high arch or changes to the eyes. Keep the face friendly and composed. A few hair strands can naturally overlap eyebrows as in the source; do not redesign the hair to expose them. Output one square close-up portrait, crown to upper shoulders, face and both brows large enough to inspect, transparent alpha outside silhouette. No panels, comparisons, second person, text, labels, logos or watermark. Do not redraw a full body. The image is only an eyebrow concept preview, not proof of registered pixel-identical interchangeable parts."
                   },
                   {
-                      "file":  "assets/avatars/studies/cute-b-01/previews/cute_b_eyes_almond_v1_review.png",
+                      "file":  "assets/avatars/studies/cute_b_eyes_almond_v1_review.png",
                       "source_filename":  "exec-6ed0ab65-19ca-4172-b0ce-2a804470433f.png",
                       "status":  "superseded_preview",
                       "item":  "切れ長目・初稿",
@@ -28,7 +28,7 @@
                       "prompt":  "Use case: precise-object-edit, identity-preserve. Make ONE eye-shape revision of the MOST RECENT LARGE SQUARE portrait: the adopted ice-blue braided-bob CUTE Type B girl with white flower/gold branches/blue tassels at image-right and clearly rising, straight blue-gray eyebrows. The user has APPROVED those rising eyebrows: LOCK THEM, do not change their angle, thickness or position. The THREE small blue-haired eye/brow crops provided by the user immediately before that large portrait are the EXACT EYE-SHAPE REFERENCES. Use them for the eyes only; do not copy a different character\u0027s identity. Change ONLY the two eyes from the current round/soft or sleepy appearance into alert, elegant UP-TURNED ALMOND EYES similar to those three crops. Outer eye corners should rise gracefully towards the temples, upper lash contour clean and tapered, inner corners fine, with the iris substantially visible and a comfortable vertical eye opening. These are NOT narrow slits or hooded/drowsy half-closed eyes: do not lower the upper lids across the pupils, do not conceal the upper half of the irises, do not use sleepy drooping outer lids. Retain large luminous blue CUTE irises, pupil placement, original highlights and delicately painted iris detail; make the change primarily through upper/lower eyelid contours and outer-corner tilt. Moderate elegant upward slant, approximately 8-12 degrees, not extreme sharp angry fox eyes, not a wink. Preserve the adopted eyebrows exactly, the gentle closed smile, facial proportions, nose, cheeks, skin colors, full hair/ornament/neckline and composition. Do not change mouth or add expression motion. Keep the same large square transparent-background head-and-upper-shoulders portrait. Remove superseded lash strokes cleanly without double contours. No text, labels, comparison panels, extra people, full-body avatar or new accessory. This is an eye-design approval preview only, not an already registered production eye part."
                   },
                   {
-                      "file":  "assets/avatars/studies/cute-b-01/previews/cute_b_eyes_reference_v2_review.png",
+                      "file":  "assets/avatars/studies/cute_b_eyes_reference_v2_review.png",
                       "source_filename":  "exec-8fa8d569-41e3-4345-af21-ef626b553b29.png",
                       "status":  "awaiting_user_approval",
                       "item":  "参照3枚に寄せた目元・最新案",
@@ -38,7 +38,7 @@
                       "application_integrated":  false
                   },
                   {
-                      "file":  "assets/avatars/studies/cute-b-01/cute_b_rising_brow_approved_preview.png",
+                      "file":  "assets/avatars/studies/cute_b_rising_brow_approved_preview.png",
                       "source_filename":  "exec-fa214221-c15d-4cd2-8217-94637c1e3f38.png",
                       "status":  "user_approved_design_not_registered_part",
                       "item":  "上がり眉・採用済み",

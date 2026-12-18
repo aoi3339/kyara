@@ -41,7 +41,7 @@ function draw(){if(!ready)return;const c=document.querySelector('#preview'),ctx=
 function load(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Image failed: '+src));im.src=src;});}
 window.study={get ready(){return ready;},draw,canvas,statistics,exportsByName};
 (async()=>{try{
-  original=canvas();const [im,b]=await Promise.all([load('../../assets/avatars/designs/kyara_01_cute_b_iceblue.png'),load('../../assets/avatars/cute_b_base.png')]);original.getContext('2d').drawImage(im,0,0);pixels=original.getContext('2d').getImageData(0,0,W,H).data;
+  original=canvas();const [im,b]=await Promise.all([load('../../assets/avatars/designs/kyara_01_cute_b_iceblue.png'),load('../../assets/avatars/base/cute_b_base.png')]);original.getContext('2d').drawImage(im,0,0);pixels=original.getContext('2d').getImageData(0,0,W,H).data;
   baseBody=canvas();baseBody.getContext('2d').drawImage(b,0,0);baseBody.getContext('2d').clearRect(0,0,W,548);
   owner=new Uint8Array(W*H);const images=layerNames.map(()=>new ImageData(W,H));let visible=0,semi=0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,i=p*4;if(!pixels[i+3])continue;visible++;if(pixels[i+3]<250)semi++;const k=classify(x,y,pixels[i],pixels[i+1],pixels[i+2]);owner[p]=k;images[k].data.set(pixels.subarray(i,i+4),i);}
