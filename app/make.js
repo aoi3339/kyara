@@ -47,6 +47,7 @@ window.KyaraMake = (() => {
   function supported(key,id,draft){
     if(key==='style'||key==='type')return true;
     if(draft.avatarType==='cute_a'&&key==='eyeShape'&&['droop','almond'].includes(id))return true;
+    if(draft.avatarType==='cute_a'&&key==='irisColor')return true;
     if(colors[key])return draft.avatarType==='cute_b'||id===defaults[key];
     if(draft.avatarType==='cute_b'&&((key==='eyeShape'&&id==='almond')||(key==='eyebrow'&&id==='flat')||(key==='hairStyle'&&id==='wave')||(key==='outfitStyle'&&id==='layered')))return true;
     if(draft.avatarType==='cute_b'&&({eyeShape:'droop',eyebrow:'arch',hairStyle:'medium',outfitStyle:'modern',ornament:'flower'})[key]===id)return true;
@@ -89,6 +90,13 @@ window.KyaraMake = (() => {
     return art;
   }
   function addOrnament(frame,draft){if(draft.avatarType==='cute_b'&&draft.ornament==='flower')frame.append(draft.hairStyle==='wave'?bluePart('ornament_botanical'):part('ornament_flower'));}
+  function addCuteAIris(frame,draft){
+    if(draft.avatarType!=='cute_a'||draft.irisColor==='brown')return;
+    const layer=document.createElement('div');layer.className='avatar-art avatar-tint';layer.dataset.colorLayer='irisColor';
+    frame.querySelectorAll(':scope > img').forEach(image=>layer.append(image.cloneNode(true)));
+    const mask=`url("${KyaraCuteAEyeMasks[draft.eyeShape]}")`;
+    layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';layer.style.filter=irisFilter(draft.irisColor);frame.append(layer);
+  }
   // Hair masks trace the source's actual fringe and preserve face, ears and collar.
   function addColorLayers(frame,draft,art){
     if(draft.avatarType!=='cute_b')return;
@@ -119,5 +127,5 @@ window.KyaraMake = (() => {
       layer.style.filter=filter;frame.append(layer);
     });
   }
-  return {options,defaults,fields,steps,supported,makeArt,addOrnament,addColorLayers};
+  return {options,defaults,fields,steps,supported,makeArt,addOrnament,addColorLayers,addCuteAIris};
 })();

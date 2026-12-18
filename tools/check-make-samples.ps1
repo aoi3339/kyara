@@ -21,6 +21,14 @@ try{
   }
  }
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=1000;deviceScaleFactor=1;mobile=$true}
+ foreach($shape in @('round','droop','almond')){
+  foreach($color in @('amber','jade','blue','violet','gray')){
+   $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",eyeShape:"'+$shape+'",irisColor:"'+$color+'"};goMakeStep(3);document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
+   Check ("CUTE A $shape $color iris sample") ('(()=>{const s=document.querySelector("#eye-selection-sample [data-color-layer=irisColor]");return !!s&&s.style.filter.includes("kyara-iris-'+$color+'")&&KyaraMake.supported("irisColor","'+$color+'",makeDraft)})()')
+   if($color-eq'blue'){$shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out "cute-a-$shape-blue.png"),[Convert]::FromBase64String($shot.data))}
+  }
+ }
+ Check 'CUTE A iris color saves with its eye shape' '(()=>{goMakeStep(10);document.querySelector("#make-finish").click();const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return v.avatarType==="cute_a"&&v.eyeShape==="almond"&&v.irisColor==="gray"&&!!document.querySelector("[data-view=room] [data-color-layer=irisColor]")})()'
  foreach($shape in @('droop','almond')){
   $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",eyeShape:"'+$shape+'"};goMakeStep(2);Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode()))')
   Check ("CUTE A $shape sample uses the approved eye overlay") ('(()=>{let s=document.querySelector("#eye-selection-sample img[data-eye-shape='+$shape+']");return !!s&&s.naturalWidth===1024&&KyaraMake.supported("eyeShape","'+$shape+'",makeDraft)})()')

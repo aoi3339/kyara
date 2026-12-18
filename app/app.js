@@ -241,6 +241,7 @@ function renderAvatar(container, selection) {
       eyes.src=`../assets/avatars/parts/cute_a_eyes_${safe.eyeShape==='almond'?'cool':'droop'}.png`;
       eyes.dataset.eyeShape=safe.eyeShape;frame.append(eyes);
     }
+    KyaraMake.addCuteAIris(frame,safe);
   }
   container.replaceChildren(frame);
 }

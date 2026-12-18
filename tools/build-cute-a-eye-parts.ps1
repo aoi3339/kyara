@@ -44,14 +44,14 @@ public static class CuteAEyes {
  public static void Mask(string head,string eyePatch,string shape,string output){
   using(var h=new Bitmap(head))using(var e=new Bitmap(eyePatch)){
    var b=Read(h);var p=Read(e);var mask=new byte[b.Length];
-   for(int y=383;y<451;y++)for(int x=402;x<631;x++){
+   for(int y=406;y<466;y++)for(int x=410;x<628;x++){
     bool left=x<517,round=shape=="round",droop=shape=="droop";
-    double cx=left?438:594,cy=left?(droop?422:419):(round?414:droop?421:413),rx=left?31:32,ry=round?29:droop?28:left?24:25;
+    double cx=left?445:595,cy=435,rx=28,ry=29;
     double dx=x-cx,dy=y-cy,distance=Math.Sqrt(dx*dx/(rx*rx)+dy*dy/(ry*ry));if(distance>=1)continue;
-    double top=left?(round?392:droop?399:397):(round?388:droop?398:393);
-    top+=(left?-.025:droop?.12:-.10)*dx;
-    double bottom=left?(round?447:droop?449:438):(round?441:droop?445:435);
-    if(!left&&!round&&!droop)bottom-=.08*dx;
+    double top=410;
+
+    double bottom=462;
+
     double edge=Math.Min(Math.Min((1-distance)*Math.Min(rx,ry),y-top),bottom-y);if(edge<=0)continue;
     int i=(y*W+x)*4;var a=p[i+3]>0?p:b;int r=a[i+2],g=a[i+1],blue=a[i];
     // Include pale and low-saturation iris pigment, not just brown pixels.
@@ -71,4 +71,13 @@ foreach($shape in @('droop','cool')){
  $source=Join-Path $root "assets/avatars/studies/cute_a_${shape}_approved_source.png"
  $output=Join-Path $folder "cute_a_eyes_${shape}.png"
  [CuteAEyes]::Blend($source,$target,$hair,$hair,$output)
+}$qa=Join-Path $root 'qa-output/cute-a-eye-review'
+$null=New-Item -ItemType Directory -Path $qa -Force
+$masks=@{}
+foreach($shape in @('round','droop','almond')){
+ $patch=if($shape-eq'round'){$target}elseif($shape-eq'almond'){Join-Path $folder 'cute_a_eyes_cool.png'}else{Join-Path $folder 'cute_a_eyes_droop.png'}
+ $path=Join-Path $qa "iris-mask-$shape.png"
+ [CuteAEyes]::Mask($target,$patch,$shape,$path)
+ $masks[$shape]='data:image/png;base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($path))
 }
+[IO.File]::WriteAllText((Join-Path $folder 'cute-a-eye-masks.js'),('window.KyaraCuteAEyeMasks = '+($masks|ConvertTo-Json -Compress)+';'),[Text.UTF8Encoding]::new($false))
