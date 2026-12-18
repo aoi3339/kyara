@@ -241,6 +241,11 @@ function renderAvatar(container, selection) {
       eyes.src=`../assets/avatars/parts/cute_a_eyes_${safe.eyeShape==='almond'?'cool':'droop'}.png`;
       eyes.dataset.eyeShape=safe.eyeShape;frame.append(eyes);
     }
+    if(safe.avatarType==='cute_a'&&safe.eyebrow!=='arch'){
+      const brows=document.createElement('img');brows.alt='';brows.width=1024;brows.height=1536;
+      brows.src=`../assets/avatars/parts/cute_a_brows_${safe.eyebrow==='flat'?'flat':safe.eyebrow==='up'?'up':'basic'}.png`;
+      brows.dataset.eyebrow=safe.eyebrow;frame.append(brows);
+    }
     KyaraMake.addCuteAIris(frame,safe);
   }
   container.replaceChildren(frame);

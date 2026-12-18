@@ -29,6 +29,14 @@ try{
   }
  }
  Check 'CUTE A iris color saves with its eye shape' '(()=>{goMakeStep(10);document.querySelector("#make-finish").click();const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return v.avatarType==="cute_a"&&v.eyeShape==="almond"&&v.irisColor==="gray"&&!!document.querySelector("[data-view=room] [data-color-layer=irisColor]")})()'
+ foreach($shape in @('round','droop','almond')){
+  foreach($brow in @('original','arch','flat','up')){
+   $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",eyeShape:"'+$shape+'",irisColor:"blue"};goMakeStep(4);document.querySelector("[data-make-value='+$brow+']").click();Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode()))')
+   Check ("CUTE A $shape $brow keeps blue eyes") ('(()=>{const s=document.querySelector("#eye-selection-sample");return makeDraft.eyebrow==="'+$brow+'"&&!!s.querySelector("[data-color-layer=irisColor]")&&'+$(if($brow-eq'arch'){'!s.querySelector("img[data-eyebrow]")'}else{'!!s.querySelector("img[data-eyebrow='+$brow+']")'})+'})()')
+  }
+ }
+ Check 'CUTE A up brow persists in room' '(()=>{goMakeStep(10);document.querySelector("#make-finish").click();const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return v.eyebrow==="up"&&!!document.querySelector("[data-view=room] img[data-eyebrow=up]")})()'
+ Check 'CUTE A flat brow persists in room' '(()=>{goMakeStep(4);document.querySelector("[data-make-value=flat]").click();goMakeStep(10);document.querySelector("#make-finish").click();const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return v.eyebrow==="flat"&&!!document.querySelector("[data-view=room] img[data-eyebrow=flat]")})()'
  foreach($shape in @('droop','almond')){
   $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",eyeShape:"'+$shape+'"};goMakeStep(2);Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode()))')
   Check ("CUTE A $shape sample uses the approved eye overlay") ('(()=>{let s=document.querySelector("#eye-selection-sample img[data-eye-shape='+$shape+']");return !!s&&s.naturalWidth===1024&&KyaraMake.supported("eyeShape","'+$shape+'",makeDraft)})()')

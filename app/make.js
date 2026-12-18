@@ -48,6 +48,7 @@ window.KyaraMake = (() => {
     if(key==='style'||key==='type')return true;
     if(draft.avatarType==='cute_a'&&key==='eyeShape'&&['droop','almond'].includes(id))return true;
     if(draft.avatarType==='cute_a'&&key==='irisColor')return true;
+    if(draft.avatarType==='cute_a'&&key==='eyebrow'&&['arch','flat','up'].includes(id))return true;
     if(colors[key])return draft.avatarType==='cute_b'||id===defaults[key];
     if(draft.avatarType==='cute_b'&&((key==='eyeShape'&&id==='almond')||(key==='eyebrow'&&id==='flat')||(key==='hairStyle'&&id==='wave')||(key==='outfitStyle'&&id==='layered')))return true;
     if(draft.avatarType==='cute_b'&&({eyeShape:'droop',eyebrow:'arch',hairStyle:'medium',outfitStyle:'modern',ornament:'flower'})[key]===id)return true;
