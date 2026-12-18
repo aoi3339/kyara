@@ -1,0 +1,103 @@
+﻿{
+    "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+    "source_sha256":  "D364BC57ECB67F202EBA4C3C0DE6B4734D41A29C31007831C4FF22A0157F64AE",
+    "eye_reference":  "assets/references/cute_neutral_03.png",
+    "eye_reference_sha256":  "79D3178D9BF1B16F74A82227AB7B327BAA5981CFABB6BD2ACCCB98D01730FA00",
+    "counts":  {
+                   "processed_png_files":  17,
+                   "store_motion_materials":  0,
+                   "new_image_generations":  1,
+                   "new_completed_avatars":  0,
+                   "color_masks":  3,
+                   "customization_parts":  14
+               },
+    "method":  "Existing blue design separation and masks; balanced almond eye repaint from one built-in image edit, see tools/almond-eye-production.json.",
+    "files":  [
+                  {
+                      "sha256":  "02E735E959F0EA5BFF5A23FEA5869ECD2E2DD18542617D163EF40A3E5198B354",
+                      "file":  "cute_b_01_body_layered.png"
+                  },
+                  {
+                      "sha256":  "F4DC1A3BBC8EAA7C3B62DB2D3FD927B053FB3572211A4A5B8596841F0E77289D",
+                      "file":  "cute_b_01_brows_arch_medium.png"
+                  },
+                  {
+                      "sha256":  "AC4D29F8124D2BA7EC20B49114E6147AFAA61F9330D99780A15109B22C5F9477",
+                      "file":  "cute_b_01_brows_arch_original.png"
+                  },
+                  {
+                      "sha256":  "06A40F0F12C07E0419C15B66BA0EFE5E99C75C2BA2645358DB984459F175AEB8",
+                      "file":  "cute_b_01_brows_arch_wave.png"
+                  },
+                  {
+                      "sha256":  "B508ADE818C4DA1688AB425879F2F22F808B9A9D608642D2C6235AF65395CC2A",
+                      "file":  "cute_b_01_brows_flat_medium.png"
+                  },
+                  {
+                      "sha256":  "A986A7FD8C70DA6312C92F0F64703C903EB7646B6FAED2791C8395372C4A3A30",
+                      "file":  "cute_b_01_brows_flat_original.png"
+                  },
+                  {
+                      "sha256":  "181EF763998E4CFB3A05F38583A349A2F0A6C61537D76087D4066F0FF04004A1",
+                      "file":  "cute_b_01_brows_flat_wave.png"
+                  },
+                  {
+                      "sha256":  "61C22A73226EB2E0ACA4A510C52B36E3C1AFF48B13FC9CF84278DD39768D56D6",
+                      "file":  "cute_b_01_brows_original.png"
+                  },
+                  {
+                      "sha256":  "A124D9269151E77D9990A9CE65C9A08C62FFA400AF17211E699163BF48A2BD10",
+                      "file":  "cute_b_01_cloth_mask.png"
+                  },
+                  {
+                      "sha256":  "DF46353AA369F0A117C5BFBEB2D2CD0F088996E3827F6E7FDE33DAECDE25C559",
+                      "file":  "cute_b_01_eyes_almond.png"
+                  },
+                  {
+                      "sha256":  "CA0D049E97E195F22D2E1994A94C2219223FBE2DE3946DCBF06D5B6674C2F923",
+                      "file":  "cute_b_01_eyes_almond_base.png"
+                  },
+                  {
+                      "sha256":  "E03F0358F52713391DDCC1ECCCCB0E7F84CEAF33989F3B67E61BCE35ED46D575",
+                      "file":  "cute_b_01_eyes_almond_medium.png"
+                  },
+                  {
+                      "sha256":  "7550510A0F08193F3D39A7B8DF9D880A1476AB94C5734CD30EC1A1ACEB29BD0E",
+                      "file":  "cute_b_01_eyes_round.png"
+                  },
+                  {
+                      "sha256":  "6EB30CD4C9D41D6CDD60ADA60E235F6B36A2420F2CB45374BB116185C89AA893",
+                      "file":  "cute_b_01_hair_mask.png"
+                  },
+                  {
+                      "sha256":  "9948DE9CF99F9DCE925C8FC5E8BFFA305ACB2069F8DDB097BFB68855A4AB7C52",
+                      "file":  "cute_b_01_head_braided.png"
+                  },
+                  {
+                      "sha256":  "C058EEBD2C14401D5A1FA037E0CD8613D861D047FC609BB71116627DA8CF9D91",
+                      "file":  "cute_b_01_iris_mask.png"
+                  },
+                  {
+                      "sha256":  "FA12B515559F7ACF61A8E21D0C049219E7CC07E388BA33BAF75E69B5D9224005",
+                      "file":  "cute_b_01_ornament_botanical.png"
+                  }
+              ],
+    "limitations":  [
+                        "No new store motion assets.",
+                        "Ornament-hidden hair uses mirrored existing hair pixels; it is not an independently drawn new hairstyle.",
+                        "Existing experimental eye/brow swaps retain their current quality limitations."
+                    ],
+    "selection":  {
+                      "avatarType":  "cute_b",
+                      "garmentColor":  "indigo",
+                      "outfitStyle":  "layered",
+                      "eyebrow":  "arch",
+                      "ornament":  "flower",
+                      "irisColor":  "blue",
+                      "eyeShape":  "almond",
+                      "makeHairColor":  "iceblue",
+                      "hairStyle":  "wave"
+                  },
+    "arch_brow_method":  "Three head-specific seamless local deformations; 7.5 px maximum arch lift, subpixel sampling, no change below y=353. Basic brows and all iris assets retained.",
+    "flat_brow_method":  "Head-specific local subpixel deformation, guided by the user reference; no changes below y=353."
+}

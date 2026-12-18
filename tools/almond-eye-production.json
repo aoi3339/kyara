@@ -1,0 +1,23 @@
+{
+    "status":  "implemented_awaiting_user_visual_review",
+    "source":  "assets/avatars/studies/cute_b_01_almond_balanced_source.png",
+    "source_sha256":  "9A0899394FB32D553C8B1DC3A47ED9816AF5AAAFE0472F256160DFFF4A2855C4",
+    "generator":  "built_in_imagegen",
+    "new_image_generations":  1,
+    "completed_new_avatars":  0,
+    "style_reference":  "assets/references/cute_neutral_03.png",
+    "method":  "Eyes repainted for the base face. Gradient-domain blending with each target face; hair protected. Shape fixed across iris colors; nine pigment-only iris masks packed in JavaScript.",
+    "parts":  [
+                  "cute_b_01_eyes_almond.png",
+                  "cute_b_01_eyes_almond_base.png",
+                  "cute_b_01_eyes_almond_medium.png"
+              ],
+    "iris_mask_variants":  9,
+    "iris_mask_files":  1,
+    "limits":  [
+                   "One generated repair, no further generation without user review.",
+                   "No full-face or body replacement.",
+                   "Visual approval remains pending."
+               ],
+    "iris_color_method":  "Measured left/right iris regions with shape-specific eyelid clipping; sRGB luminance-to-pigment color matrices, native brown preserved."
+}

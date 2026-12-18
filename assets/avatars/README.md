@@ -11,4 +11,22 @@
 
 保存済み・デザイン採用済み・アプリ反映済みは別の状態です。`studies/` の素材を本番用の完成パーツとして扱わないでください。目元の確認案の採用状況は `tools/avatar-material-study/face-preview-inventory.json` に記録しています。
 
+`studies/cute_b_01_medium_unbraided_approved.png` は編み込みなしの青髪ミディアムの見た目をユーザーが採用した確認画像です。合成用の位置合わせ・分離は未検証で、アプリには未反映です。元の採用済みアバターは維持しています。
+
+`studies/cute_b_short_unbraided_approved.png` は同じく編み込みなしのショートとして見た目を採用した確認画像です。こちらも合成用の位置合わせは未完了で、アプリ未反映です。
+
+`studies/cute_b_short_blueblack_color_approved.png` は、ユーザーが採用した青灰寄りの黒髪の色見本です。既存の髪色フィルターへの反映・他の髪型への展開は未実施です。
+
+青髪01のMAKE用素材は `parts/blue-manifest.json` で管理します。現在はパーツ14点とPNGマスク3点です。`blue-masks.js` は同じ3マスクの埋め込み版です。再作成は `tools/build-blue-avatar-parts.ps1`、動作確認は `tools/check-blue-avatar.ps1` を使用します。過去の未承認の目元確認案・採用済み上がり眉の確認画像は今回のパーツには使用していません。
+
 既存の青髪3体は `assets/references/` に保持しています。今回の整理では画像の画素・圧縮・サイズを変更していません。移動前後の画像対応とSHA256は `tools/avatar-image-inventory.json`、確認は `tools/check-avatar-folders.ps1` を使用します。
+
+切れ長は、初期青髪の形を参考にベース顔へ描き直した1点を使用します。`studies/cute_b_01_almond_balanced_source.png` は内蔵画像編集による補修用ソースで、新しい完成アバターの採用ではありません。参照画像の顔や肌を移す処理は廃止し、`tools/build-balanced-eye-parts.ps1` で各髪型の顔に合う目元を作成します。基本髪・ミディアム・編み込み用の3点は上記パーツ8点に含まれます。
+
+瞳は `parts/eye-masks.js` の9マスク（3髪型×3目形）で色素部分だけを着色し、輪郭・肌・まつ毛・ハイライトを保護します。6瞳色用の完成画像は生成しません。制作条件・最終プロンプト・素材パスは `tools/almond-eye-generation.json`、加工記録は `tools/almond-eye-production.json` を参照してください。新規画像編集1回。ユーザーは一度既存の色を承認した後、元デザインの青を基準に青の見直しを指示しました。他の瞳色と瞳マスクは維持しています。
+
+瞳色は `app/make.js` の明示した基準RGB色へ明暗を対応させます。ブラウンは元の色を使用し、ほかの5色はsRGBの色行列で着色します。9マスクは左右の実測位置・虹彩範囲と各まぶたの境界に合わせ、淡い部分にも元の茶色が残らない方式です。`tools/audit-iris-colors.ps1 -Verify` で54組を実画面から採色し、左右それぞれが色名に対応する範囲か確認します。完全に均一なRGBへ塗りつぶす検査ではありません。
+
+アーチ眉は `cute_b_01_brows_arch_original/medium/wave.png` の髪型別3素材を使用します。各頭部の画素を眉周辺だけ連続的に変形し、眉山を最大7.5px持ち上げます。別画像の四角い肌・髪パッチは使用せず、サブピクセル補間と変形量がゼロになる境界でなじませます。基本眉および旧素材ファイルは変更していません。再作成は `tools/build-arch-brows.ps1`、PC・スマートフォンでの差分確認は `tools/check-arch-brows.ps1`。今回の加工に新規画像生成は使用していません。アーチ眉の最終的な見た目はユーザー確認待ちです。
+
+平行眉はユーザー提示の青髪アバターの水平に近い眉を参考に、頭部ごとに眉山を控えめに下げた3素材です。 `tools/build-flat-brows.ps1` で再作成し、`tools/check-arch-brows.ps1 -Brow flat` で実画面を確認します。画像生成は使用していません。ユーザーの見た目確認待ち。香り判定上の平行眉の対応は未承認のため、基本眉と同じく加点しません。

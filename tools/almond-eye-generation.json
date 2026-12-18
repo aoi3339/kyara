@@ -1,0 +1,15 @@
+{
+  "status": "implemented_awaiting_user_visual_review",
+  "mode": "built_in_imagegen_edit",
+  "new_image_generations": 1,
+  "source_file": "assets/avatars/studies/cute_b_01_almond_balanced_source.png",
+  "edit_target": "assets/avatars/base/cute_b_base.png",
+  "shape_reference_only": "assets/references/cute_neutral_03.png",
+  "parts": [
+    "assets/avatars/parts/cute_b_01_eyes_almond_base.png",
+    "assets/avatars/parts/cute_b_01_eyes_almond_medium.png",
+    "assets/avatars/parts/cute_b_01_eyes_almond.png"
+  ],
+  "prompt": "Use case: precise-object-edit, identity-preserve. ONE production eye-shape correction of an existing KYARA CUTE Type B sprite. Image 1 (brown bob girl, ivory blouse, taupe skirt) is the EDIT TARGET and all anatomy/style/registration comes from it. Image 2 (long ice-blue-haired character) is ONLY an EYE-SHAPE reference, never a source to paste onto the target.\nEdit ONLY the two eyes of image 1. Repaint naturally in the target's own warm delicate illustration style. Give her refined, moderately elongated almond eyes inspired by image 2: gracefully flowing upper lids with a restrained outer-corner rise (about 3-5 degrees), gentle lower lids, elegant fine dark-brown lashes, luminous large BROWN irises and original pearl highlights. Match the cute three-head character's large head: keep approximately the original eye width and interocular spacing, reduce original round eye opening only about 12-18%, NOT to tiny slits, NOT sleepy or half-closed. The iris should remain generously visible. Retain the original eye centers at about (435,416) and (599,414) on a 1024x1536 canvas; no face shift or head resize. Calm, friendly and refined, not fox/cat eyes and not angry. Draw the shape FOR THIS FACE rather than copying the blue character's entire face, makeup, eye scale or skin patches. Seamlessly integrate lids and surrounding skin with original warm peach face shading: NO white horizontal stripe, NO lighter eye-patch ovals, NO rectangular patches, no cut-and-paste edges, no duplicated old lash contours.\nLOCK EVERYTHING ELSE: same exact canvas 1024x1536, full body, original crown position near y80 and soles near y1440, same brown hair strands and braids, eyebrows and brow positions, nose, soft closed smile, cheeks and skin tone, ears, original ivory blouse embroidery and collar, ribbon, taupe skirt, hands, legs and shoes, neutral pose and proportions. Do not change eyebrows or mouth. Transparent background preserving existing transparency. No new accessories, text, labels, watermark, panels, comparison images, or cropped face. Return one edited full-body PNG suitable for deriving a narrowly masked eye overlay; preserve pixel registration and all regions outside the eye sockets as closely as possible.",
+  "postprocess": "Use only eye sockets. Solve edited eye gradients against each existing target face and protect the existing fringe; do not replace a whole face or body. Separate iris pigment masks for all three hairstyles and all three eye shapes."
+}

@@ -2,25 +2,41 @@
 'use strict';
 window.KyaraMake = (() => {
   const colors = {
-    irisColor: [['brown','ブラウン','none'],['amber','琥珀','sepia(.5) saturate(1.8) hue-rotate(5deg)'],['jade','緑','hue-rotate(65deg)'],['blue','青','hue-rotate(170deg)'],['violet','紫','hue-rotate(240deg)'],['gray','灰','grayscale(1)']],
-    makeHairColor: [['brown','ブラウン','none'],['black','黒','grayscale(.9) brightness(.48)'],['charcoal','墨灰','grayscale(1) brightness(.7)'],['flax','亜麻','sepia(.3) brightness(1.18) saturate(.7)'],['auburn','赤茶','hue-rotate(-15deg) saturate(1.25)'],['silver','淡い銀','grayscale(1) brightness(1.18) contrast(.85)']],
+    irisColor: [['brown','ブラウン','none'],['amber','琥珀','iris'],['jade','緑','iris'],['blue','青','iris'],['violet','紫','iris'],['gray','灰','iris']],
+    makeHairColor: [['brown','ブラウン','none'],['black','黒','grayscale(.9) brightness(.48)'],['charcoal','墨灰','grayscale(1) brightness(.7)'],['flax','亜麻','sepia(.3) brightness(1.18) saturate(.7)'],['auburn','赤茶','hue-rotate(-15deg) saturate(1.25)'],['silver','淡い銀','grayscale(1) brightness(1.18) contrast(.85)'],['iceblue','アイスブルー','grayscale(1) sepia(.22) saturate(2) hue-rotate(165deg) brightness(1.35)']],
     garmentColor: [['original','元の配色','none'],['sage','セージ','hue-rotate(55deg) saturate(.65)'],['indigo','藍','hue-rotate(180deg) saturate(.7)'],['rose','灰桜','hue-rotate(-35deg) saturate(.65)'],['charcoal','墨','grayscale(1) brightness(.55)'],['sand','砂','sepia(.25) brightness(1.18)']]
   };
   const options = {
     eyeShape:[['round','丸目'],['droop','たれ目'],['almond','切れ長']],
-    eyebrow:[['original','基本の眉'],['arch','アーチ眉'],['up','上がり眉']],
-    hairStyle:[['original','基本の髪型'],['medium','ミディアム（候補）'],['long','ロング（候補）'],['wave','ウェーブ（候補）']],
-    outfitStyle:[['original','基本の衣装'],['layered','和の重ね着（候補）'],['modern','ジャケット（候補）'],['coat','長丈の装い（候補）']],
-    ornament:[['none','なし'],['flower','花飾り（候補）'],['cord','組紐（候補）'],['pin','髪飾り（候補）'],['ear','耳飾り（候補）']]
+    eyebrow:[['original','基本の眉'],['arch','アーチ眉'],['flat','平行眉'],['up','上がり眉']],
+    hairStyle:[['original','基本の髪型'],['medium','ミディアム（候補）'],['long','ロング（候補）'],['wave','編み込みミディアムウェーブ']],
+    outfitStyle:[['original','基本の衣装'],['layered','花刺繍の和洋レイヤード'],['modern','ジャケット（候補）'],['coat','長丈の装い（候補）']],
+    ornament:[['none','なし'],['flower','花飾り'],['cord','組紐（候補）'],['pin','髪飾り（候補）'],['ear','耳飾り（候補）']]
   };
   Object.entries(colors).forEach(([key,values])=>options[key]=values.map(([id,label])=>[id,label]));
   const defaults={eyeShape:'round',irisColor:'brown',eyebrow:'original',hairStyle:'original',makeHairColor:'brown',outfitStyle:'original',garmentColor:'original',ornament:'none'};
   const fields=Object.keys(defaults);
+  // Map iris luminance to explicit pigment colors rather than rotating the source brown hue.
+  const irisPalette={amber:[184,136,53],jade:[95,139,100],blue:[120,145,180],violet:[150,113,182],gray:[135,135,135]};
+  function irisFilter(id){
+    if(!document.getElementById('kyara-iris-filters')){
+      const ns='http://www.w3.org/2000/svg';
+      const svg=document.createElementNS(ns,'svg');svg.id='kyara-iris-filters';svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.position='absolute';
+      const defs=document.createElementNS(ns,'defs');svg.append(defs);
+      Object.entries(irisPalette).forEach(([color,rgb])=>{
+        const filter=document.createElementNS(ns,'filter');filter.id=`kyara-iris-${color}`;filter.setAttribute('color-interpolation-filters','sRGB');
+        const matrix=document.createElementNS(ns,'feColorMatrix');matrix.setAttribute('type','matrix');
+        matrix.setAttribute('values',[...rgb.flatMap(channel=>[.2126*channel/115,.7152*channel/115,.0722*channel/115,0,0]),0,0,0,1,0].join(' '));
+        filter.append(matrix);defs.append(filter);
+      });document.body.append(svg);
+    }
+    return `url("#kyara-iris-${id}")`;
+  }
   const steps=[['style','基本スタイル'],['type','キャラクタータイプ'],['eyeShape','目の形'],['irisColor','瞳の色'],['eyebrow','眉毛'],['hairStyle','髪型'],['makeHairColor','髪色'],['outfitStyle','衣装'],['garmentColor','衣装の色'],['ornament','アクセサリー'],['review','完成確認']];
   function supported(key,id,draft){
     if(key==='style'||key==='type')return true;
     if(colors[key])return draft.avatarType==='cute_b'||id===defaults[key];
-    if(draft.avatarType==='cute_b'&&key==='eyeShape'&&id==='almond')return true;
+    if(draft.avatarType==='cute_b'&&((key==='eyeShape'&&id==='almond')||(key==='eyebrow'&&id==='flat')||(key==='hairStyle'&&id==='wave')||(key==='outfitStyle'&&id==='layered')))return true;
     if(draft.avatarType==='cute_b'&&({eyeShape:'droop',eyebrow:'arch',hairStyle:'medium',outfitStyle:'modern',ornament:'flower'})[key]===id)return true;
     return id===defaults[key];
   }
@@ -32,14 +48,26 @@ window.KyaraMake = (() => {
     }
     image.alt='';image.width=1024;image.height=1536;return image;
   }
+  function bluePart(name){
+    const image=document.createElement('img');image.src=`../assets/avatars/parts/cute_b_01_${name}.png`;
+    image.alt='';image.width=1024;image.height=1536;return image;
+  }
   function makeArt(draft,pose='base',reaction='base'){
+    // Blue parts are static MAKE materials; never replace a customized look with a legacy pose.
+    if(pose!=='base'&&(draft.hairStyle==='wave'||draft.outfitStyle==='layered'))return null;
     if(pose!=='base'&&draft.outfitStyle!=='original')return null;
     const art=document.createElement('div');art.className='avatar-art';
     art.dataset.body=pose==='base'?`body_${draft.outfitStyle==='modern'?'modern':'original'}`:'body_hold_original';
-    art.append(part(`head_${draft.hairStyle==='medium'?'medium':'original'}`));
-    art.append(part(art.dataset.body));
-    if(draft.eyeShape==='droop'||draft.eyeShape==='almond')art.append(part(`eyes_${draft.eyeShape}`));
-    if(draft.eyebrow==='arch')art.append(part('brows_arch'));
+    const braided=draft.hairStyle==='wave';
+    art.dataset.head=braided?'braided':draft.hairStyle;
+    art.append(braided?bluePart('head_braided'):part(`head_${draft.hairStyle==='medium'?'medium':'original'}`));
+    art.append(draft.outfitStyle==='layered'?bluePart('body_layered'):part(art.dataset.body));
+    if(draft.eyeShape==='droop'||draft.eyeShape==='almond'){
+      art.append(draft.eyeShape==='almond'?bluePart(braided?'eyes_almond':draft.hairStyle==='medium'?'eyes_almond_medium':'eyes_almond_base'):part('eyes_droop'));
+    }else if(braided)art.append(bluePart('eyes_round'));
+    if(draft.eyebrow==='arch')art.append(bluePart(`brows_arch_${braided?'wave':draft.hairStyle==='medium'?'medium':'original'}`));
+    if(draft.eyebrow==='flat')art.append(bluePart(`brows_flat_${braided?'wave':draft.hairStyle==='medium'?'medium':'original'}`));
+    if(braided&&draft.eyebrow==='original')art.append(bluePart('brows_original'));
     if(reaction==='smile'||reaction==='enjoy'){
       const mouth=document.createElement('img');mouth.alt='';mouth.width=1024;mouth.height=1536;mouth.src=`../assets/avatars/base/cute_b_${reaction==='smile'?'mouth_smile':'mouth_soft_smile'}.png`;art.append(mouth);
     }
@@ -48,26 +76,34 @@ window.KyaraMake = (() => {
     }
     return art;
   }
-  function addOrnament(frame,draft){if(draft.avatarType==='cute_b'&&draft.ornament==='flower')frame.append(part('ornament_flower'));}
+  function addOrnament(frame,draft){if(draft.avatarType==='cute_b'&&draft.ornament==='flower')frame.append(draft.hairStyle==='wave'?bluePart('ornament_botanical'):part('ornament_flower'));}
   // Hair masks trace the source's actual fringe and preserve face, ears and collar.
   function addColorLayers(frame,draft,art){
     if(draft.avatarType!=='cute_b')return;
     Object.entries(colors).forEach(([key,values])=>{
       const option=values.find(([id])=>id===draft[key]);
-      if(!option||option[2]==='none')return;
+      const braided=draft.hairStyle==='wave',layered=draft.outfitStyle==='layered';
+      const native=(key==='makeHairColor'&&braided&&draft[key]==='iceblue')||(key==='garmentColor'&&layered&&['original','indigo'].includes(draft[key]));
+      if(!option||native)return;
+      let filter=option[2];
+      if(key==='irisColor'&&filter==='iris')filter=irisFilter(draft[key]);
+      if(key==='makeHairColor'&&braided){filter={brown:'grayscale(1) sepia(.65) saturate(1.5) brightness(.67)',black:'grayscale(1) brightness(.3)',charcoal:'grayscale(1) brightness(.48)',flax:'grayscale(1) sepia(.4) brightness(.96)',auburn:'grayscale(1) sepia(.8) saturate(2) brightness(.7)',silver:'grayscale(.85) brightness(1.04)'}[draft[key]]||filter;}
+      if(filter==='none')return;
       const layer=art.cloneNode(true);
       layer.className='avatar-art avatar-tint';layer.dataset.colorLayer=key;
       if(key==='irisColor'){
-        const mask='radial-gradient(ellipse 2.8% 1.65% at 42.4% 26.7%,#000 80%,transparent 100%),radial-gradient(ellipse 2.8% 1.65% at 58.6% 26.7%,#000 80%,transparent 100%)';
+        const style=braided?'wave':draft.hairStyle==='medium'?'medium':'original';
+        const mask=`url("${KyaraEyeMasks[style][draft.eyeShape]}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;
+        layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }else if(key==='garmentColor'){
-        const mask=`url("${KyaraMakeMasks[draft.outfitStyle==='modern'?'modern':'original']}")`;
+        const mask=`url("${layered?KyaraBlueMasks.cloth:KyaraMakeMasks[draft.outfitStyle==='modern'?'modern':'original']}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }else{
-        const mask=`url("${KyaraHairMasks[draft.hairStyle==='medium'?'medium':'original']}")`;
+        const mask=`url("${braided?KyaraBlueMasks.hair:KyaraHairMasks[draft.hairStyle==='medium'?'medium':'original']}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }
-      layer.style.filter=option[2];frame.append(layer);
+      layer.style.filter=filter;frame.append(layer);
     });
   }
   return {options,defaults,fields,steps,supported,makeArt,addOrnament,addColorLayers};

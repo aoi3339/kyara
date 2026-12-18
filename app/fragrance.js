@@ -19,7 +19,7 @@ window.KyaraFragrance = (() => {
     outfitStyle:{weight:3,label:'衣装',options:{layered:['floral'],modern:['natural'],coat:['cool']}},
     garmentColor:{weight:2,label:'衣装色',options:{sage:['natural'],indigo:['cool'],rose:['floral'],charcoal:['cool'],sand:['warm']}},
     ornament:{weight:2,label:'アクセサリー',options:{flower:['floral','airy'],cord:['natural'],pin:['floral'],ear:['airy']}},
-    makeHairColor:{weight:2,label:'髪色',options:{brown:['natural'],black:['cool'],charcoal:['cool'],flax:['bright'],auburn:['warm'],silver:['airy']}},
+    makeHairColor:{weight:2,label:'髪色',options:{brown:['natural'],black:['cool'],charcoal:['cool'],flax:['bright'],auburn:['warm'],silver:['airy'],iceblue:['airy']}},
     hairStyle:{weight:1,label:'髪型',options:{medium:['warm'],long:['airy'],wave:['floral']}},
     irisColor:{weight:1,label:'瞳の色',options:{brown:['natural'],amber:['warm'],jade:['natural'],blue:['airy'],violet:['cool'],gray:['airy']}},
     eyeShape:{weight:0.5,label:'目の形',options:{round:['airy'],droop:['airy'],almond:['cool']}},
