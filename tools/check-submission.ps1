@@ -110,8 +110,8 @@ try {
     Open-Page 'app/index.html#make'
     Check 'Avatar choice updates and is selected' (Evaluate '(()=>{const b=document.querySelector("#make-controls button:not([aria-pressed=true])");b.click();return b.getAttribute("aria-pressed")==="true"})()')
     Open-Page 'app/index.html#diagnosis'
-    Check 'Diagnosis result and twenty note choices' (Evaluate '(()=>{document.querySelectorAll("#diagnosis-form fieldset").forEach(f=>f.querySelector("input").click());document.querySelector("#diagnosis-form").requestSubmit();return !document.querySelector("#diagnosis-result").hidden && document.querySelectorAll("#scent-options button").length===20})()')
-    Check 'Four-note upper bound' (Evaluate '(()=>{[...document.querySelectorAll("#scent-options button")].slice(0,5).forEach(b=>b.click());return document.querySelectorAll("#scent-options button[aria-pressed=true]").length===4})()')
+    Check 'Diagnosis result and twelve note choices' (Evaluate '(()=>{state.avatarStatus="created";save();render();document.querySelector("[data-select-recipe=clear-floral]").click();return !document.querySelector("#diagnosis-result").hidden && document.querySelectorAll("#scent-options button").length===12})()')
+    Check 'Four-note upper bound' (Evaluate '(()=>{state.notes=[];render();for(let i=0;i<5;i++)document.querySelectorAll("#scent-options button")[i].click();return document.querySelectorAll("#scent-options button[aria-pressed=true]").length===4})()')
     Open-Page 'app/index.html#workshop'
     Check 'Selected scent notes reach workshop memo' (Evaluate 'document.querySelector("#workshop-memo").textContent.length > 25')
     Open-Page 'app/index.html#booking'

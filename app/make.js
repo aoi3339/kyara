@@ -3,11 +3,11 @@
 window.KyaraMake = (() => {
   const colors = {
     irisColor: [['brown','ブラウン','none'],['amber','琥珀','iris'],['jade','緑','iris'],['blue','青','iris'],['violet','紫','iris'],['gray','灰','iris']],
-    makeHairColor: [['brown','ブラウン','none'],['black','黒','grayscale(.9) brightness(.48)'],['charcoal','墨灰','grayscale(1) brightness(.7)'],['flax','亜麻','sepia(.3) brightness(1.18) saturate(.7)'],['auburn','赤茶','hue-rotate(-15deg) saturate(1.25)'],['silver','淡い銀','grayscale(1) brightness(1.18) contrast(.85)'],['iceblue','アイスブルー','grayscale(1) sepia(.22) saturate(2) hue-rotate(165deg) brightness(1.35)']],
+    makeHairColor: [['brown','ブラウン','none'],['black','黒','hairBlack'],['charcoal','墨灰','grayscale(1) brightness(.7)'],['flax','亜麻','sepia(.3) brightness(1.18) saturate(.7)'],['auburn','赤茶','hue-rotate(-15deg) saturate(1.25)'],['silver','淡い銀','grayscale(1) brightness(1.18) contrast(.85)'],['iceblue','アイスブルー','grayscale(1) sepia(.22) saturate(2) hue-rotate(165deg) brightness(1.35)']],
     garmentColor: [['original','元の配色','none'],['sage','セージ','hue-rotate(55deg) saturate(.65)'],['indigo','藍','hue-rotate(180deg) saturate(.7)'],['rose','灰桜','hue-rotate(-35deg) saturate(.65)'],['charcoal','墨','grayscale(1) brightness(.55)'],['sand','砂','sepia(.25) brightness(1.18)']]
   };
   const options = {
-    eyeShape:[['round','丸目'],['droop','たれ目'],['almond','切れ長']],
+    eyeShape:[['round','丸目'],['droop','たれ目'],['almond','クール']],
     eyebrow:[['original','基本の眉'],['arch','アーチ眉'],['flat','平行眉'],['up','上がり眉']],
     hairStyle:[['original','基本の髪型'],['medium','ミディアム（候補）'],['long','ロング（候補）'],['wave','編み込みミディアムウェーブ']],
     outfitStyle:[['original','基本の衣装'],['layered','花刺繍の和洋レイヤード'],['modern','ジャケット（候補）'],['coat','長丈の装い（候補）']],
@@ -32,9 +32,21 @@ window.KyaraMake = (() => {
     }
     return `url("#kyara-iris-${id}")`;
   }
+  function hairBlackFilter(){
+    if(!document.getElementById('kyara-hair-black-filter')){
+      const ns='http://www.w3.org/2000/svg';
+      const svg=document.createElementNS(ns,'svg');svg.id='kyara-hair-black-filter';svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.position='absolute';
+      const defs=document.createElementNS(ns,'defs'),filter=document.createElementNS(ns,'filter'),matrix=document.createElementNS(ns,'feColorMatrix');
+      filter.id='kyara-hair-black';filter.setAttribute('color-interpolation-filters','sRGB');matrix.setAttribute('type','matrix');
+      matrix.setAttribute('values',[...[62,68,80].flatMap(channel=>[.2126*channel/115,.7152*channel/115,.0722*channel/115,0,0]),0,0,0,1,0].join(' '));
+      filter.append(matrix);defs.append(filter);svg.append(defs);document.body.append(svg);
+    }
+    return 'url("#kyara-hair-black")';
+  }
   const steps=[['style','基本スタイル'],['type','キャラクタータイプ'],['eyeShape','目の形'],['irisColor','瞳の色'],['eyebrow','眉毛'],['hairStyle','髪型'],['makeHairColor','髪色'],['outfitStyle','衣装'],['garmentColor','衣装の色'],['ornament','アクセサリー'],['review','完成確認']];
   function supported(key,id,draft){
     if(key==='style'||key==='type')return true;
+    if(draft.avatarType==='cute_a'&&key==='eyeShape'&&['droop','almond'].includes(id))return true;
     if(colors[key])return draft.avatarType==='cute_b'||id===defaults[key];
     if(draft.avatarType==='cute_b'&&((key==='eyeShape'&&id==='almond')||(key==='eyebrow'&&id==='flat')||(key==='hairStyle'&&id==='wave')||(key==='outfitStyle'&&id==='layered')))return true;
     if(draft.avatarType==='cute_b'&&({eyeShape:'droop',eyebrow:'arch',hairStyle:'medium',outfitStyle:'modern',ornament:'flower'})[key]===id)return true;
@@ -87,7 +99,8 @@ window.KyaraMake = (() => {
       if(!option||native)return;
       let filter=option[2];
       if(key==='irisColor'&&filter==='iris')filter=irisFilter(draft[key]);
-      if(key==='makeHairColor'&&braided){filter={brown:'grayscale(1) sepia(.65) saturate(1.5) brightness(.67)',black:'grayscale(1) brightness(.3)',charcoal:'grayscale(1) brightness(.48)',flax:'grayscale(1) sepia(.4) brightness(.96)',auburn:'grayscale(1) sepia(.8) saturate(2) brightness(.7)',silver:'grayscale(.85) brightness(1.04)'}[draft[key]]||filter;}
+      if(key==='makeHairColor'&&braided){filter={brown:'grayscale(1) sepia(.65) saturate(1.5) brightness(.67)',charcoal:'grayscale(1) brightness(.48)',flax:'grayscale(1) sepia(.4) brightness(.96)',auburn:'grayscale(1) sepia(.8) saturate(2) brightness(.7)',silver:'grayscale(.85) brightness(1.04)'}[draft[key]]||filter;}
+      if(key==='makeHairColor'&&filter==='hairBlack')filter=hairBlackFilter();
       if(filter==='none')return;
       const layer=art.cloneNode(true);
       layer.className='avatar-art avatar-tint';layer.dataset.colorLayer=key;

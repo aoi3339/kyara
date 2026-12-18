@@ -11,6 +11,7 @@ function Wait-Art {
  $null=Eval-JS 'new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))'
 }
 function Read-FacePixels {
+ $null=Eval-JS '(()=>{const p=document.querySelector("#character-preview");p.hidden=false;p.dataset.silhouette="false";p.dataset.mode="face";p.closest(".make-editor").dataset.selectionOnly="false";return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})()'
  $a=Eval-JS '(()=>{const a=document.querySelector("#character-preview .avatar-stack").getBoundingClientRect();return{x:a.x,y:a.y,width:a.width,height:a.height}})()'
  $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false}
  $js='(async()=>{const i=new Image();i.src="data:image/png;base64,'+$shot.data+'";await i.decode();const c=document.createElement("canvas");c.width=i.width;c.height=i.height;const ctx=c.getContext("2d");ctx.drawImage(i,0,0);const a='+($a|ConvertTo-Json -Compress)+';const read=([x,y])=>[...ctx.getImageData(Math.round(a.x+x*a.width/1024),Math.round(a.y+y*a.height/1536),1,1).data];return{skin:[[590,320],[555,350],[515,445],[515,490],[420,460],[620,460],[350,450],[685,455],[440,410],[598,410],[515,545],[525,550]].map(read),hair:[[500,180],[620,180],[300,420]].map(read)}})()'

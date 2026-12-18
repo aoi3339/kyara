@@ -15,7 +15,7 @@
 
 `studies/cute_b_short_unbraided_approved.png` は同じく編み込みなしのショートとして見た目を採用した確認画像です。こちらも合成用の位置合わせは未完了で、アプリ未反映です。
 
-`studies/cute_b_short_blueblack_color_approved.png` は、ユーザーが採用した青灰寄りの黒髪の色見本です。既存の髪色フィルターへの反映・他の髪型への展開は未実施です。
+`studies/cute_b_short_blueblack_color_approved.png` は、ユーザーが採用した青灰寄りの黒髪の色見本です。CUTE Bの既存髪型に近い色味のフィルターを適用していますが、見本と完全一致するものではなく、全髪型での見た目の最終確認は未完了です。
 
 青髪01のMAKE用素材は `parts/blue-manifest.json` で管理します。現在はパーツ14点とPNGマスク3点です。`blue-masks.js` は同じ3マスクの埋め込み版です。再作成は `tools/build-blue-avatar-parts.ps1`、動作確認は `tools/check-blue-avatar.ps1` を使用します。過去の未承認の目元確認案・採用済み上がり眉の確認画像は今回のパーツには使用していません。
 
