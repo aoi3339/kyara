@@ -1,0 +1,34 @@
+﻿{
+    "number":  "15",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-a523de24-dc00-4142-9fa7-b71a824df473.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type B",
+                             "eyes":  "丸目",
+                             "iris":  "灰色",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "編み込みボブ",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "透け袖の和洋ラップジャケット",
+                             "outfit_color":  "青磁×生成り×金",
+                             "accessory":  "真珠とリボンのヘアピン"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_11_cute_b_celadon_bob.png",
+                       "assets/avatars/designs/kyara_06_anime_b_sakura.png"
+                   ],
+    "reuse":  "11 existing coordinate and 06 adult ANIME B body referenced; no extracted pixel parts.",
+    "parts_candidates":  [
+                             "ANIME B bob hair",
+                             "celadon wrap jacket color reference, potentially recolor of 06 rather than new outfit part"
+                         ],
+    "limitations":  [
+                        "External glow remains; clean alpha finishing pending.",
+                        "Seven-head proportion and canvas registration require technical verification.",
+                        "Flattened review design; parts, masks and store compatibility untested."
+                    ],
+    "prompt":  "KYARA production No.15: ONE ANIME Type B seven-head avatar coordinate for approval. Image 1 approved CUTE No.11 provides EXACT existing coordinate: ICE BLUE chin-length softly rounded BOB with delicate side braid, SILVER GRAY eyes, CELADON/IVORY/GOLD short wrap jacket with layered skirt and pearl/ribbon hairpin. Image 2 approved ANIME B No.06 supplies adult face identity, exact seven-head anatomy/body proportions, face placement, front-facing open-palmed pose and registration. Adapt No.11 into adult anime anatomy, don\u0027t retain chibi head size. No new categories.\nSettings: same short chin-length ice-blue BOB with light delicate side braid, faint cool lavender shadows, original wispy bangs above eyes. NOT shoulder-length medium waves or long hair. Clearly open ROUND eyes naturally adapted to adult anime face, luminous SILVER GRAY irises, gently arched fine eyebrows, tiny calm closed-mouth smile. Exact existing pearl in gold geometric frame with narrow dusty-rose ribbon hairpin on image-right side, no other jewelry.\nNo.11\u0027s CELADON short kimono-inspired WRAP JACKET, ivory high collar and blouse, fine pale-gold botanical grass embroidery, generous ivory sheer sleeves with delicate gold stitching, narrow ivory sash and small gold clasp, softly flared knee-to-mid-calf layered ivory skirt with celadon inset panels, ivory strap shoes with navy toe accents. Same outfit design as No.06 but existing celadon colorway, no new silhouette or color. Sophisticated Japanese-Western fantasy couture, subtle textile weave, rich soft folds, exquisite decorative detail, luminous translucent hair/eyes and silk. Avoid washed-out flat colors.\nHealthy balanced adult seven-head body from No.06, natural shoulders/waist/hips/limbs, not emaciated or pinched waist. Same upright front neutral basic pose with both open palms slightly out, no objects, walking or motion. 1024x1536 portrait, centered x512, crown near y80, feet bottom near y1440, whole figure visible. Head/eyes/hands/body registration from No.06, hair and sleeves clear of face/hands/front torso.\nFine painterly Japanese social-game anime rendering, not plastic 3D, photorealism, flat vector or chibi. One assembled review design only, no part sheet.\nGenuinely transparent alpha background with clean silhouette; no outside glow/halo/haze/vignette/aura/cast shadow or scenery/background painting. No text, logo, labels, watermark, panels, swatches or extra figures.",
+    "file":  "assets/avatars/designs/kyara_15_anime_b_celadon_bob.png"
+}

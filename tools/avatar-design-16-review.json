@@ -1,0 +1,35 @@
+﻿{
+    "number":  "16",
+    "status":  "revision_requested",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-45181d61-db6b-4440-9ce4-6c821b9ef9c6.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type A",
+                             "eyes":  "切れ長目",
+                             "iris":  "茶色",
+                             "eyebrows":  "上がり眉",
+                             "hair":  "ストレートロング",
+                             "hair_color":  "銀白",
+                             "outfit":  "和洋テーラードジャケット",
+                             "outfit_color":  "墨×生成り×金",
+                             "accessory":  "三日月と真珠のヘアピン"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_04_cute_b_sakura.png",
+                       "assets/avatars/designs/kyara_12_anime_a_charcoal.png",
+                       "assets/avatars/designs/kyara_03_cute_a_celadon.png"
+                   ],
+    "reuse":  "04 straight hair palette/texture, 12 body/outfit, 03 crescent hairpin referenced; no extracted pixel parts.",
+    "parts_candidates":  [
+                             "ANIME A straight long hair",
+                             "existing crescent hairpin fit"
+                         ],
+    "limitations":  [
+                        "External glow remains; clean alpha finishing pending.",
+                        "Head/body proportion, registration and eye/brow shapes require verification.",
+                        "Flattened review art; layers/masks/store compatibility untested."
+                    ],
+    "prompt":  "KYARA design No.16: ONE ANIME Type A seven-head full-body static design for approval. Image 1 approved No.04 supplies existing SILVER-WHITE STRAIGHT LONG hairstyle texture/shade only. Image 2 approved ANIME A No.12 supplies adult face identity, sturdy medium body, seven-head proportions, pose, registration and exact existing CHARCOAL/IVORY/GOLD tailored wrap-jacket and trouser outfit. Image 3 No.03 supplies the existing small GOLD CRESCENT WITH ONE PEARL DROP hairpin only. Combine adopted option categories; no new colors or accessory categories.\nSettings: waist-length SILVER-WHITE smoothly STRAIGHT hair, natural parted fine front strands above eyes and behind shoulders, subtle cool lavender shading, ends smooth rather than waves/curls, no braid, no half-up or ponytail. Small existing crescent/pearl hairpin at image-right temple; no ribbon, ear cuff, earrings or other jewelry. Elegant clearly OPEN ALMOND eyes with luminous warm BROWN irises (existing base brown, not new shade), fine gently RISING eyebrows, calm confident face, small closed-mouth smile. Adult Type A face from image 2, not feminized chibi face.\nKeep EXACT No.12 outfit: hip-length charcoal kimono-inspired tailored wrap jacket, asymmetric overlapping lapel, exquisite pale-gold botanical embroidery along lapel/cuffs/hem, ivory high-collar blouse, full ivory sleeves with gold-trim charcoal cuffs, narrow ivory sash, charcoal tapered ankle trousers, ivory/navy low ankle shoes with restrained gold detail. Existing outfit, not a new garment silhouette, no robes or skirts. Sophisticated Japanese-Western social-game fashion, detailed silk weave, fine gold embroidery and natural cloth shadows.\nSturdy healthy medium adult build as image 2, appropriate shoulders/chest/waist/hips/arms/legs; no lanky pinched torso. Exactly seven-head anime anatomy, head size and eye centers of image 2. Front basic standing pose, arms slightly out and open palms; no objects or motion. 1024x1536 canvas center x512, crown near y80, feet bottom near y1440, whole figure. Keep hair behind sleeves, front torso/hands/eyes clear for later layer work.\nPremium softly painterly anime game illustration, delicate linework and luminous hair/eyes, not photorealistic, plastic 3D, flat cartoon or chibi. Single assembled review image, not a parts sheet.\nGenuinely transparent alpha backdrop, clean silhouette; no exterior halo/glow/haze/aura/vignette/ground shadow or background painting. No text, labels, watermark, logos, swatches, panels or extra figures.",
+    "latest_revision_record":  "tools/avatar-design-16-r2-review.json"
+}

@@ -1,0 +1,73 @@
+﻿{
+    "status":  "repair_shape_approved_partial_composite_trial_ready",
+    "target":  "01 CUTE Type B only",
+    "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+    "canvas":  {
+                   "width":  1024,
+                   "height":  1536,
+                   "format":  "PNG RGBA",
+                   "background":  "transparent",
+                   "alignment":  "Original source coordinates; do not resize head or body; baseline sole y1440 subject to measurement."
+               },
+    "layers_back_to_front":  [
+                                 "hair_back",
+                                 "body_outfit",
+                                 "neutral_face_neck",
+                                 "eyes",
+                                 "brows",
+                                 "hair_front",
+                                 "ornament"
+                             ],
+    "target_asset_files":  {
+                               "neutral_face_neck":  1,
+                               "complete_body_outfit":  1,
+                               "complete_hair_front_and_back":  2,
+                               "isolated_ornament":  1,
+                               "eye_shapes_round_droop_almond":  3,
+                               "brows_parallel_arch_up":  3,
+                               "color_masks_hair2_iris3_cloth1":  6,
+                               "total_png_files":  17,
+                               "note":  "Target for this single hairstyle/outfit study with 3 eye/3 brow variants. Not 17 generations, not a full four-type or full wardrobe estimate. Existing 6 visible partitions and 3 masks must not be added again as production-ready parts."
+                           },
+    "reuse_first":  [
+                        "approved source 01 visible face/eyes/brows, clothing details, hair and ornament",
+                        "original CUTE B only as alignment/body reference",
+                        "existing approved eye-reference images as shape references, not unregistered whole-face patches",
+                        "deterministic transparent masks and local recolor; no completed combination image generation"
+                    ],
+    "missing_hidden_regions":  [
+                                   "skin/scalp/ears behind front/back hair",
+                                   "hair beneath flower/branch/tassels",
+                                   "neck/shoulder/outfit pixels beneath hair",
+                                   "skin beneath baked eyes and brows",
+                                   "hair pixels accidentally included in the visible ornament crop"
+                               ],
+    "minimal_next_request":  {
+                                 "generation_count":  1,
+                                 "approval_required":  true,
+                                 "name":  "cute_b_01_clean_underlay_review.png",
+                                 "purpose":  "One material-repair source to obtain neutral face/neck and complete original outfit under hair; never shown as a selectable finished avatar.",
+                                 "conditions":  "Edit original 01. Remove hair and hair ornament only, reconstruct natural skin/scalp/ears/neck and missing blouse/shoulder areas. Keep existing eyes, eyebrows, basic closed smile, body shape, pose, outfit, embroidery, original skin color, exact canvas registration and image scale. Transparent background. No redesign, no new clothing or new color options. Leave eyes/brows initially, then assess whether local skin fill and patch extraction suffice before any further generation.",
+                                 "stop_after":  "Show the single repair image and alignment comparison for approval before further image generation.",
+                                 "quality_gate":  "Head/body/eyes align to approved 01 within 1px after local registration; unedited areas derived from original remain pixel-identical; natural repaired contours at 100% and 200%; no missing shoulder/scalp pixels. Reject rather than claim pass if these are not achieved.",
+                                 "generation_authorized":  true,
+                                 "result_record":  "tools/avatar-material-study/underlay-generation.json"
+                             },
+    "subsequent_repairs_not_authorized":  [
+                                              "Repair hair beneath ornament or generate complete front/back hair only if extraction needs it; count and show one image at a time.",
+                                              "Create missing eye/brow shapes as isolated parts only after existing approved sources are evaluated.",
+                                              "Produce store-specific mouth/closed-eye/hand/arm and outfit occlusion assets in a separate approved phase."
+                                          ],
+    "expansion_gates":  [
+                            "Review this study and approve proposed repair scope",
+                            "Approve the single repair source",
+                            "Verify clean layering, masking and one cross-outfit/hair combination",
+                            "User approval before four-type rollout or production app integration"
+                        ],
+    "no_new_options_without_approval":  [
+                                            "Hair palette replacement to remain within six",
+                                            "CUTE B five hair designs versus four-slot provisional target",
+                                            "Accessory category mapping from current cord proposal to adopted crescent/pearl ribbon",
+                                            "Store motion implementation and corresponding new materials"
+                                        ]
+}

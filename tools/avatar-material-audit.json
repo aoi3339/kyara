@@ -1,0 +1,753 @@
+{
+    "status":  "design_inventory_not_part_coverage",
+    "date":  "2026-12-14",
+    "designs":  [
+                    {
+                        "number":  "01",
+                        "file":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type B",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "澄んだ青",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "編み込みミディアムウェーブ",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "花刺繍の和洋レイヤード",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "accessory":  "花・金枝・タッセルの髪飾り"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "D364BC57ECB67F202EBA4C3C0DE6B4734D41A29C31007831C4FF22A0157F64AE",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "02",
+                        "file":  "assets/avatars/designs/kyara_02_cute_a_iceblue.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type A",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "澄んだ青",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "横流しショート・サイド編み込み",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "刺繍ベストと袴風ボトム",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "accessory":  "雫のイヤーカフ・チェーン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "64F896F5205AFDC1FA1DE4737DF2EC34B5FF269EC3631094A8912558677DE8E8",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "03",
+                        "file":  "assets/avatars/designs/kyara_03_cute_a_celadon.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type A",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "翡翠",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "ロングウェーブ・ハーフアップ",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "透け袖の和洋ロングレイヤード",
+                                         "outfit_color":  "青磁×生成り×金",
+                                         "accessory":  "三日月と真珠のヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "69E0EC7387B38BB2C3D2149B3E8E2087FF7C30594D175D174E7CAD64CE6F6F8E",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "04",
+                        "file":  "assets/avatars/designs/kyara_04_cute_b_sakura.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type B",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "藤色",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "ストレートロング・サイド留め",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "透け袖の和洋ラップジャケット",
+                                         "outfit_color":  "薄桜×生成り×金",
+                                         "accessory":  "真珠とリボンのヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "BBF0EA6216D24077AD7028D45DFE366909EECBC858EDA2F3C67B4D44185026A3",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "05",
+                        "file":  "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type A",
+                                         "eyes":  "たれ目",
+                                         "iris":  "琥珀",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "横流しショート",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "刺繍ロングコート",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "accessory":  "雫のイヤーカフ・チェーン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "06159BFEA8FF63421938887CAA498E23749DAF4C6CCD0EAA7B7B55C610D64173",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "06",
+                        "file":  "assets/avatars/designs/kyara_06_anime_b_sakura.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type B",
+                                         "eyes":  "丸目",
+                                         "iris":  "藤色",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "ストレートロング・サイド留め",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "透け袖の和洋ラップジャケット",
+                                         "outfit_color":  "薄桜×生成り×金",
+                                         "accessory":  "真珠とリボンのヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "3A038D9825E360E9E700673B78105E7D74499D25FF6126953862ED4BCD637CCE",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "07",
+                        "file":  "assets/avatars/designs/kyara_07_anime_b_iceblue.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type B",
+                                         "eyes":  "たれ目",
+                                         "iris":  "澄んだ青",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "編み込みミディアムウェーブ",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "花刺繍の和洋レイヤード",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "accessory":  "花・金枝・タッセルの髪飾り"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "81E37C90E9CE70BCCFAF06B8360B38F16076B511D8897D1BC983E6CC03E57737",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "08",
+                        "file":  "assets/avatars/designs/kyara_08_anime_a_celadon.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type A",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "翡翠",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "ロングウェーブ・ハーフアップ",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "透け袖の和洋ロングレイヤード",
+                                         "outfit_color":  "青磁×生成り×金",
+                                         "accessory":  "三日月と真珠のヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "2C9AEBC24E61D31E76DCA9BD20E4A3486F760D6D6C1790F9590E4ED0E01A735F",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "09",
+                        "file":  "assets/avatars/designs/kyara_09_cute_a_charcoal.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type A",
+                                         "eyes":  "丸目",
+                                         "iris":  "琥珀",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "横流しショート",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "和洋テーラードジャケット",
+                                         "outfit_color":  "墨×生成り×金",
+                                         "accessory":  "雫のイヤーカフ・チェーン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "C00D1973689C68454785C4F495CB6DD2584CD6F2EEA12DE603090D30ED9106BC",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "10",
+                        "file":  "assets/avatars/designs/kyara_10_cute_b_charcoal.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type B",
+                                         "eyes":  "たれ目",
+                                         "iris":  "翡翠",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "ロングウェーブ・ハーフアップ",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "和洋テーラードジャケット",
+                                         "outfit_color":  "墨×生成り×金",
+                                         "accessory":  "なし"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "044DC394AD655A6AFA6C06CB0BBFCDBB87B034AAAC4061CC025F0F57842618BB",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "11",
+                        "file":  "assets/avatars/designs/kyara_11_cute_b_celadon_bob.png",
+                        "settings":  {
+                                         "style":  "CUTE",
+                                         "type":  "Type B",
+                                         "eyes":  "丸目",
+                                         "iris":  "灰色",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "編み込みボブ",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "透け袖の和洋ラップジャケット",
+                                         "outfit_color":  "青磁×生成り×金",
+                                         "accessory":  "真珠とリボンのヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "8A1745A2380C1CEA945D348257E84FD0D0DAFC18F082DD76B25E35B85B40977D",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "12",
+                        "file":  "assets/avatars/designs/kyara_12_anime_a_charcoal.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type A",
+                                         "eyes":  "丸目",
+                                         "iris":  "灰色",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "横流しショート",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "和洋テーラードジャケット",
+                                         "outfit_color":  "墨×生成り×金",
+                                         "accessory":  "なし"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "D3AD77AF8CF4382FDFBEFA01A2723AE820351E5CB87F52A29F83A8CAAC0B9B1F",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "13",
+                        "file":  "assets/avatars/designs/kyara_13_anime_b_charcoal.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type B",
+                                         "eyes":  "たれ目",
+                                         "iris":  "翡翠",
+                                         "eyebrows":  "すっきり平行眉",
+                                         "hair":  "ロングウェーブ・ハーフアップ",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "和洋テーラードジャケット",
+                                         "outfit_color":  "墨×生成り×金",
+                                         "accessory":  "なし"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "CD3680503EACBECDCFFF51BB7F8EC14DF452F7E5D6A94C572B4C41C7C5D9472F",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "14",
+                        "file":  "assets/avatars/designs/kyara_14_anime_a_indigo_braid.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type A",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "藤色",
+                                         "eyebrows":  "上がり眉",
+                                         "hair":  "横流しショート・サイド編み込み",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "刺繍ロングコート",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "accessory":  "雫のイヤーカフ・チェーン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "345F2DB157DB284AE3F6DB07F85E8F1453A27E22DBAF7FCFE1D0D2ECE769385D",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "15",
+                        "file":  "assets/avatars/designs/kyara_15_anime_b_celadon_bob.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type B",
+                                         "eyes":  "丸目",
+                                         "iris":  "灰色",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "編み込みボブ",
+                                         "hair_color":  "アイスブルー",
+                                         "outfit":  "透け袖の和洋ラップジャケット",
+                                         "outfit_color":  "青磁×生成り×金",
+                                         "accessory":  "真珠とリボンのヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "04EF36773C7142CA7F7A516ADB59EF7AE2C1ED067A69F17E66C56B82BD90A55B",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "16",
+                        "file":  "assets/avatars/designs/kyara_16_anime_a_silver_long_r2.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type A",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "茶色",
+                                         "eyebrows":  "上がり眉",
+                                         "hair":  "ストレートロング",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "和洋テーラードジャケット",
+                                         "outfit_color":  "墨×生成り×金",
+                                         "accessory":  "三日月と真珠のヘアピン"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "B10746EA7D9DAAFDCCA9850F659A4717960E8CCB490F785081635266BC96A353",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "17",
+                        "file":  "assets/avatars/designs/kyara_17_anime_b_ivory.png",
+                        "settings":  {
+                                         "style":  "ANIME",
+                                         "type":  "Type B",
+                                         "eyes":  "切れ長目",
+                                         "iris":  "琥珀",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "hair":  "編み込みミディアムウェーブ",
+                                         "hair_color":  "銀白",
+                                         "outfit":  "刺繍ブラウスとプリーツスカート（基本衣装）",
+                                         "outfit_color":  "生成り×トープ×金",
+                                         "accessory":  "なし"
+                                     },
+                        "approval":  "approved",
+                        "origin":  "new",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "1FB9929C3B13F20BD19F8B038E47E58552B13C288D2267673D9EB7343814B71C",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "base_cute_a",
+                        "file":  "assets/avatars/cute_a_base.png",
+                        "settings":  {
+                                         "accessory":  "なし",
+                                         "eyes":  "丸目",
+                                         "style":  "CUTE",
+                                         "outfit_color":  "生成り×トープ×金",
+                                         "type":  "Type A",
+                                         "hair":  "横流しショート",
+                                         "eyebrows":  "基本の眉",
+                                         "iris":  "茶色",
+                                         "outfit":  "基本衣装",
+                                         "hair_color":  "茶色"
+                                     },
+                        "approval":  "existing_approved_base",
+                        "origin":  "base",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "C0B54AC1BAD4538D2A735BB92D52906B2BB9BD596883731FE9993451DA51C749",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "base_cute_b",
+                        "file":  "assets/avatars/cute_b_base.png",
+                        "settings":  {
+                                         "accessory":  "なし",
+                                         "eyes":  "丸目",
+                                         "style":  "CUTE",
+                                         "outfit_color":  "生成り×トープ×金",
+                                         "type":  "Type B",
+                                         "hair":  "編み込みボブ",
+                                         "eyebrows":  "基本の眉",
+                                         "iris":  "茶色",
+                                         "outfit":  "基本衣装",
+                                         "hair_color":  "茶色"
+                                     },
+                        "approval":  "existing_approved_base",
+                        "origin":  "base",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "45BBC29C9F6FF09B3EA75948633010DC8BADAEAF5012927B077CFBD1D7F20E3C",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "base_anime_a",
+                        "file":  "assets/avatars/anime_a_base.png",
+                        "settings":  {
+                                         "accessory":  "なし",
+                                         "eyes":  "丸目",
+                                         "style":  "ANIME",
+                                         "outfit_color":  "生成り×トープ×金",
+                                         "type":  "Type A",
+                                         "hair":  "横流しショート",
+                                         "eyebrows":  "基本の眉",
+                                         "iris":  "茶色",
+                                         "outfit":  "基本衣装",
+                                         "hair_color":  "茶色"
+                                     },
+                        "approval":  "existing_approved_base",
+                        "origin":  "base",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "1770489F2262CBE728985E54C21EC32828C5EC04837036A5E837016E0DBA9170",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "base_anime_b",
+                        "file":  "assets/avatars/anime_b_base.png",
+                        "settings":  {
+                                         "accessory":  "なし",
+                                         "eyes":  "丸目",
+                                         "style":  "ANIME",
+                                         "outfit_color":  "生成り×トープ×金",
+                                         "type":  "Type B",
+                                         "hair":  "編み込みボブ",
+                                         "eyebrows":  "基本の眉",
+                                         "iris":  "茶色",
+                                         "outfit":  "基本衣装",
+                                         "hair_color":  "茶色"
+                                     },
+                        "approval":  "existing_approved_base",
+                        "origin":  "base",
+                        "image":  {
+                                      "width":  1024,
+                                      "height":  1536,
+                                      "corner_alpha":  0
+                                  },
+                        "sha256":  "D755400BECF21BBCE01B0C6569ADADB326F74B172AFA5E876930ADEC1FA7095E",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "blue_female",
+                        "file":  "assets/references/cute_female_02.png",
+                        "settings":  {
+                                         "accessory":  "花・金枝・タッセルの髪飾り",
+                                         "eyes":  "切れ長目",
+                                         "style":  "CUTE",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "type":  "Type B",
+                                         "hair":  "ロングウェーブ・サイド寄せ",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "iris":  "澄んだ青",
+                                         "outfit":  "花刺繍の和洋レイヤード",
+                                         "hair_color":  "アイスブルー"
+                                     },
+                        "approval":  "existing_adopted_design_type_mapping_proposed",
+                        "origin":  "blue_existing",
+                        "image":  {
+                                      "width":  1075,
+                                      "height":  1464,
+                                      "corner_alpha":  255
+                                  },
+                        "sha256":  "3A46F290E5F1B645C216D7A6B5B5DA03633A2F868C8695FB7C9075AF3C888BDA",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "blue_male",
+                        "file":  "assets/references/cute_male_01.png",
+                        "settings":  {
+                                         "accessory":  "雫のイヤーカフ・チェーン",
+                                         "eyes":  "切れ長目",
+                                         "style":  "CUTE",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "type":  "Type A",
+                                         "hair":  "アシンメトリー・片側ロング",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "iris":  "澄んだ青",
+                                         "outfit":  "刺繍ベストと袴風ボトム",
+                                         "hair_color":  "アイスブルー"
+                                     },
+                        "approval":  "existing_adopted_design_type_mapping_proposed",
+                        "origin":  "blue_existing",
+                        "image":  {
+                                      "width":  1086,
+                                      "height":  1448,
+                                      "corner_alpha":  255
+                                  },
+                        "sha256":  "4B94C9E773E799A6D41B9FD105D07A894896F4D7D68C4BB167590C5FB7A7A42E",
+                        "usable_parts_verified":  false
+                    },
+                    {
+                        "number":  "blue_neutral",
+                        "file":  "assets/references/cute_neutral_03.png",
+                        "settings":  {
+                                         "accessory":  "耳飾り・腰飾り（分類要確認）",
+                                         "eyes":  "切れ長目",
+                                         "style":  "CUTE",
+                                         "outfit_color":  "藍×生成り×金",
+                                         "type":  "Type A",
+                                         "hair":  "ロングウェーブ・ハーフアップ",
+                                         "eyebrows":  "ゆるいアーチ",
+                                         "iris":  "澄んだ青",
+                                         "outfit":  "透け袖の和洋ロングレイヤード",
+                                         "hair_color":  "アイスブルー"
+                                     },
+                        "approval":  "existing_adopted_design_type_mapping_proposed",
+                        "origin":  "blue_existing",
+                        "image":  {
+                                      "width":  1075,
+                                      "height":  1463,
+                                      "corner_alpha":  255
+                                  },
+                        "sha256":  "79D3178D9BF1B16F74A82227AB7B327BAA5981CFABB6BD2ACCCB98D01730FA00",
+                        "usable_parts_verified":  false
+                    }
+                ],
+    "by_type":  [
+                    {
+                        "type":  "CUTE / Type B",
+                        "designs":  6,
+                        "hair_labels":  [
+                                            "ストレートロング・サイド留め",
+                                            "ロングウェーブ・サイド寄せ",
+                                            "ロングウェーブ・ハーフアップ",
+                                            "編み込みボブ",
+                                            "編み込みミディアムウェーブ"
+                                        ],
+                        "outfit_labels":  [
+                                              "花刺繍の和洋レイヤード",
+                                              "基本衣装",
+                                              "透け袖の和洋ラップジャケット",
+                                              "和洋テーラードジャケット"
+                                          ]
+                    },
+                    {
+                        "type":  "CUTE / Type A",
+                        "designs":  6,
+                        "hair_labels":  [
+                                            "アシンメトリー・片側ロング",
+                                            "ロングウェーブ・ハーフアップ",
+                                            "横流しショート",
+                                            "横流しショート・サイド編み込み"
+                                        ],
+                        "outfit_labels":  [
+                                              "基本衣装",
+                                              "刺繍ベストと袴風ボトム",
+                                              "透け袖の和洋ロングレイヤード",
+                                              "和洋テーラードジャケット"
+                                          ]
+                    },
+                    {
+                        "type":  "ANIME / Type A",
+                        "designs":  6,
+                        "hair_labels":  [
+                                            "ストレートロング",
+                                            "ロングウェーブ・ハーフアップ",
+                                            "横流しショート",
+                                            "横流しショート・サイド編み込み"
+                                        ],
+                        "outfit_labels":  [
+                                              "基本衣装",
+                                              "刺繍ロングコート",
+                                              "透け袖の和洋ロングレイヤード",
+                                              "和洋テーラードジャケット"
+                                          ]
+                    },
+                    {
+                        "type":  "ANIME / Type B",
+                        "designs":  6,
+                        "hair_labels":  [
+                                            "ストレートロング・サイド留め",
+                                            "ロングウェーブ・ハーフアップ",
+                                            "編み込みボブ",
+                                            "編み込みミディアムウェーブ"
+                                        ],
+                        "outfit_labels":  [
+                                              "花刺繍の和洋レイヤード",
+                                              "基本衣装",
+                                              "刺繍ブラウスとプリーツスカート（基本衣装）",
+                                              "透け袖の和洋ラップジャケット",
+                                              "和洋テーラードジャケット"
+                                          ]
+                    }
+                ],
+    "counts":  {
+                   "store_images_separate":  20,
+                   "new_study_visible_layers":  6,
+                   "revision_images_included":  2,
+                   "new_study_production_ready_interchangeable_parts":  0,
+                   "new_study_repair_source_pngs":  1,
+                   "total_designs":  24,
+                   "new_study_underlay_composite_pngs":  2,
+                   "existing_bases":  4,
+                   "new_study_underlay_masks":  2,
+                   "existing_prototype_pngs":  11,
+                   "new_study_masks":  3,
+                   "existing_blue_designs":  3,
+                   "approved_new_designs":  17,
+                   "new_completed_generation_images":  19,
+                   "cancelled_call_usage":  "unknown"
+               },
+    "provisional_targets":  {
+                                "accessories_excluding_none":  4,
+                                "outfits_per_type":  4,
+                                "eye_shapes":  3,
+                                "hair_colors":  6,
+                                "iris_colors":  6,
+                                "hair_per_type":  4,
+                                "garment_colors":  6,
+                                "eyebrows":  3
+                            },
+    "observed_new_design_labels":  {
+                                       "hair_colors":  [
+                                                           "アイスブルー",
+                                                           "銀白"
+                                                       ],
+                                       "outfit_labels":  [
+                                                             "花刺繍の和洋レイヤード",
+                                                             "基本衣装",
+                                                             "刺繍ブラウスとプリーツスカート（基本衣装）",
+                                                             "刺繍ベストと袴風ボトム",
+                                                             "刺繍ロングコート",
+                                                             "透け袖の和洋ラップジャケット",
+                                                             "透け袖の和洋ロングレイヤード",
+                                                             "和洋テーラードジャケット"
+                                                         ],
+                                       "iris_colors":  [
+                                                           "灰色",
+                                                           "澄んだ青",
+                                                           "茶色",
+                                                           "藤色",
+                                                           "琥珀",
+                                                           "翡翠"
+                                                       ],
+                                       "accessory_labels":  [
+                                                                "なし",
+                                                                "花・金枝・タッセルの髪飾り",
+                                                                "三日月と真珠のヘアピン",
+                                                                "耳飾り・腰飾り（分類要確認）",
+                                                                "雫のイヤーカフ・チェーン",
+                                                                "真珠とリボンのヘアピン"
+                                                            ],
+                                       "hair_labels":  [
+                                                           "アシンメトリー・片側ロング",
+                                                           "ストレートロング",
+                                                           "ストレートロング・サイド留め",
+                                                           "ロングウェーブ・サイド寄せ",
+                                                           "ロングウェーブ・ハーフアップ",
+                                                           "横流しショート",
+                                                           "横流しショート・サイド編み込み",
+                                                           "編み込みボブ",
+                                                           "編み込みミディアムウェーブ"
+                                                       ]
+                                   },
+    "unresolved":  [
+                       "Hair target 6: current app has brown/black/charcoal/flax/auburn/silver; adding adopted ice-blue while merging silver-white with silver gives 7 unless one old color is replaced. Replacement needs approval.",
+                       "Hair/outfit labels overlap and exceed 4 in some type groups. Label counts are not proof of distinct usable parts; consolidate only after visual/compatibility review.",
+                       "Current app four accessory proposals include cord; adopted artwork shows flower,ear,crescent,pearl-ribbon. Final four categories and cord replacement need approval.",
+                       "Round/droop/almond and brow labels are not consistently achieved in generation. Pixel-level shape verification is still required.",
+                       "Blue originals have nonstandard canvas sizes and opaque backgrounds; they need separate registration/alpha processing, not blind overlay.",
+                       "No neutral clean head, clean face without eyes/brows, front/back hair or under-accessory fill has been verified.",
+                       "Store expressions/poses remain original 20 flattened images; new appearance cannot be preserved by swapping these whole images."
+                   ]
+}

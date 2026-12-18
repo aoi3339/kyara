@@ -1,0 +1,34 @@
+﻿{
+    "number":  "13",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-20804d79-2df3-4007-ab8e-3a9c8d5e1912.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type B",
+                             "eyes":  "たれ目",
+                             "iris":  "翡翠",
+                             "eyebrows":  "すっきり平行眉",
+                             "hair":  "ロングウェーブ・ハーフアップ",
+                             "hair_color":  "銀白",
+                             "outfit":  "和洋テーラードジャケット",
+                             "outfit_color":  "墨×生成り×金",
+                             "accessory":  "なし"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_10_cute_b_charcoal.png",
+                       "assets/avatars/designs/kyara_06_anime_b_sakura.png"
+                   ],
+    "reuse":  "10 coordinate and 06 ANIME B anatomy referenced; no extracted pixel parts reused.",
+    "parts_candidates":  [
+                             "ANIME B long half-up hair",
+                             "ANIME B charcoal tailored jacket/skirt"
+                         ],
+    "limitations":  [
+                        "External glow remains, clean alpha finishing pending.",
+                        "Seven-head proportion, registration and intended eye/brow settings need verification.",
+                        "Flattened review art; no layer/mask/store compatibility proof."
+                    ],
+    "prompt":  "KYARA design No.13: ONE full-body ANIME Type B seven-head avatar coordinate for approval. Image 1 approved CUTE No.10 is primary EXACT coordinate/world reference: SILVER-WHITE long wavy HALF-UP hair, JADE eyes, CHARCOAL/IVORY/GOLD modern Japanese tailored wrap jacket/skirt, accessory none. Image 2 approved ANIME B No.06 is ONLY adult face identity, anatomical/registration template, seven-head scale and balanced body proportions. Convert coordinate No.10 to adult anime anatomy, not chibi. Do not copy No.06 pink clothing or ribbon.\nSettings: long soft SILVER-WHITE waves gathered HALF-UP behind crown, faint cool lavender shading, clear face-framing locks, hair loose behind shoulders to waist. Clearly open gentle TAREME eyes with subtly downturned outer corners, luminous JADE GREEN irises, fine nearly STRAIGHT eyebrows, small calm closed smile. ACCESSORY NONE: no hairpin, ribbon ornament, earrings, necklace, chain or flower. Half-up fastening discreet same-hair wrap only.\nFaithfully adapt No.10 tailored SHORT CHARCOAL kimono-inspired wrap jacket to mature seven-head body: asymmetric overlapping lapel, restrained fine gold botanical embroidery at collar/cuffs/hem, ivory high collar blouse, softly full ivory sleeves with embroidered charcoal cuffs, narrow ivory sash, softly pleated knee-to-mid-calf charcoal skirt with ivory underlayer, ivory/dark-navy strap shoes. Do not turn this into a long robe, battle outfit or new garment style. Beautiful subtle silk weave, detailed natural cloth folds, softly luminous eye/hair rendering and refined Japanese-Western fashion. Same adopted colors only.\nHealthy balanced adult build from No.06, natural shoulders/waist/hips/limbs, not emaciated or pinched waist. Seven-head proportions, head size/limb lengths matching No.06, front-facing upright static stance, open palms slightly out to sides, no props or motions. 1024x1536 portrait, centered x512, crown near y80, feet bottom near y1440; whole figure visible. Eyes/hands/front torso unobscured for future layer work. Fine painterly Japanese social-game anime illustration, not plastic 3D, flat icon, photorealism or chibi.\nSingle assembled design preview only, no parts sheet. Genuinely transparent alpha backdrop with clean silhouette, no outside halo/glow/haze/vignette/aura/cast shadow/background painting. No words, labels, watermark, logos, panels, swatches or extra characters.",
+    "file":  "assets/avatars/designs/kyara_13_anime_b_charcoal.png"
+}

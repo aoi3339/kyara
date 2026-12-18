@@ -3,6 +3,7 @@
 const STORAGE_KEY = 'kyara-demo-v1';
 const choices = {
   ...KyaraMake.options,
+  avatarStatus: [['draft','未完成'],['created','完成']],
   avatarType: [['cute_a','CUTE A'],['cute_b','CUTE B'],['anime_a','ANIME A'],['anime_b','ANIME B']],
   expression: [['base','おだやか'],['mouth_soft_smile','微笑み'],['mouth_smile','笑顔'],['eyes_closed','目を閉じる']],
   pose: [['base','いつもの姿'],['hold_perfume','香水瓶を持つ'],['enjoy_fragrance','香りを楽しむ']],
@@ -19,23 +20,9 @@ const choices = {
 };
 const labels = {hair:'髪型',hairColor:'髪の色',skin:'肌の色',face:'表情',outfit:'衣装の色',accessory:'アクセサリー',wall:'壁の色',furniture:'家具の色',decor:'小物',bottle:'ボトル'};
 Object.assign(labels,{avatarType:'キャラクタータイプ',expression:'表情',pose:'ポーズ'});
-const scents = {
-  floral:{name:'フローラル',description:'花のように華やかで、優雅なイメージ。',color:'#e1c5ce'},
-  citrus:{name:'シトラス',description:'明るく爽やかな、陽ざしのようなイメージ。',color:'#ddce8c'},
-  woody:{name:'ウッディ',description:'木々を思わせる、穏やかで自然体のイメージ。',color:'#aab59a'},
-  aqua:{name:'アクア',description:'澄んだ水のように、透明感と清涼感のあるイメージ。',color:'#aecbd0'},
-  oriental:{name:'オリエンタル',description:'神秘的で、個性のあるイメージ。',color:'#b5a6bd'},
-  gourmand:{name:'グルマン',description:'甘く温かい、心ほどけるイメージ。',color:'#cfb298'}
-};
-// 正式な店舗香料ではなく、画面の操作を試すための仮カタログ。
-const notes = [
- ['rose','ローズ','華やかな花'],['jasmine','ジャスミン','豊かな花'],['lavender','ラベンダー','ハーバルな花'],['geranium','ゼラニウム','グリーンな花'],
- ['bergamot','ベルガモット','ほろ苦い柑橘'],['lemon','レモン','きりっとした柑橘'],['orange','オレンジ','明るい柑橘'],['grapefruit','グレープフルーツ','爽やかな柑橘'],
- ['cedar','シダーウッド','乾いた木'],['sandal','サンダルウッド','柔らかな木'],['hinoki','ヒノキ','すっきりした木'],['vetiver','ベチバー','土や根のイメージ'],
- ['marine','マリン','海のイメージ'],['green','グリーン','みずみずしい葉'],['tea','ティー','落ち着いたお茶'],['mint','ミント','清涼感のある葉'],
- ['amber','アンバー','温かなイメージ'],['spice','スパイス','刺激的なイメージ'],['vanilla','バニラ','柔らかな甘さ'],['cacao','カカオ','ほろ苦い甘さ']
-];
-const defaults = {...KyaraMake.defaults,avatarType:'cute_a',expression:'base',pose:'base',hair:'bob',hairColor:'brown',skin:'peach',face:'calm',outfit:'sage',accessory:'none',wall:'linen',furniture:'olive',decor:'plant',bottle:'basic',scent:null,notes:[],gift:false};
+const scents=Object.fromEntries(KyaraFragrance.recipes.map(recipe=>[recipe.id,recipe]));
+const notes=KyaraFragrance.notes;
+const defaults = {...KyaraMake.defaults,avatarStatus:'draft',avatarType:'cute_a',expression:'base',pose:'base',hair:'bob',hairColor:'brown',skin:'peach',face:'calm',outfit:'sage',accessory:'none',wall:'linen',furniture:'olive',decor:'plant',bottle:'basic',scent:null,notes:[],gift:false};
 let state = {...defaults,notes:[]};
 let sampleRoom = false;
 let previewMode = 'full';
@@ -52,17 +39,21 @@ function validateState(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return safe;
   Object.keys(choices).forEach(key => {if (choices[key].some(([id]) => id === data[key])) safe[key] = data[key];});
   KyaraMake.fields.forEach(key=>{if(!KyaraMake.supported(key,safe[key],safe))safe[key]=KyaraMake.defaults[key];});
-  if (Object.hasOwn(scents,data.scent)) safe.scent = data.scent;
+  const bound=Array.isArray(data.scentAvatar) && data.scentAvatar.length===appearanceFields.length && appearanceFields.every((key,index)=>safe[key]===data.scentAvatar[index]);
+  if(safe.avatarStatus==='created' && data.scentModel===KyaraFragrance.version && bound && Object.hasOwn(scents,data.scent))safe.scent=data.scent;
   if (Array.isArray(data.notes)) safe.notes = [...new Set(data.notes.filter(id => notes.some(note => note[0] === id)))].slice(0,4);
   safe.gift = data.gift === true || data.gift === 'shown';
   return safe;
 }
-try {state = validateState(JSON.parse(localStorage.getItem(STORAGE_KEY)));}
+try {
+  const stored=JSON.parse(localStorage.getItem(STORAGE_KEY));state=validateState(stored);
+  if(stored && state.avatarStatus!=='created')$('#save-status').textContent='以前の外見・部屋の選択は保持しています。MAKEの完成確認で保存すると、この子から香りを提案できます。';
+}
 catch {$('#save-status').textContent = '保存データを読み込めませんでした。この画面では初期状態で体験できます。';}
 makeDraft={...state};
 function save() {
   const stored={...Object.fromEntries(Object.keys(choices).map(key=>[key,state[key]])),notes:state.notes,gift:state.gift?'shown':'hidden'};
-  if(state.scent)stored.scent=state.scent;
+  if(state.scent){stored.scent=state.scent;stored.scentModel=KyaraFragrance.version;stored.scentAvatar=appearanceFields.map(key=>state[key]);}
   try {localStorage.setItem(STORAGE_KEY,JSON.stringify(stored));$('#save-status').textContent='選択をこのブラウザに保存しました。';}
   catch {$('#save-status').textContent='ブラウザへの保存が利用できません。この画面内の体験は続けられます。';}
 }
@@ -134,13 +125,19 @@ function renderMake(){
 }
 function goMakeStep(index){
   makeStep=Math.max(0,Math.min(KyaraMake.steps.length-1,index));
+  previewMode=['eyeShape','irisColor','eyebrow','hairStyle','makeHairColor','ornament'].includes(KyaraMake.steps[makeStep][0])?'face':'full';
+  $('#make-scroll').scrollTop=0;
   render();$('#make-step-title').focus({preventScroll:true});
 }
 $('#make-back').addEventListener('click',()=>goMakeStep(makeStep-1));
 $('#make-next').addEventListener('click',()=>goMakeStep(makeStep+1));
 $('#make-finish').addEventListener('click',()=>{
+  const appearanceChanged=appearanceFields.some(key=>state[key]!==makeDraft[key]);
+  if(appearanceChanged){state.scent=null;bookingStart();}
   appearanceFields.forEach(key=>state[key]=makeDraft[key]);
+  state.avatarStatus='created';
   state.expression='base';state.pose='base';sampleRoom=false;save();render();
+  $('#make-complete p').textContent=appearanceChanged?'外見を保存しました。以前の香り候補は解除し、この外見から新しい候補を提案します。店頭で試したい香料の選択は保持しています。':'外見を保存しました。マイルームから、この子に似合う香りを見つけましょう。';
   $('#make-complete').hidden=false;$('#make-complete').focus();
 });
 ['wall','furniture','decor'].forEach(key=>choiceGroup(key,$('#room-controls')));
@@ -157,7 +154,9 @@ function renderPreview(){
 }
 function memo() {
   const selected=notes.filter(n=>state.notes.includes(n[0])).map(n=>n[1]);
-  return `香りのイメージ：${state.scent?scents[state.scent].name:'未診断'}。香料候補：${selected.length?selected.join('・'):'未選択'}。ボトル：${choices.bottle.find(x=>x[0]===state.bottle)[1]}。`;
+  const recipe=state.scent?scents[state.scent]:null;
+  const proposed=recipe?recipe.notes.map(id=>notes.find(note=>note[0]===id)[1]).join('・'):'未選択';
+  return `この子の香り候補：${recipe?recipe.name:'まだ保存していません'}。提案の4香料：${proposed}。店頭で試したい香料：${selected.length?selected.join('・'):'未選択'}。ボトル：${choices.bottle.find(x=>x[0]===state.bottle)[1]}。公式レシピではなく、店頭で試して調整するための候補です。`;
 }
 // ファイル名は許可済みIDからのみ作成。表情PNGは全身画像に重ねる差分素材。
 function renderAvatar(container, selection) {
@@ -187,21 +186,38 @@ function render() {
   $('#room-preview .bottle').hidden=!(room.gift || room.decor==='bottle' || room.decor==='both');
   $('#room-preview .scent-glow').hidden=!room.gift;
   $('#room-preview .scent-glow').style.background=`radial-gradient(ellipse at center,${state.scent?scents[state.scent].color:'#decdb8'}88,transparent 70%)`;
-  $('#room-scent').textContent=sampleRoom?'サンプルルームを表示中。あなたの部屋の保存内容は維持されます。':`香りのイメージ：${state.scent?scents[state.scent].name:'まだ選ばれていません'}`;
+  $('#room-scent').textContent=sampleRoom?'サンプルルームを表示中。あなたの部屋の保存内容は維持されます。':`この子の香り候補：${state.scent?scents[state.scent].name:'まだ保存していません'}`;
   $('#return-room').hidden=!sampleRoom;
   $('#bottle-demo').textContent=state.gift?'来店特典の演出をしまう':'来店特典の演出を試す';
   $('#workshop-memo').textContent=memo();
   $('#notes-count').textContent=`香料候補 ${state.notes.length} / 4 選択中`;
   all('[data-note]').forEach(el=>el.setAttribute('aria-pressed',String(state.notes.includes(el.dataset.note))));
-  if(state.scent){$('#diagnosis-result').hidden=false;$('#diagnosis-result').replaceChildren();const p=document.createElement('p');p.className='eyebrow';p.textContent='YOUR SCENT IMAGE';const h=document.createElement('h2');h.textContent=scents[state.scent].name;const desc=document.createElement('p');desc.textContent=scents[state.scent].description+' 実際の香りは店頭で確かめる想定です。';$('#diagnosis-result').append(p,h,desc);}
-  else $('#diagnosis-result').hidden=true;
+  renderFragrance();
 }
-const moods=['華やかで優雅','明るく軽やか','穏やかで自然体','透明感がある','神秘的で個性的','甘く温かい'];
-const times=['花を飾る時間','街へ出かける時間','本を読む時間','水辺を歩く時間','創作をする時間','お茶を楽しむ時間'];
-function radioOptions(container,name,labels){Object.keys(scents).forEach((key,i)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name=name;input.value=key;input.required=true;label.append(input,document.createTextNode(labels[i]));container.append(label);});}
-radioOptions($('#mood-options'),'mood',moods);radioOptions($('#time-options'),'time',times);
-$('#diagnosis-form').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);const answers=['scene','mood','time'].map(key=>data.get(key));const counts={};answers.forEach(id=>{counts[id]=(counts[id]||0)+1;});state.scent=answers.reduce((best,id)=>counts[id]>counts[best]?id:best,answers[0]);save();render();$('#diagnosis-result').scrollIntoView({block:'center'});});
-$('#diagnosis-form').addEventListener('reset',()=>{state.scent=null;save();render();});
+function textElement(tag,text,className){const element=document.createElement(tag);element.textContent=text;if(className)element.className=className;return element;}
+function renderFragrance(){
+  const created=state.avatarStatus==='created';
+  $('#diagnosis-empty').hidden=created;$('#diagnosis-experience').hidden=!created;$('#scent-note-section').hidden=!created;
+  $('#scent-continue').hidden=!state.scent;
+  const list=$('#fragrance-candidates');list.replaceChildren();
+  $('#diagnosis-result').hidden=!state.scent;
+  $('#diagnosis-result').textContent=state.scent?`保存した候補：${scents[state.scent].name}。下の香料欄で、店頭で試したいものを選び直せます。`:'';
+  if(!created)return;
+  KyaraFragrance.recommend(state).forEach(({recipe,evidence,score},index)=>{
+    const card=document.createElement('article');card.className='fragrance-card';card.style.setProperty('--scent-color',recipe.color);card.dataset.recipe=recipe.id;
+    card.append(textElement('p',index===0?'この子への第一候補':'別の雰囲気も楽しむ','eyebrow'),textElement('h2',recipe.name),textElement('p',recipe.description));
+    const reason=evidence.slice(0,2).map(item=>`「${item.label}」`).join('と');
+    card.append(textElement('p',score>0?`選んだ${reason}の見た目の印象から、この組み合わせを提案します。`:'別の雰囲気を試すための候補です。アバターとの対応による加点はありません。','fragrance-reason'));
+    const pyramid=document.createElement('dl');pyramid.className='note-pyramid';
+    for(const group of ['トップ','ミドル','ラスト']){
+      pyramid.append(textElement('dt',group),textElement('dd',recipe.notes.map(id=>notes.find(note=>note[0]===id)).filter(note=>note[2]===group).map(note=>note[1]).join('・')));
+    }
+    const selected=state.scent===recipe.id;
+    const button=textElement('button',selected?'この候補を保存しています':'この候補を保存する','button'+(selected?' secondary':''));button.type='button';button.dataset.selectRecipe=recipe.id;button.setAttribute('aria-pressed',String(selected));
+    button.addEventListener('click',()=>{state.scent=recipe.id;state.notes=[...recipe.notes];bookingStart();save();render();$('#diagnosis-result').focus({preventScroll:true});$('#diagnosis-result').scrollIntoView({block:'center'});});
+    card.append(pyramid,button);list.append(card);
+  });
+}
 notes.forEach(([id,name,description])=>{const button=document.createElement('button');button.type='button';button.className='choice';button.dataset.note=id;button.textContent=name;const sub=document.createElement('span');sub.textContent=description;button.append(sub);button.addEventListener('click',()=>{if(state.notes.includes(id))state.notes=state.notes.filter(n=>n!==id);else if(state.notes.length<4)state.notes.push(id);else{$('#notes-count').textContent='選べる候補は4つまでです。選択中の香料をもう一度押して外してください。';return;}save();render();});$('#scent-options').append(button);});
 $('#visit-demo').addEventListener('click',()=>{sampleRoom=true;render();});
 $('#return-room').addEventListener('click',()=>{sampleRoom=false;render();});
@@ -220,7 +236,7 @@ $('#finish-booking').addEventListener('click',()=>{if(!bookingDraft)return;$('#b
 $('#new-booking').addEventListener('click',()=>{$('#booking-form').reset();bookingStart();$('#booking-date').focus();});
 $('#reset-demo').addEventListener('click',()=>$('#reset-dialog').showModal());
 $('#cancel-reset').addEventListener('click',()=>$('#reset-dialog').close());
-$('#confirm-reset').addEventListener('click',()=>{state={...defaults,notes:[]};makeDraft={...state};makeStep=0;makeBuiltStep=-1;$('#make-complete').hidden=true;sampleRoom=false;try{localStorage.removeItem(STORAGE_KEY);$('#save-status').textContent='保存データを初期化しました。';}catch{$('#save-status').textContent='画面内の選択を初期化しました。ブラウザ保存の削除は利用できません。';}$('#diagnosis-form').reset();$('#booking-form').reset();bookingStart();render();$('#reset-dialog').close();});
+$('#confirm-reset').addEventListener('click',()=>{state={...defaults,notes:[]};makeDraft={...state};makeStep=0;makeBuiltStep=-1;$('#make-complete').hidden=true;sampleRoom=false;try{localStorage.removeItem(STORAGE_KEY);$('#save-status').textContent='保存データを初期化しました。';}catch{$('#save-status').textContent='画面内の選択を初期化しました。ブラウザ保存の削除は利用できません。';}$('#booking-form').reset();bookingStart();render();$('#reset-dialog').close();});
 function route(focus=true){let name=location.hash.slice(1);if(!['home','make','room','diagnosis','workshop','booking'].includes(name))name='home';all('[data-view]').forEach(view=>view.hidden=view.dataset.view!==name);all('.nav a').forEach(a=>{if(a.hash===`#${name}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.title=`${({home:'あなただけの存在に、唯一の香りを。',make:'KYARA MAKE',room:'KYARA ROOM',diagnosis:'香り診断',workshop:'香りづくり',booking:'デモ予約'})[name]}｜KYARA`;if(name==='booking'){dateLimits();bookingStart();}if(focus){$('#main').focus({preventScroll:true});window.scrollTo(0,0);}render();}
 window.addEventListener('hashchange',()=>route());
 dateLimits();route(false);

@@ -1,0 +1,35 @@
+﻿{
+    "number":  "14",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-98e9599e-1ccb-467e-be7c-d12e5de2b92c.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type A",
+                             "eyes":  "切れ長目",
+                             "iris":  "藤色",
+                             "eyebrows":  "上がり眉",
+                             "hair":  "横流しショート・サイド編み込み",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "刺繍ロングコート",
+                             "outfit_color":  "藍×生成り×金",
+                             "accessory":  "雫のイヤーカフ・チェーン"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_02_cute_a_iceblue.png",
+                       "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png"
+                   ],
+    "reuse":  "02 adopted hairstyle/accessory and 05 revised build/coat used as artistic references; no extracted pixels.",
+    "parts_candidates":  [
+                             "ANIME A side braid hair",
+                             "rising eyebrow reference",
+                             "violet eye color reference"
+                         ],
+    "limitations":  [
+                        "External glow remains, clean alpha finishing pending.",
+                        "Seven-head anatomy, registration and brow/eye shapes need technical verification.",
+                        "Flattened review art; no tested layer/recolor/store compatibility."
+                    ],
+    "prompt":  "KYARA No.14: ONE ANIME Type A seven-head full-body static coordinate, not a parts sheet. Image 1 approved CUTE A No.02 supplies existing ICE BLUE side-swept short/medium asymmetrical hairstyle with ONE slender SIDE BRAID ending at shoulder, delicate refined Japanese fantasy aesthetic and existing pale-gold ear cuff/chain/blue teardrop on image-right. Image 2 approved ANIME A No.05 revised physique supplies EXACT adult anatomy, mature face identity, seven-head scale, healthy sturdy medium build, frontal open-palmed pose, canvas registration AND existing INDIGO long coat outfit. Combine them with no new hair-color/outfit/accessory categories.\nSettings: ICE BLUE soft side-swept layered hair, one fine braid on image-left ending at shoulder; no long ponytail or waist hair. Clearly OPEN elegant ALMOND-shaped eyes, luminous WISTERIA VIOLET irises, fine softly RISING brows, gentle confident expression, not angry; tiny relaxed closed-mouth smile. Keep face/eye spacing from image 2. Existing ear cuff/chain/blue teardrop from No.02, no added jewelry. Same adopted icy blue/lavender hair palette and violet iris palette.\nPreserve No.05 outfit design faithfully: INDIGO tailored knee-length split-front Japanese-Western long coat, fine pale-gold leaf embroidery on lapels/cuffs/hem, ivory high collar and discreet ruffled tie, indigo waistcoat, narrow ivory sash, dark indigo straight trousers, navy lace-up ankle boots, sheer ivory sleeve edge panels. No new garment silhouette. Retain beautiful textile weave/folds, subtle silk and embroidery, understated luxurious Japanese fashion quality.\nSturdy natural adult body from No.05 revision: appropriate shoulder/chest/waist/hip/arm/leg mass, no pencil-thin torso or pinched waist, not a bodybuilder. Seven-head proportion, small adult head, long but plausible limbs. Front standing basic pose, both arms slightly out and open palms, no props or motion. 1024x1536 canvas center x512, crown near y80, feet bottom near y1440, same face/head/body placement as image 2. Eyes/hands/front torso clear.\nPremium fine painterly social-game anime illustration, translucent hair/eyes, detailed embroidery, not flat cartoon, plastic 3D, photorealism or chibi.\nTRUE transparent alpha backdrop, clean silhouette. No exterior halo/glow/haze/vignette/aura/cast shadow, no painted background. No text, watermark, labels, logo, swatches, panels or extra figures.",
+    "file":  "assets/avatars/designs/kyara_14_anime_a_indigo_braid.png"
+}

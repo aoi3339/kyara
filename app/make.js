@@ -3,7 +3,7 @@
 window.KyaraMake = (() => {
   const colors = {
     irisColor: [['brown','ブラウン','none'],['amber','琥珀','sepia(.5) saturate(1.8) hue-rotate(5deg)'],['jade','緑','hue-rotate(65deg)'],['blue','青','hue-rotate(170deg)'],['violet','紫','hue-rotate(240deg)'],['gray','灰','grayscale(1)']],
-    makeHairColor: [['brown','ブラウン','none'],['black','黒','grayscale(.9) brightness(.48)'],['charcoal','墨灰','grayscale(1) brightness(.7)'],['flax','亜麻','sepia(.3) brightness(1.3) saturate(.7)'],['auburn','赤茶','hue-rotate(-15deg) saturate(1.25)'],['silver','淡い銀','grayscale(1) brightness(1.65)']],
+    makeHairColor: [['brown','ブラウン','none'],['black','黒','grayscale(.9) brightness(.48)'],['charcoal','墨灰','grayscale(1) brightness(.7)'],['flax','亜麻','sepia(.3) brightness(1.18) saturate(.7)'],['auburn','赤茶','hue-rotate(-15deg) saturate(1.25)'],['silver','淡い銀','grayscale(1) brightness(1.18) contrast(.85)']],
     garmentColor: [['original','元の配色','none'],['sage','セージ','hue-rotate(55deg) saturate(.65)'],['indigo','藍','hue-rotate(180deg) saturate(.7)'],['rose','灰桜','hue-rotate(-35deg) saturate(.65)'],['charcoal','墨','grayscale(1) brightness(.55)'],['sand','砂','sepia(.25) brightness(1.18)']]
   };
   const options = {
@@ -26,6 +26,10 @@ window.KyaraMake = (() => {
   }
   function part(name){
     const image=document.createElement('img');image.src=`../assets/avatars/prototype/cute_b_${name}.png`;
+    if(name.startsWith('body_')){
+      const mask=`url("${KyaraHairMasks.body}")`;
+      image.style.maskImage=mask;image.style.webkitMaskImage=mask;image.style.maskSize='100% 100%';image.style.webkitMaskSize='100% 100%';
+    }
     image.alt='';image.width=1024;image.height=1536;return image;
   }
   function makeArt(draft,pose='base',reaction='base'){
@@ -45,7 +49,7 @@ window.KyaraMake = (() => {
     return art;
   }
   function addOrnament(frame,draft){if(draft.avatarType==='cute_b'&&draft.ornament==='flower')frame.append(part('ornament_flower'));}
-  // 領域指定による方式検証。最終マスクは境界の品質確認後に確定する。
+  // Hair masks trace the source's actual fringe and preserve face, ears and collar.
   function addColorLayers(frame,draft,art){
     if(draft.avatarType!=='cute_b')return;
     Object.entries(colors).forEach(([key,values])=>{
@@ -60,12 +64,10 @@ window.KyaraMake = (() => {
         const mask=`url("${KyaraMakeMasks[draft.outfitStyle==='modern'?'modern':'original']}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }else{
-        const path='M180 60H850V675H180Z M489 255Q527 330 600 350Q655 354 698 378L709 448Q704 520 625 555L600 675H430V566L385 536Q335 500 340 430L370 405L450 395Q480 340 489 255Z';
-        const mask=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1536' viewBox='0 0 1024 1536'><defs><filter id='soft'><feGaussianBlur stdDeviation='1.5'/></filter></defs><path d='${path}' fill-rule='evenodd' fill='white' filter='url(#soft)'/></svg>`)}")`;
+        const mask=`url("${KyaraHairMasks[draft.hairStyle==='medium'?'medium':'original']}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }
       layer.style.filter=option[2];frame.append(layer);
-      if(key==='makeHairColor')frame.append(part(art.dataset.body));
     });
   }
   return {options,defaults,fields,steps,supported,makeArt,addOrnament,addColorLayers};

@@ -1,0 +1,50 @@
+﻿{
+    "status":  "shape_approved_raw_frame_not_pixel_identical",
+    "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+    "repair":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
+    "canvas":  {
+                   "height":  1536,
+                   "width":  1024
+               },
+    "source_sha256":  "D364BC57ECB67F202EBA4C3C0DE6B4734D41A29C31007831C4FF22A0157F64AE",
+    "repair_sha256":  "07919388C46436A76F5F6A9B38E92D1FA352EDFD76A5D3538C6BE44594398318",
+    "eye_patch_registration_estimate":  {
+                                            "left":  {
+                                                         "rgb_rmse":  19.599916745909702,
+                                                         "dx":  0,
+                                                         "dy":  0
+                                                     },
+                                            "right":  {
+                                                          "rgb_rmse":  18.194260979271931,
+                                                          "dx":  0,
+                                                          "dy":  0
+                                                      },
+                                            "within_one_pixel":  true,
+                                            "method":  "RGB patch RMSE over +-10px; not an anatomical landmark measurement"
+                                        },
+    "unedited_body_comparison":  {
+                                     "sampled_visible_pixels":  325807,
+                                     "changed_percent":  93.837148986976956,
+                                     "mean_rgba_absolute_error":  6.8565247216910628,
+                                     "raw_pixel_identity_pass":  false,
+                                     "changed_pixels":  305728
+                                 },
+    "transparency":  {
+                         "outside_right_alpha":  0,
+                         "outside_left_alpha":  0,
+                         "corner_alpha":  0
+                     },
+    "quality_gates":  {
+                          "production_app_changed":  false,
+                          "interchangeable_parts_verified":  false,
+                          "raw_whole_image_replacement":  false,
+                          "source_visible_pixels_must_be_restored":  true,
+                          "clean_underlay_anatomy":  "shape_approved_by_user"
+                      },
+    "notes":  [
+                  "One repair-source image only, not a new completed avatar.",
+                  "Do not use the entire generated frame as original replacement. Keep original face and costume pixels and use repair only behind hidden regions after approval.",
+                  "Eye patches are only a registration estimate; reconstruction and seams still need validation.",
+                  "Hair-under-ornament and independent eyes/brows remain separate unresolved tasks."
+              ]
+}

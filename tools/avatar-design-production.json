@@ -6,14 +6,15 @@
     "counts":  {
                    "existing_base_avatars":  4,
                    "existing_blue_avatars":  3,
-                   "new_design_images_generated":  10,
-                   "new_design_images_approved":  8,
+                   "new_design_images_generated":  19,
+                   "new_design_images_approved":  17,
                    "new_design_goal":  17,
-                   "remaining_not_generated":  8,
+                   "remaining_not_generated":  0,
                    "store_experience_images":  20,
                    "parts_extracted_from_this_design":  0,
-                   "distinct_new_designs_generated":  9,
-                   "revision_images_generated":  1
+                   "distinct_new_designs_generated":  17,
+                   "revision_images_generated":  2,
+                   "material_repair_completed_generation_images":  1
                },
     "designs":  [
                     {
@@ -50,7 +51,7 @@
                         "prompt":  "Use case: identity-preserve / stylized-concept.\nAsset: KYARA character production No.01, ONE CUTE Type B full-body static customization design for review.\nImage 1 (blue-haired flower-adorned character) is the PRIMARY ARTISTIC DESIGN AND QUALITY STANDARD, not just a mood board. Inherit her clear luminous blue almond eyes, refined elegant expression, ice-blue hair with pale lavender shadows, intricate navy/ivory/pale-gold embroidery, delicate accessories, translucency and premium Japanese fantasy fashion rendering. Image 2 (brown bob girl) is ONLY the technical body/proportion/pose registration template. Her brown color palette and plain clothing are NOT the artistic target.\nMake a coherent NEW coordinate derived from image 1, not a duplicate: shoulder-to-upper-chest length soft ice-blue waves, one delicate braided side section, ivory five-petal flower and small gold branch with TWO fine blue tassels on image-right hair, no flowers elsewhere. Clearly open elegant almond eyes with visible blue irises; gently arched fine brows, soft closed-mouth smile. No sleepy slits or angry makeup.\nClothing: short layered Japanese-Western jacket with translucent generous sleeves, ivory high collar and blouse, navy fitted waist and knee-length softly pleated skirt, subtle fine gold botanical embroidery on jacket edges and hem, ivory/gold narrow sash. Navy and ivory strap shoes. Refined blue/ivory/gold coordinated palette. Preserve the sophisticated textile shading, embroidered detail and soft fine lines of image 1. This is refined game-character art, not a simplified toy, vector, flat cartoon or 3D render.\nTECHNICAL CONSTRAINTS: exactly three-head CUTE proportions and underlying body silhouette/limb proportions from image 2; front facing, symmetrical neutral standing body; arms slightly out, both open palms matching image 2, no objects held; face and eye centers at same locations as image 2; whole figure centered x512 on a 1024x1536 canvas, feet bottom y1440, crown near y80, do not crop. Hair should remain visually separable from sleeves; no hair covering eyes, hands or front torso. Design for later hair-front/hair-back, eyes, brows, body/outfit, accessory and color-mask layers; this output is a single flattened DESIGN REVIEW image, do not draw separate parts or a sheet.\nBackground must be COMPLETELY transparent alpha with a clean edge: NO atmospheric glow, halo, vignette, cast shadow, scenery or white/black painted background. ONE full-body figure only. No text, letters, logo, watermark, frame or swatches."
                     }
                 ],
-    "pending_review_record":  "tools/avatar-design-09-review.json",
+    "pending_review_record":  null,
     "approved_design_02_record":  "tools/avatar-design-02-review.json",
     "approved_design_03_record":  "tools/avatar-design-03-review.json",
     "approved_design_04_record":  "tools/avatar-design-04-review.json",
@@ -61,5 +62,16 @@
     "approved_design_05_record":  "tools/avatar-design-05-r2-review.json",
     "approved_design_06_record":  "tools/avatar-design-06-review.json",
     "approved_design_07_record":  "tools/avatar-design-07-review.json",
-    "approved_design_08_record":  "tools/avatar-design-08-review.json"
+    "approved_design_08_record":  "tools/avatar-design-08-review.json",
+    "approved_design_09_record":  "tools/avatar-design-09-review.json",
+    "approved_design_10_record":  "tools/avatar-design-10-review.json",
+    "approved_design_11_record":  "tools/avatar-design-11-review.json",
+    "approved_design_12_record":  "tools/avatar-design-12-review.json",
+    "approved_design_13_record":  "tools/avatar-design-13-review.json",
+    "approved_design_14_record":  "tools/avatar-design-14-review.json",
+    "approved_design_15_record":  "tools/avatar-design-15-review.json",
+    "approved_design_16_record":  "tools/avatar-design-16-r2-review.json",
+    "approved_design_17_record":  "tools/avatar-design-17-review.json",
+    "pending_material_repair_record":  null,
+    "approved_material_repair_record":  "tools/avatar-material-study/underlay-generation.json"
 }

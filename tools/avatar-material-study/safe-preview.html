@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KYARA 01 完成状態だけを表示する検証</title><link rel="stylesheet" href="../../assets/documents.css"><style>
+body{margin:0;background:#f8f5ee;color:#303b36;font-family:system-ui,sans-serif}header,footer{padding:12px;background:#e6e8df;text-align:center;font-size:13px}main{max-width:720px;margin:auto;padding:24px}h1{font-size:25px}label{display:block;margin:16px 0}select{font:inherit;padding:8px;max-width:100%}.stage{position:relative;width:min(100%,420px);aspect-ratio:2/3;margin:16px auto;border:1px solid #d4d9cc;border-radius:12px;overflow:hidden;background:#eae9e0}.stage.dark{background:#232b31}.stage img,.stage canvas{display:block;width:100%;height:100%}.stage [hidden]{display:none}.stage.zoom img,.stage.zoom canvas{width:180%;height:180%;max-width:none;transform:translate(-22%,-5%)}.note{padding:12px;background:#fff0db;border-radius:8px}@media(max-width:650px){main{padding:16px}h1{font-size:21px}}
+</style><script src="safe-preview.js" defer></script></head><body>
+<header>架空サービス KYARA・制作専用の表示検証</header><main><h1>完成状態だけを表示する検証</h1>
+<p>初期表示・合成中・読み込み失敗時にも、髪のある完成画像を表示します。髪なしの素材を画面へ直接表示する操作はありません。</p>
+<label>比較する完成状態 <select id="appearance"><option value="original">採用済み01</option><option value="composite">補完土台＋元の姿を重ねた比較</option></select></label>
+<label><input type="checkbox" id="dark">濃色背景</label><label><input type="checkbox" id="zoom">顔を拡大</label>
+<p id="status" role="status" aria-live="polite">採用済みの完成画像を表示しています。</p>
+<div class="stage" id="stage" aria-busy="false"><img id="fallback" src="../../assets/avatars/designs/kyara_01_cute_b_iceblue.png" width="1024" height="1536" alt="髪と衣装がそろった採用済みの青髪アバター01"><canvas id="preview" width="1024" height="1536" role="img" aria-label="髪と衣装を合成した完成状態のアバター01" hidden></canvas></div>
+<p class="note">01だけの技術検証です。本番アプリには未反映です。比較では原画像の可視画素全体を重ねており、独立した前髪・後ろ髪の交換機能が完成したものではありません。眉や境界の品質確認も継続します。</p>
+<p><a href="composite.html">制作担当者用の合成比較へ</a></p></main><footer>架空サイト・制作確認用。実予約・決済・個人情報の入力はありません。</footer></body></html>

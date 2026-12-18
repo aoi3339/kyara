@@ -1,0 +1,20 @@
+﻿{
+    "status":  "shape_approved_partial_composite_trial_ready",
+    "date":  "2026-12-14",
+    "engine":  "built_in_imagegen",
+    "authorization":  "User approved one underlay-repair image only: いいよ、おすすめでまずやってみて",
+    "target":  "01 CUTE B",
+    "file":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
+    "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+    "generation_count":  1,
+    "completed_avatar_count_increment":  0,
+    "prompt":  "Use case: precise-object-edit / identity-preserve. ONE technical UNDERLAY REPAIR SOURCE for approved KYARA CUTE B design 01 in the attached image. This is not a new character or a finished selectable avatar. Output only the same full-body image with HAIR and HAIR ORNAMENT REMOVED.\nREMOVE all blue scalp hair, bangs, side braid, side locks and back hair, plus the ivory flower, gold branches/chains and blue tassels at image-right. Reconstruct a naturally rounded BALD SCALP, complete ears, the skin/neck areas hidden beneath the hair and the small blouse/shoulder regions hidden behind the hair. No stubble, wig cap, makeup or new ornaments. Skin must match the original complexion and delicate shading. Keep the head\u0027s natural underlying CUTE proportions; removing hair must NOT shrink/reposition the face or enlarge the forehead.\nSTRICT INVARIANTS: Keep existing eyes, blue irises, eye centers/spacing, eyebrows, nose, gentle closed smile, original visible facial features/jawline, skin color, THREE-head body anatomy, body mass and pose unchanged. Preserve the entire ivory/indigo/pale-gold layered embroidered outfit, sheer sleeves, neck collar/blue brooch, sash, skirt, shoes, both open hands and fingers, original lighting/materials and very fine Japanese social-game illustration quality. Do not redesign clothes, smooth embroidery, move hands, change head/body scale or adjust pose. Only repair newly exposed hidden pixels. EYES and BROWS STAY in this first source; do not make a blank face.\nOutput 1024x1536 PNG with real transparent alpha background, exactly the original canvas and registration, character center x512, original eye centers around (435,416),(599,414), original face/jaw/neck and feet pixel positions retained. Hair volume is removed, not replaced with a larger head. Keep the whole full-body figure at original size, no crop/reframe. No outside halo, glow, haze, shadow, background scene or colored backdrop. No text, labels, panels, swatches, watermark or additional characters. One repair image ONLY.",
+    "comparison":  "tools/avatar-material-study/underlay-comparison.json",
+    "limitations":  [
+                        "Generated raw frame is not acceptable as whole-image replacement.",
+                        "One partial composite trial was authorized and completed. Final interchangeable parts remain unverified.",
+                        "No further image generation, four-type rollout or production app integration authorized."
+                    ],
+    "shape_approval":  "User said いいよー after approving repair shape and partial compositing.",
+    "composite_record":  "tools/avatar-material-study/underlay-composite.json"
+}

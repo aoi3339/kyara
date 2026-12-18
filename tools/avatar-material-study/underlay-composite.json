@@ -1,0 +1,36 @@
+{
+    "status":  "partial_composite_trial_visual_review_required",
+    "date":  "2026-12-14",
+    "source":  "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+    "approved_repair":  "assets/avatars/studies/cute-b-01/cute_b_01_clean_underlay_review.png",
+    "output":  "assets/avatars/studies/cute-b-01/cute_b_01_underlay_composite_trial.png",
+    "generation_count":  0,
+    "metrics":  {
+                    "protected_face_pixels":  22887,
+                    "protected_eye_pixel_changes":  0,
+                    "repair_or_blended_pixels_used":  95904,
+                    "original_visible_pixels_preserved":  378862,
+                    "protected_pixel_changes":  0,
+                    "max_protected_rgba_error":  0,
+                    "original_style_restore_extra_pixels":  4133,
+                    "original_style_restore_changed_visible_pixels":  0,
+                    "protected_body_pixels":  355975,
+                    "body_changes_below_y610":  0
+                },
+    "quality":  {
+                    "free_hair_or_ornament_swap":  false,
+                    "original_body_below_y610_identity_pass":  true,
+                    "protected_pixel_identity_pass":  true,
+                    "all_face_skin_and_brow_boundaries_verified":  false,
+                    "clean_hair_removal_pass":  "manual_review_required",
+                    "protected_eye_pixel_identity_pass":  true,
+                    "production_ready":  false
+                },
+    "limitations":  [
+                        "Face core and retained eye/brow pixels are original; removed cast-shadow boundaries use repair source and feathering. Not all face pixels are identical.",
+                        "Hair/ornament and shoulder hair-boundary pixels are deliberately removed, not counted as protected pixels.",
+                        "Eyes/brows remain baked into the underlay; not a clean neutral face.",
+                        "Original style restore uses original visible pixels, not an independent interchangeable hair asset.",
+                        "No head/body resizing or additional image generation. No application integration."
+                    ]
+}

@@ -1,0 +1,34 @@
+﻿{
+    "number":  "12",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-f9ab3811-ab85-4c37-9ed6-6be8fdbf8e32.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type A",
+                             "eyes":  "丸目",
+                             "iris":  "灰色",
+                             "eyebrows":  "すっきり平行眉",
+                             "hair":  "横流しショート",
+                             "hair_color":  "銀白",
+                             "outfit":  "和洋テーラードジャケット",
+                             "outfit_color":  "墨×生成り×金",
+                             "accessory":  "なし"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_09_cute_a_charcoal.png",
+                       "assets/avatars/designs/kyara_05_anime_a_indigo_r2.png"
+                   ],
+    "reuse":  "09 existing coordinate and 05 approved sturdy build used as design references; no extracted pixels.",
+    "parts_candidates":  [
+                             "ANIME A short silver-white hair",
+                             "ANIME A tailored wrap jacket and trousers"
+                         ],
+    "limitations":  [
+                        "Round eye is requested setting; generated narrow adult eyes require shape verification and do not prove option coverage.",
+                        "External glow remains; clean alpha finishing pending.",
+                        "Anatomy/registration, layers/masks and store compatibility untested."
+                    ],
+    "prompt":  "KYARA No.12: ONE ANIME Type A seven-head full-body avatar for approval. Image 1 approved CUTE No.09 supplies existing SILVER-WHITE side-swept short hairstyle, CHARCOAL/IVORY/GOLD modern Japanese tailored wrap-jacket and trousers design, delicate embroidery/world aesthetic. Image 2 approved ANIME No.05 revised build supplies adult face identity, EXACT seven-head anatomy and body mass, proportions, front-facing open-palmed pose and registration. Do NOT copy chibi head/body ratio or navy long coat.\nSettings: same silver-white SHORT side-swept layered hair from No.09, no braid/ponytail, no new hair color. Clearly open gently ROUND eyes adapted to mature anime face (natural rounded aperture, not huge chibi eyes), luminous SILVER GRAY irises, fine nearly straight eyebrows, small calm closed-mouth smile. ACCESSORIES NONE: no ear cuff, earrings, chains, teardrops, hair jewelry or pins.\nAdapt No.09 modern kimono-inspired SHORT CHARCOAL wrap jacket faithfully to seven-head body: asymmetric overlapping lapel, restrained pale-gold botanical embroidery on collar/cuffs/hem, ivory high-collar inner blouse without large cravat, narrow ivory sash, softly full ivory sleeves with charcoal gold-trim cuffs, CHARCOAL tapered ankle-length trousers, ivory/navy low ankle shoes with tiny gold detail. Jacket ends at upper hip, NOT a long coat or robe. Refined contemporary Japanese-Western tailoring, fine silk weave, beautiful natural cloth folds and shadows, premium social-game quality. No armor, weapons, perfume bottle or other props.\nPreserve image 2 sturdy medium physique: solid natural shoulders/chest/waist/hips and limbs; NOT lanky, pencil thin, pinched waist, bodybuilder or obese. Head size and total height remain seven heads, arms slightly out and palms open, front stance, eyes/hands/front torso unobscured. Full figure on 1024x1536 canvas center x512, crown near y80, feet bottom near y1440, image 2 placement.\nOne assembled illustration for review, not a functional layer assembly or part sheet. Fine painterly anime linework and translucent hair/eyes, not flat cartoon/plastic 3D/photorealism.\nGenuinely transparent alpha background with clean outer silhouette. No exterior glow, halo, aura, vignette, haze, cast shadow, scenery or background painting. No words, watermark, logo, panels, swatches or extra figures.",
+    "file":  "assets/avatars/designs/kyara_12_anime_a_charcoal.png"
+}

@@ -1,0 +1,36 @@
+﻿{
+    "number":  "11",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-f795e031-730c-4caa-b2e0-8e811f30bbf0.png",
+    "selection_labels":  {
+                             "style":  "CUTE",
+                             "type":  "Type B",
+                             "eyes":  "丸目",
+                             "iris":  "灰色",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "編み込みボブ",
+                             "hair_color":  "アイスブルー",
+                             "outfit":  "透け袖の和洋ラップジャケット",
+                             "outfit_color":  "青磁×生成り×金",
+                             "accessory":  "真珠とリボンのヘアピン"
+                         },
+    "references":  [
+                       "assets/avatars/cute_b_base.png",
+                       "assets/avatars/designs/kyara_04_cute_b_sakura.png",
+                       "assets/avatars/designs/kyara_03_cute_a_celadon.png"
+                   ],
+    "reuse":  "Original bob structure, 04 wrap outfit/pearl ribbon design, 03 blue/celadon palette referenced; no extracted pixels.",
+    "parts_candidates":  [
+                             "base bob adapted to blue design quality",
+                             "wrap outfit in celadon, potentially program recolor rather than separate part",
+                             "gray iris recolor reference"
+                         ],
+    "limitations":  [
+                        "Requested almond eyes/rising brows not achieved; visible result categorized as round eyes/gentle arch, not evidence of new eye/brow option coverage.",
+                        "External glow remains, clean alpha finishing pending.",
+                        "Flattened art; proportions, parts, masks and store compatibility untested."
+                    ],
+    "prompt":  "KYARA No.11, ONE CUTE Type B full-body static design for approval. Combine EXISTING adopted option categories, not new types. Image 1 brown CUTE B is ONLY original face identity, short braided bob haircut geometry, exact three-head anatomy/neutral front open-palmed pose and registration. Image 2 No.04 supplies primary exquisite refined couture rendering, existing wrap-jacket/skirt and pearl-ribbon hair accessory. Image 3 No.03 supplies adopted ICE BLUE hair shade and CELADON/IVORY/GOLD fabric palette. The brown base is not the artistic palette.\nConfiguration: original CHIN-LENGTH SOFT BOB with small side braid from image 1, recolored to adopted ICE BLUE with pale lavender shadows and luminous detailed fine strands. NOT medium waves or long hair: preserve base bob silhouette. CLEAR cool SILVER GRAY irises, elegant clearly open almond eyes with tapering outer corners, no sleepy slit, fine slightly RISING eyebrows (third eyebrow option, gentle confident expression, not angry), tiny soft closed smile. Existing pearl-in-pale-gold geometric-frame hairpin with narrow DUSTY-ROSE ribbon at image-right hair, same as No.04, no new ornament or jewelry.\nClothing is No.04\u0027s existing kimono-inspired SHORT WRAP JACKET and knee-length flared layered skirt, RECOLORED PALE CELADON/IVORY/GOLD from image 3, not a new outfit silhouette: ivory high collar, subtle fine pale-gold botanical grass embroidery on jacket and sheer wide sleeves, narrow ivory sash and small gold clasp, ivory layered skirt with muted celadon inset panels, ivory strap shoes with navy toe detail. Beautiful semi-transparent silk and soft fine embroidered detail; sophisticated Japanese-Western fantasy fashion. No long robe, no trousers, no props.\nEXACTLY image 1 three-head CUTE anatomy and original face/head/body placement: front-facing neutral stance, open palms slightly out, image size 1024x1536, center x512, crown near y80, feet bottom near y1440. Hair/eyes/hands/front torso clear for later layering. Premium soft painterly Japanese social-game illustration, fine lines, not plastic toy 3D, flat cartoon or photorealism.\nONE assembled character only, no parts sheet. Real alpha transparent background with clean silhouette, no glow, halo, haze, vignette, cast shadow, aura or background painting outside figure. No text, watermark, logo, panels, swatches or extra figures.",
+    "file":  "assets/avatars/designs/kyara_11_cute_b_celadon_bob.png"
+}

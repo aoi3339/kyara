@@ -37,7 +37,7 @@ h1,h2{text-wrap:balance}
 @media(max-width:800px){.preview-viewport{height:300px;max-width:300px}}
 .avatar-stack .avatar-tint{position:absolute;inset:0;pointer-events:none}
 .avatar-art,.avatar-art img,.avatar-stack>img{position:absolute;inset:0;width:100%;height:100%}
-.make-panel>h2{font-size:1.65rem;margin:18px 0 24px}
+.make-scroll>h2{font-size:1.65rem;margin:18px 0 24px}
 #make-progress{display:block;width:100%;height:7px;margin-top:12px;accent-color:var(--accent)}
 .make-step-choices .choice img{display:block;width:105px;height:150px;object-fit:contain;margin:0 auto 12px}
 .make-step-choices .choice span{display:block;color:inherit;margin-top:6px}
@@ -45,3 +45,53 @@ h1,h2{text-wrap:balance}
 .make-review dt,.make-review dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
 .make-review dd .reset{margin-left:8px}
 .make-panel .actions{margin-bottom:20px}
+
+/* MAKE: mobile selection scrolls independently of the preview and step navigation. */
+.make-navigation{padding-top:16px}
+.make-navigation .actions{margin-top:14px}
+
+/* Avatar-led fragrance proposals retain the paper, sage and muted gold palette. */
+.scent-empty{max-width:760px;padding:36px;background:#eeede4;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:40px}
+.scent-empty h2{margin:12px 0}.scent-empty .button{margin-top:24px}
+.scent-intro{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;align-items:center;gap:48px;margin-bottom:40px}
+.scent-intro h2{margin:14px 0 20px}.scent-intro .fine{margin:16px 0}.text-link{display:inline-block;padding:10px 0;font-size:14px}
+.scent-portrait{position:relative;display:grid;place-items:center;height:350px;background:radial-gradient(ellipse at 50% 35%,#faf8f1,#e8e8de);border:1px solid var(--line);border-radius:48% 48% var(--radius) var(--radius);overflow:hidden}
+.scent-portrait [data-avatar]{height:330px;aspect-ratio:2/3}.scent-portrait .avatar-stack{width:100%;height:100%}.scent-portrait>span{position:absolute;bottom:12px;font-size:9px}
+.fragrance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.fragrance-card{position:relative;min-width:0;padding:28px;background:linear-gradient(130deg,#fff9,var(--scent-color));border:1px solid var(--line);border-radius:var(--radius)}
+.fragrance-card:first-child{grid-column:1/-1;padding:36px}.fragrance-card h2{font-size:26px;margin:10px 0 14px}.fragrance-card>p{font-size:14px}.fragrance-card .fragrance-reason{margin:16px 0;color:var(--muted)}
+.note-pyramid{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;margin:24px 0;font-size:14px}.note-pyramid dt{font-size:12px;color:var(--muted)}.note-pyramid dd{margin:0;overflow-wrap:anywhere}
+.fragrance-card .button{width:100%}.fragrance-card .button[aria-pressed=true]{background:#fff8;color:var(--accent)}
+.scent-basis{padding:18px 0 28px;font-size:13px;color:var(--muted)}.scent-basis summary{cursor:pointer;padding:12px 0;color:var(--ink)}.scent-basis p{margin:12px 0}
+@media(max-width:800px){.scent-intro{gap:24px;grid-template-columns:minmax(150px,.7fr) 1fr}.scent-intro h2{font-size:24px}.fragrance-card:first-child{padding:28px}}
+@media(max-width:520px){.scent-intro{grid-template-columns:1fr;gap:24px}.scent-portrait{height:280px;width:100%;max-width:350px;justify-self:center}.scent-portrait [data-avatar]{height:270px}.fragrance-grid{grid-template-columns:1fr}.fragrance-card,.fragrance-card:first-child{padding:22px}.fragrance-card h2{font-size:23px}.scent-empty{padding:24px}.note-pyramid{grid-template-columns:54px minmax(0,1fr);gap:10px}.scent-intro h2{font-size:26px}}
+@media(max-width:800px){
+  .make-editor{height:calc(100svh - 12px);height:calc(100dvh - 12px);min-height:360px;grid-template-rows:minmax(145px,40%) minmax(0,1fr);gap:0;padding-bottom:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:32px}
+  .make-editor #character-preview{min-height:0;padding:10px 12px;gap:4px;border-radius:0}
+  .make-editor .preview-toolbar{flex-wrap:nowrap;gap:6px}
+  .make-editor .preview-label{font-size:9px;letter-spacing:.08em}
+  .make-editor .preview-toolbar .choices{flex-wrap:nowrap;gap:5px}
+  .make-editor .preview-toolbar .choice{padding:5px 10px;font-size:12px}
+  .make-editor .preview-viewport{flex:1;min-height:0;height:auto;max-width:none}
+  /* Full-body artwork uses the whole stage, including the space behind the toolbar.
+     The source's visible figure spans approximately y80..1440 of its 1536px canvas. */
+  .make-editor #character-preview[data-mode=full] .preview-viewport{position:absolute;inset:4px 0;width:100%;height:auto}
+  .make-editor #character-preview[data-mode=full] .preview-viewport [data-avatar]{height:calc(100% * 1536 / 1380);aspect-ratio:2/3;max-width:none}
+  .make-editor #character-preview[data-mode=full] .avatar-stack{width:100%;height:100%;max-width:none}
+  .make-editor #character-preview[data-mode=face] .preview-viewport{max-width:260px}
+  .make-editor #character-preview[data-mode=face] .avatar-stack{transform:translate(-50%,-22.8%)}
+  .make-editor #character-preview[data-mode=face][data-type=anime] .avatar-stack{transform:translate(-50%,-14.3%)}
+  .make-editor .preview-hint{display:none}
+  .make-panel{min-height:0;display:flex;flex-direction:column;background:var(--paper)}
+  .make-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-padding:12px;padding:16px;-webkit-overflow-scrolling:touch}
+  .make-scroll>h2{font-size:1.4rem;margin:8px 0 16px}
+  .make-scroll fieldset{margin-bottom:12px}
+  .make-scroll legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .make-step-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .make-step-choices .choice img{width:100%;height:100px;margin-bottom:6px}
+  .make-navigation{flex-shrink:0;border-top:1px solid var(--line);background:var(--paper);padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+  .make-navigation #make-progress{margin-top:5px;height:5px}
+  .make-navigation .actions{display:flex;flex-wrap:nowrap;margin:8px 0 0;gap:8px}
+  .make-navigation .button{flex:1;padding:10px 8px;min-height:48px}
+  .make-scroll .summary{margin:16px 0 0;padding:16px}
+}

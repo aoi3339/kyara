@@ -2,7 +2,7 @@
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $issues = [System.Collections.Generic.List[string]]::new()
 $pages = @(Get-ChildItem -LiteralPath $repoRoot -Filter '*.html' -Recurse -File | Where-Object {
-    $_.FullName -notmatch '[\\/](reference|\.git)[\\/]'
+    $_.FullName -notmatch '[\\/](reference|qa-output|\.git)[\\/]'
 })
 $pageIds = @{}
 foreach ($page in $pages) {

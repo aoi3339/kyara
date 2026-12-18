@@ -117,9 +117,34 @@ try{
  $null=Eval-JS 'location.hash="room";route(false)'
  Screenshot 'room-mobile' 390
  Check 'ROOM controls still save independently of MAKE draft' 'document.querySelector("[data-key=wall][data-value=sage]").click();state.wall==="sage" && makeDraft.avatarType==="cute_b"'
- Check 'Diagnosis still produces a result' 'document.querySelector("[name=scene][value=floral]").checked=true;document.querySelector("[name=mood][value=floral]").checked=true;document.querySelector("[name=time][value=floral]").checked=true;document.querySelector("#diagnosis-form").requestSubmit();state.scent==="floral" && !document.querySelector("#diagnosis-result").hidden'
+ Check 'Avatar diagnosis produces a saved four-note result' 'document.querySelector("[data-select-recipe=clear-floral]").click();state.scent==="clear-floral" && state.notes.join(",")==="bergamot,muguet,magnolia,musk" && !document.querySelector("#diagnosis-result").hidden'
  Check 'Four-note limit is preserved' 'state.notes=[];render();[...document.querySelectorAll("[data-note]")].slice(0,5).forEach(b=>b.click());state.notes.length===4'
  Check 'Booking remains a local demo through completion' 'location.hash="booking";route(false);document.querySelector("#booking-date").value=document.querySelector("#booking-date").min;document.querySelector("#booking-time").value="13:00";document.querySelector("#demo-consent").checked=true;document.querySelector("#booking-form").requestSubmit();document.querySelector("#finish-booking").click();!document.querySelector("#booking-complete").hidden && !localStorage.getItem(STORAGE_KEY).includes(document.querySelector("#booking-date").value)'
+ foreach($size in @(@(390,844),@(320,568),@(740,360))){
+  $width=$size[0];$height=$size[1]
+  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=$width;height=$height;deviceScaleFactor=1;mobile=$true}
+  $null=Eval-JS 'location.hash="make";route(false);new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))'
+  $null=Eval-JS 'goMakeStep(10);document.querySelector(".make-editor").scrollIntoView({block:"start"})'
+  $null=Eval-JS 'new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))'
+  Check "Preview and navigation visible at ${width}x${height}" '(()=>{const p=document.querySelector("#character-preview").getBoundingClientRect(),n=document.querySelector(".make-navigation").getBoundingClientRect();return p.top>=-1 && p.bottom<=innerHeight+1 && n.top>=p.bottom && n.bottom<=innerHeight+13 && document.documentElement.scrollWidth<=innerWidth;})()'
+  Check "Selection scroll keeps preview and navigation stationary at $width" '(()=>{const s=document.querySelector("#make-scroll"),p=document.querySelector("#character-preview"),n=document.querySelector(".make-navigation"),before=[p.getBoundingClientRect().top,n.getBoundingClientRect().top,scrollY];s.scrollTop=s.scrollHeight;return s.scrollTop>0 && p.getBoundingClientRect().top===before[0] && n.getBoundingClientRect().top===before[1] && scrollY===before[2];})()'
+  Check "Eye step resets selection scroll and auto zooms at $width" 'goMakeStep(2);document.querySelector("#make-scroll").scrollTop===0 && document.querySelector("#character-preview").dataset.mode==="face"'
+  Check "Outfit step restores full body and allows manual zoom at $width" 'goMakeStep(7);document.querySelector("#character-preview").dataset.mode==="full" && (document.querySelector("[data-preview-mode=face]").click(),document.querySelector("#character-preview").dataset.mode==="face")'
+  Check "All four full-body figures fill stage without clipping at $width" '(()=>{const bounds={cute_a:[182,80,841,1439],cute_b:[178,81,846,1439],anime_a:[188,80,834,1439],anime_b:[192,80,830,1439]};return Object.entries(bounds).every(([id,b])=>{makeDraft.avatarType=id;goMakeStep(0);const r=document.querySelector("#character-preview .avatar-stack").getBoundingClientRect(),v=document.querySelector(".preview-viewport").getBoundingClientRect(),left=r.left+b[0]*r.width/1024,right=r.left+b[2]*r.width/1024,top=r.top+b[1]*r.height/1536,bottom=r.top+b[3]*r.height/1536;return left>=v.left-1 && right<=v.right+1 && top>=v.top-1 && bottom<=v.bottom+1 && bottom-top>=v.height*.94;});})()'
+ }
+ foreach($key in @('cute_b','anime_b')){
+  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=844;deviceScaleFactor=1;mobile=$true}
+  $null=Eval-JS ('makeDraft.avatarType="'+$key+'";goMakeStep(2);document.querySelector(".make-editor").scrollIntoView({block:"start"});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+  $r=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out ('make-split-'+$key+'.png')),[Convert]::FromBase64String($r.data))
+ }
+ $null=Eval-JS 'goMakeStep(0);document.querySelector(".make-editor").scrollIntoView({block:"start"})'
+ $r=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out 'make-split-style.png'),[Convert]::FromBase64String($r.data))
+ Check 'Saving unchanged appearance preserves diagnosis' '(()=>{goMakeStep(10);document.querySelector("#make-finish").click();document.querySelector("[data-select-recipe=clear-floral]").click();document.querySelector("#make-finish").click();return state.scent==="clear-floral" && !document.querySelector("#diagnosis-result").hidden;})()'
+ Check 'Unsaved appearance edit preserves saved diagnosis' '(()=>{const current=state.avatarType;goMakeStep(1);document.querySelector(`[data-make-value="${current.endsWith("_b")?"a":"b"}"]`).click();return state.avatarType===current && state.scent==="clear-floral";})()'
+ Check 'Changed appearance clears stale result and booking confirmation' '(()=>{bookingDraft={memo:"Old diagnosis"};document.querySelector("#booking-review").hidden=false;goMakeStep(10);document.querySelector("#make-finish").click();return state.scent===null && document.querySelector("#diagnosis-result").hidden && !document.querySelector("#workshop-memo").textContent.includes("透明感のある花の香り") && !document.querySelector("#room-scent").textContent.includes("透明感のある花の香り") && bookingDraft===null && document.querySelector("#booking-review").hidden && !JSON.parse(localStorage.getItem(STORAGE_KEY)).scent;})()'
+ $null=Call-CDP 'Page.reload'
+ for($i=0;$i -lt 100;$i++){Start-Sleep -Milliseconds 100;if(Eval-JS 'document.readyState==="complete" && typeof state!=="undefined"'){break}}
+ Check 'Reload cannot restore invalidated diagnosis' 'state.scent===null && document.querySelector("#diagnosis-result").hidden && !JSON.parse(localStorage.getItem(STORAGE_KEY)).scent'
  Check 'No JavaScript exceptions' 'true'
  if($script:runtimeErrors.Count){throw ($script:runtimeErrors -join "`n")}
  [IO.File]::WriteAllText((Join-Path $out 'results.json'),($checks|ConvertTo-Json),[Text.UTF8Encoding]::new($false))

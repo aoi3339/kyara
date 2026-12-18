@@ -76,15 +76,48 @@
                        "width":  1024,
                        "id":  "cute_b_ornament_flower",
                        "height":  1536
+                   },
+                   {
+                       "file_path":  "assets/avatars/prototype/cute_b_hair_original_mask.png",
+                       "sha256":  "A52D6CD2DD91248933A98A9C9D15BD0BB64F10CF7CB8C5847F9DCCD7C0DD12EF",
+                       "width":  1024,
+                       "id":  "cute_b_hair_original_mask",
+                       "height":  1536,
+                       "kind":  "derived_alpha_mask_no_generation"
+                   },
+                   {
+                       "file_path":  "assets/avatars/prototype/cute_b_hair_medium_mask.png",
+                       "sha256":  "DB6615416737A0D3ABE87D8FBB9F7A5B3F71CD2DFCFA9BE800A66C0C0173ECC1",
+                       "width":  1024,
+                       "id":  "cute_b_hair_medium_mask",
+                       "height":  1536,
+                       "kind":  "derived_alpha_mask_no_generation"
+                   },
+                   {
+                       "file_path":  "assets/avatars/prototype/cute_b_body_overlap_mask.png",
+                       "sha256":  "93BBF4B4BB04684E249722ED115E01008BE02F092A63FB42017C2CE8424285A7",
+                       "width":  1024,
+                       "id":  "cute_b_body_overlap_mask",
+                       "height":  1536,
+                       "kind":  "derived_alpha_mask_no_generation"
                    }
                ],
     "quality":  {
                     "store_compatibility":  "default costume structural probe only; modern costume holding pose unsupported",
-                    "visual":  "review required: hair color boundary and cloth-mask precision",
-                    "workflow":  "52 browser checks passed"
+                    "visual":  "Two CUTE B hairstyles and six hair colors reviewed; sampled skin/eye identity passed. Cloth-mask precision and store compatibility still require separate review.",
+                    "workflow":  "71 frontend checks, 29 fragrance checks, 22 hair checks passed"
                 },
     "generated_designs":  6,
-    "png_files":  11,
+    "png_files":  14,
     "avatar_type":  "cute_b",
-    "status":  "technical_prototype_not_final"
+    "status":  "technical_prototype_not_final",
+    "hair_recolor":  {
+                         "date":  "2026-12-14",
+                         "builder":  "tools/build-hair-masks.ps1",
+                         "packed_masks":  "assets/avatars/prototype/hair-masks.js",
+                         "new_image_generation_count":  0,
+                         "original_head_images_unchanged":  true,
+                         "scope":  "Currently selectable CUTE B original and medium hair only",
+                         "sample_identity":  "Ten face/eye screen samples per recolor; not proof of all skin pixels"
+                     }
 }

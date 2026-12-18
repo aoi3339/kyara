@@ -1,0 +1,35 @@
+﻿{
+    "number":  "10",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-3e68f4d6-48e6-4143-ba83-ab2f095b7d87.png",
+    "selection_labels":  {
+                             "style":  "CUTE",
+                             "type":  "Type B",
+                             "eyes":  "たれ目",
+                             "iris":  "翡翠",
+                             "eyebrows":  "すっきり平行眉",
+                             "hair":  "ロングウェーブ・ハーフアップ",
+                             "hair_color":  "銀白",
+                             "outfit":  "和洋テーラードジャケット",
+                             "outfit_color":  "墨×生成り×金",
+                             "accessory":  "なし"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_01_cute_b_iceblue.png",
+                       "assets/avatars/designs/kyara_09_cute_a_charcoal.png",
+                       "assets/avatars/designs/kyara_03_cute_a_celadon.png"
+                   ],
+    "reuse":  "01 face/type basis, 09 silver-white/charcoal jacket design, 03 half-up hair and jade eye palette; reference-based generation, no extracted pixels reused.",
+    "parts_candidates":  [
+                             "CUTE B long half-up hair",
+                             "CUTE B tailored jacket and skirt"
+                         ],
+    "limitations":  [
+                        "External glow remains; clean alpha finishing pending.",
+                        "Head/body proportion, registration, droop eye shape and half-up construction need verification.",
+                        "Flattened design; no layer assembly, recolor masks or store compatibility tested."
+                    ],
+    "prompt":  "KYARA design No.10, ONE CUTE Type B three-head full-body static avatar for design approval. Image 1 (approved No.01 ice-blue girl) is PRIMARY face identity/anatomy/pose and exquisite Japanese fantasy rendering standard. Image 2 (approved No.09 silver-white boy in charcoal) supplies existing SILVER-WHITE hair palette and CHARCOAL/IVORY/GOLD tailored wrap-jacket design vocabulary. Image 3 (No.03 long half-up) supplies the existing long wavy HALF-UP hairstyle structure and JADE iris palette. Combine these adopted option categories into one coherent CUTE B coordinate, no new color or accessory types.\nExact settings: gently downturned open TAREME eyes, luminous JADE green irises, fine nearly straight eyebrows, tiny soft closed smile. Long SILVER-WHITE softly wavy half-up hair gathered behind crown, wispy face-framing strands clear of eyes, loose lengths behind shoulders ending near waist. Use existing silver-white shade with faint cool lavender shadows, not ice-blue or pink. ACCESSORY NONE: absolutely no flower, hairpin, ribbon ornament, earrings, chains or jewelry. Half-up secured discreetly with same-hair wrapping, not an added accessory.\nOutfit: short CHARCOAL tailored kimono-inspired wrap jacket based on No.09, asymmetric overlapping lapel, restrained fine gold botanical embroidery at collar/cuffs/hem, ivory high collar blouse, narrow ivory sash; pair with softly pleated knee-length charcoal skirt and ivory underlayer rather than No.09 trousers. Ivory/dark-navy strap shoes. Refined wearable Japanese-Western tailoring, fine silk texture and beautiful shadows, softly full ivory sleeves. NO long robe, pink clothing, armor or new colors. Preserve original image 1\u0027s sophisticated decorative quality.\nEXACTLY three-head CUTE B anatomy, same original face/head/body registration as image 1, frontal neutral standing stance, both open palms slightly out, healthy balanced body. Whole figure on 1024x1536 canvas center x512, crown near y80 and feet bottom near y1440. Keep eyes, hands and front bodice visible for later layer work, hair behind sleeves. No objects or motion.\nPremium softly painterly social-game illustration, fine clean lines and luminous eyes, not plastic 3D, photorealism or flat vector. One assembled review figure, not a layer sheet.\nReal transparent alpha background, clean silhouette: no glow/halo/haze/vignette/cast shadow outside figure, no background painting. No words, text, logo, watermark, swatches, panels or extra characters.",
+    "file":  "assets/avatars/designs/kyara_10_cute_b_charcoal.png"
+}

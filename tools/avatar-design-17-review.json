@@ -1,0 +1,36 @@
+﻿{
+    "number":  "17",
+    "status":  "user_approved_not_integrated",
+    "engine":  "built_in_imagegen",
+    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-0dab4305-6a2c-4ed0-8554-7a33297a1af3.png",
+    "selection_labels":  {
+                             "style":  "ANIME",
+                             "type":  "Type B",
+                             "eyes":  "切れ長目",
+                             "iris":  "琥珀",
+                             "eyebrows":  "ゆるいアーチ",
+                             "hair":  "編み込みミディアムウェーブ",
+                             "hair_color":  "銀白",
+                             "outfit":  "刺繍ブラウスとプリーツスカート（基本衣装）",
+                             "outfit_color":  "生成り×トープ×金",
+                             "accessory":  "なし"
+                         },
+    "references":  [
+                       "assets/avatars/designs/kyara_07_anime_b_iceblue.png",
+                       "assets/avatars/anime_b_base.png",
+                       "assets/avatars/designs/kyara_06_anime_b_sakura.png"
+                   ],
+    "reuse":  "07 adopted medium hairstyle, original base outfit silhouette, 06 adult body referenced; no extracted pixel reuse.",
+    "parts_candidates":  [
+                             "ANIME B medium braid in adopted silver palette",
+                             "base outfit rendering reference; do not count as new outfit category"
+                         ],
+    "limitations":  [
+                        "External glow remains; clean alpha finishing pending.",
+                        "Requested rising brows not clearly achieved; visible gentle arch recorded, no coverage claim.",
+                        "Seven-head anatomy and canvas registration require verification.",
+                        "Flattened review art; no part/layer/mask/store compatibility proof."
+                    ],
+    "prompt":  "KYARA No.17, last ONE design of provisional seventeen-avatar review series. ANIME Type B full-body seven-head static coordinate. Image 1 approved No.07 is primary refined Japanese fantasy rendering/face and existing braided MEDIUM WAVY hairstyle reference. Image 2 original brown ANIME B supplies EXACT original blouse/skirt outfit silhouette and ivory/taupe/gold palette only; brown hair is not target. Image 3 approved No.06 supplies healthy balanced adult body proportions, seven-head anatomy, face positioning and open-palmed basic stance.\nSettings: adopt No.07 SHOULDER-LENGTH SOFT WAVES with small side braid, recolored to existing SILVER-WHITE hair shade with faint cool lavender shadows (no new hair color); eyes clearly open elegant ALMOND with luminous AMBER irises, fine gently RISING brows, gentle confident expression, tiny closed-mouth smile. No sleepy lids. ACCESSORY NONE: no flower, hairpin, ribbon in hair, earrings, chains or jewelry. Hair\u0027s tiny braid has discreet same-hair fastening only.\nOUTFIT is the original base No.2 silhouette, not a new category: ivory high-collared buttoned blouse with fine gold botanical embroidery at shoulders/chest, softly full long sleeves gathered at narrow cuffs; TAUPE softly pleated mid-calf skirt, original narrow taupe waistband and ivory bow/sash with delicate gold botanical embroidered hanging end; ivory strap shoes. Elevate textile/embroidery detail and fine delicate rendering to quality of No.07, retain original approved silhouette, no jacket, waistcoat, robe or new outfit styles. Ivory/taupe/gold existing base palette only.\nAdult ANIME Type B, EXACT seven-head anatomy with balanced body mass, natural shoulders/waist/hips/limbs, no oversized forehead or eyes clustered low, no pinched or excessively thin body. Face layout naturally balanced, same adult face identity as references. Front-facing upright basic pose with both open palms slightly out, no props/motion. Full figure 1024x1536, centered x512, crown near y80, feet bottom near y1440. Hair/eyes/front torso/hands unobscured.\nPremium fine painterly social-game anime illustration, beautiful luminous strands, subtle silk weave and gold stitching, not chibi/plastic 3D/photorealism/flat cartoon. Single assembled design preview, no part sheet.\nGenuinely TRANSPARENT alpha background with clean outer silhouette, no outside glow/halo/haze/aura/vignette/ground shadow or scenery/background painting. No text, labels, watermark, logos, panels, swatches or other figures.",
+    "file":  "assets/avatars/designs/kyara_17_anime_b_ivory.png"
+}
