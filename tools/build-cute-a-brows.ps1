@@ -45,7 +45,7 @@ public static class CuteABrows {
 '@
 $target=Join-Path $root 'assets/avatars/base/cute_a_base.png'
 $hair=Join-Path $folder 'cute_b_hair_original_mask.png'
-foreach($brow in @('basic','flat','up')){
+foreach($brow in @('basic','flat','up','arch')){
  $source=Join-Path $root "assets/avatars/studies/cute_a_${brow}_brow_approved_source.png"
  $output=Join-Path $folder "cute_a_brows_${brow}.png"
  [CuteABrows]::Blend($source,$target,$hair,$hair,$output)

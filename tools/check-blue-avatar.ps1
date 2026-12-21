@@ -43,7 +43,7 @@ try{
  Wait-Art
  Check 'Reload preserves selected blue appearance' 'state.hairStyle==="wave"&&state.makeHairColor==="iceblue"&&state.eyeShape==="almond"&&state.eyebrow==="arch"&&state.garmentColor==="indigo"'
  $null=Eval-JS 'location.hash="#room";render()'
- Check 'ROOM keeps hair, costume and ornament' '(()=>{const r=document.querySelector("[data-view=room] [data-avatar]");return ["head_braided","body_layered","ornament_botanical"].every(n=>!!r.querySelector("img[src*=\"cute_b_01_"+n+"\"]"))})()'
+ Check 'ROOM shows the approved blue design' '!!document.querySelector("[data-view=room] img[data-approved-design=\"01\"]")'
  $null=Eval-JS 'location.hash="#diagnosis";render()'
  Check 'Diagnosis uses blue appearance and all three recipes' 'document.querySelectorAll(".fragrance-card").length===3 && KyaraFragrance.recommend(state).some(r=>r.evidence.some(e=>e.id==="iceblue"))'
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=844;deviceScaleFactor=1;mobile=$true}

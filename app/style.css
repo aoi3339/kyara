@@ -59,6 +59,17 @@ h1,h2{text-wrap:balance}
 .make-blue-guide{margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}
 .make-blue-guide summary{cursor:pointer;color:var(--accent);font-weight:600}
 .make-blue-guide p{margin:10px 0 0;line-height:1.8}
+.make-catalog{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}
+.make-catalog summary{cursor:pointer;color:var(--accent);font-weight:600}
+.make-catalog>p{margin:10px 0 14px}
+.catalog-list{display:grid;gap:10px;padding:2px 4px 4px 2px}
+.catalog-card{padding:14px;border:1px solid var(--line);border-radius:6px;background:#fff9}
+.catalog-card h3{font:600 .88rem/1.5 "Helvetica Neue",Arial,"Yu Gothic",Meiryo,sans-serif}
+.catalog-hint{margin:7px 0;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.catalog-card details>summary{font-size:.8rem}
+.catalog-card img{display:block;width:min(100%,220px);height:auto;margin:12px auto;border-radius:4px}
+.catalog-card details p{margin-top:10px;line-height:1.7}
+.catalog-availability{font-size:.78rem;color:var(--accent)}
 #make-progress{display:block;width:100%;height:7px;margin-top:12px;accent-color:var(--accent)}
 .make-step-choices .choice img{display:block;width:105px;height:150px;object-fit:contain;margin:0 auto 12px}
 .make-step-choices .choice[data-make-key=style] img{width:min(100%,135px);height:190px;margin-bottom:6px}
@@ -66,6 +77,9 @@ h1,h2{text-wrap:balance}
 .make-review{display:grid;grid-template-columns:1fr 1.5fr;gap:0;margin:0}
 .make-review dt,.make-review dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
 .make-review dd .reset{margin-left:8px}
+.hair-length-label{font-size:13px;font-weight:600;margin:12px 0 8px}
+.hair-length-choices{margin-bottom:16px}
+.make-step-choices [hidden]{display:none!important}
 .make-panel .actions{margin-bottom:20px}
 
 /* MAKE: mobile selection scrolls independently of the preview and step navigation. */

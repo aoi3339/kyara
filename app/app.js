@@ -31,10 +31,27 @@ let bookingDraft = null;
 let makeDraft;
 let makeStep=0;
 let makeBuiltStep=-1;
+let hairBrowseLength=null;
 let makeDraftsByType={};
 const appearanceFields=['avatarType',...KyaraMake.fields];
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
+function initCatalog(){
+  const list=$('#make-catalog-list');
+  KyaraCatalog.forEach(item=>{
+    if(!/^\d{2}$/.test(item.id)||!/^kyara_[a-z0-9_]+\.png$/.test(item.file))return;
+    const card=document.createElement('article');card.className='catalog-card';
+    const title=document.createElement('h3');title.textContent=`${item.style} / ${item.type}　${item.id}`;
+    const hint=document.createElement('p');hint.className='catalog-hint';hint.textContent=`ヒント：${item.hairColor}の髪 × ${item.outfitColor}の衣装`;
+    const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='完成例と詳しいイメージを見る';details.append(summary);
+    const image=document.createElement('img');image.alt=`${item.style} ${item.type} の完成例 ${item.id}`;image.loading='lazy';image.width=1024;image.height=1536;
+    details.addEventListener('toggle',()=>{if(details.open&&!image.isConnected){image.src=`../assets/avatars/designs/${item.file}`;details.insertBefore(image,description);}});
+    const description=document.createElement('p');description.className='fine';description.textContent=`髪：${item.hair}／目：${item.eyes}・${item.iris}／眉：${item.eyebrows}／衣装：${item.outfit}／飾り：${item.accessory}`;details.append(description);
+    const availability=document.createElement('p');availability.className='catalog-availability';availability.textContent=item.id==='01'?'この子の組み合わせは「青髪の子の作り方」で確認できます。':'この完成例を選択画面で再現する機能は準備中です。';details.append(availability);
+    card.append(title,hint,details);list.append(card);
+  });
+}
+initCatalog();
 function validateState(data) {
   const safe = {...defaults,notes:[]};
   if (!data || typeof data !== 'object' || Array.isArray(data)) return safe;
@@ -124,8 +141,10 @@ function renderMake(){
   $('#make-progress-text').textContent=`${makeStep+1} / ${KyaraMake.steps.length}　${label}`;
   $('#make-back').disabled=makeStep===0;
   $('#make-next').hidden=key==='review';
+  $('#make-next').disabled=key==='hairStyle'&&hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle];
   $('#make-finish').hidden=key!=='review';
   $('#make-options-note').textContent=key==='review'?'選んだ外見を保存して、マイルームと香りの提案へ進みます。':(key==='style'||key==='type'?'青髪の子を作るときは、CUTE・Type Bを選んでください。':(makeDraft.avatarType==='cute_b'?'採用した青髪の子の髪型・衣装・花飾りを組み合わせられます。「青髪の子の作り方」で選択内容を確認できます。素材検証待ちの候補は、まだ選べません。':'素材検証待ちの候補は、まだ選べません。'));
+  if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、現在選択中の長さへ戻ってください。素材検証待ちの候補はまだ選べません。見本は現在選択中の髪型です。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。素材検証待ちの候補は、まだ選べません。';
   if(makeBuiltStep!==makeStep){
     makeBuiltStep=makeStep;const container=$('#make-controls');container.replaceChildren();
     if(key==='review'){
@@ -138,6 +157,15 @@ function renderMake(){
       });container.append(list);
     }else{
       const group=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=label;group.append(legend);
+      if(key==='hairStyle'){
+        const heading=document.createElement('p');heading.className='hair-length-label';heading.textContent='長さ';group.append(heading);
+        const lengths=document.createElement('div');lengths.className='choices hair-length-choices';lengths.setAttribute('role','group');lengths.setAttribute('aria-label','髪の長さ');
+        [['short','ショート'],['medium','ミディアム'],['long','ロング']].forEach(([id,name])=>{
+          const button=document.createElement('button');button.type='button';button.className='choice';button.dataset.hairLength=id;button.textContent=name;
+          button.addEventListener('click',()=>{hairBrowseLength=id;render();});lengths.append(button);
+        });group.append(lengths);
+        const styleHeading=document.createElement('p');styleHeading.className='hair-length-label';styleHeading.textContent='スタイル';group.append(styleHeading);
+      }
       const row=document.createElement('div');row.className='choices make-step-choices';
       if(key==='style'||key==='type')row.classList.add('style-choices');
       makeOptions(key).forEach(([id,name])=>{
@@ -176,10 +204,13 @@ function renderMake(){
     if(enabled)status?.remove();
     else if(!status){const pending=document.createElement('span');pending.className='fine';pending.dataset.availability='pending';pending.textContent='素材検証待ち';button.append(pending);}
     button.setAttribute('aria-pressed',String(makeValue(button.dataset.makeKey)===button.dataset.makeValue));
+    if(button.dataset.makeKey==='hairStyle')button.hidden=KyaraMake.hairLengths[button.dataset.makeValue]!==hairBrowseLength;
   });
+  all('[data-hair-length]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hairLength===hairBrowseLength)));
 }
 function goMakeStep(index){
   makeStep=Math.max(0,Math.min(KyaraMake.steps.length-1,index));
+  if(KyaraMake.steps[makeStep][0]==='hairStyle')hairBrowseLength=KyaraMake.hairLengths[makeDraft.hairStyle];
   previewMode=['eyeShape','irisColor','eyebrow'].includes(KyaraMake.steps[makeStep][0])?'face':'full';
   $('#make-scroll').scrollTop=0;
   render();$('#make-step-title').focus({preventScroll:true});
@@ -231,7 +262,12 @@ function renderAvatar(container, selection) {
   const type=choices.avatarType.find(([id])=>id===safe.avatarType)[1];
   frame.setAttribute('role','img');
   frame.setAttribute('aria-label',`${type}・基本表情・基本ポーズ`);
-  if(safe.avatarType==='cute_b'){
+  const blueDesign={avatarType:'cute_b',eyeShape:'almond',irisColor:'blue',eyebrow:'arch',hairStyle:'wave',makeHairColor:'iceblue',outfitStyle:'layered',garmentColor:'indigo',ornament:'flower'};
+  const inMake=!!container.closest('[data-view="make"]');
+  const showApproved=(!inMake||KyaraMake.steps[makeStep][0]==='review')&&Object.entries(blueDesign).every(([key,value])=>safe[key]===value);
+  if(showApproved){
+    image.src='../assets/avatars/designs/kyara_01_cute_b_iceblue.png';image.dataset.approvedDesign='01';frame.append(image);
+  }else if(safe.avatarType==='cute_b'){
     const art=KyaraMake.makeArt(safe);frame.append(art);
     KyaraMake.addColorLayers(frame,safe,art);KyaraMake.addOrnament(frame,safe);
   }else{
@@ -241,9 +277,9 @@ function renderAvatar(container, selection) {
       eyes.src=`../assets/avatars/parts/cute_a_eyes_${safe.eyeShape==='almond'?'cool':'droop'}.png`;
       eyes.dataset.eyeShape=safe.eyeShape;frame.append(eyes);
     }
-    if(safe.avatarType==='cute_a'&&safe.eyebrow!=='arch'){
+    if(safe.avatarType==='cute_a'){
       const brows=document.createElement('img');brows.alt='';brows.width=1024;brows.height=1536;
-      brows.src=`../assets/avatars/parts/cute_a_brows_${safe.eyebrow==='flat'?'flat':safe.eyebrow==='up'?'up':'basic'}.png`;
+      brows.src=`../assets/avatars/parts/cute_a_brows_${safe.eyebrow==='flat'?'flat':safe.eyebrow==='arch'?'arch':'basic'}.png`;
       brows.dataset.eyebrow=safe.eyebrow;frame.append(brows);
     }
     KyaraMake.addCuteAIris(frame,safe);
