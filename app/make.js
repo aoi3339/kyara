@@ -73,7 +73,7 @@ window.KyaraMake = (() => {
     art.append(draft.outfitStyle==='layered'?bluePart('body_layered'):part(art.dataset.body));
     if(draft.eyeShape==='droop'||draft.eyeShape==='almond'){
       if(draft.eyeShape==='almond'){
-        const eye=document.createElement('img');eye.src='../assets/avatars/parts/cute_b_eyes_almond_cool_v2.png';eye.alt='';eye.width=1024;eye.height=1536;eye.dataset.eyeShape='almond';
+        const eye=document.createElement('img');eye.src='../assets/avatars/studies/cute_b_cool_open_preview.png';eye.alt='';eye.width=1024;eye.height=1536;eye.dataset.eyeShape='almond';
         const eyeMask=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><defs><radialGradient id="g"><stop offset="75%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient></defs><ellipse cx="440" cy="418" rx="95" ry="65" fill="url(#g)"/><ellipse cx="596" cy="418" rx="95" ry="65" fill="url(#g)"/></svg>')}`;
         const mask=`url("${eyeMask}")`;eye.style.maskImage=mask;eye.style.webkitMaskImage=mask;eye.style.maskSize='100% 100%';eye.style.webkitMaskSize='100% 100%';art.append(eye);
       }else art.append(part('eyes_droop'));
@@ -120,7 +120,7 @@ window.KyaraMake = (() => {
       layer.className='avatar-art avatar-tint';layer.dataset.colorLayer=key;
       if(key==='irisColor'){
         const style=braided?'wave':draft.hairStyle==='medium'?'medium':'original';
-        const coolIris=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><ellipse cx="445" cy="413" rx="30" ry="29" fill="white"/><ellipse cx="596" cy="413" rx="30" ry="29" fill="white"/></svg>')}`;
+        const coolIris=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><ellipse cx="440" cy="415" rx="30" ry="30" fill="white"/><ellipse cx="596" cy="415" rx="30" ry="30" fill="white"/></svg>')}`;
         const mask=`url("${draft.eyeShape==='almond'?coolIris:KyaraEyeMasks[style][draft.eyeShape]}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;
         layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';

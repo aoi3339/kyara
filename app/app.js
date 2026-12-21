@@ -26,7 +26,7 @@ const defaults = {...KyaraMake.defaults,avatarStatus:'draft',avatarType:'cute_a'
 let state = {...defaults,notes:[]};
 let sampleRoom = false;
 let previewMode = 'full';
-let reviewSilhouette = false;
+let reviewEditSnapshot = null;
 let bookingDraft = null;
 let makeDraft;
 let makeStep=1;
@@ -53,6 +53,29 @@ function initCatalog(){
   });
 }
 initCatalog();
+function initHeroShowcase(){
+  const images=[...document.querySelectorAll('.hero-showcase-image')];
+  const toggle=$('#hero-slideshow-toggle');
+  const designs=KyaraCatalog.filter(item=>item.style==='CUTE'&&/^kyara_[a-z0-9_]+\.png$/.test(item.file));
+  if(images.length!==2||designs.length<2){toggle.hidden=true;return;}
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=false,index=0,visible=0,loading=false;
+  function updateToggle(){toggle.hidden=reduced.matches;toggle.textContent=paused?'切り替えを再開する':'切り替えを止める';toggle.setAttribute('aria-pressed',String(paused));}
+  toggle.addEventListener('click',()=>{paused=!paused;updateToggle();});
+  reduced.addEventListener('change',updateToggle);updateToggle();
+  window.setInterval(async()=>{
+    if(paused||reduced.matches||document.hidden||location.hash&&location.hash!=='#home'||loading)return;
+    loading=true;
+    const next=(index+1)%designs.length,back=1-visible,img=images[back];
+    img.src=`../assets/avatars/designs/${designs[next].file}`;
+    try{await img.decode();}catch{loading=false;return;}
+    if(!paused&&!reduced.matches&&!document.hidden&&(!location.hash||location.hash==='#home')){
+      img.classList.add('is-visible');images[visible].classList.remove('is-visible');visible=back;index=next;
+    }
+    loading=false;
+  },6500);
+}
+initHeroShowcase();
 function validateState(data) {
   const safe = {...defaults,notes:[]};
   if (!data || typeof data !== 'object' || Array.isArray(data)) return safe;
@@ -80,8 +103,8 @@ makeDraft={...state};
 function save() {
   const stored={...Object.fromEntries(Object.keys(choices).map(key=>[key,state[key]])),notes:state.notes,gift:state.gift?'shown':'hidden'};
   if(state.scent){stored.scent=state.scent;stored.scentModel=KyaraFragrance.version;stored.scentAvatar=appearanceFields.map(key=>state[key]);}
-  try {localStorage.setItem(STORAGE_KEY,JSON.stringify(stored));$('#save-status').textContent='選択をこのブラウザに保存しました。';}
-  catch {$('#save-status').textContent='ブラウザへの保存が利用できません。この画面内の体験は続けられます。';}
+  try {localStorage.setItem(STORAGE_KEY,JSON.stringify(stored));$('#save-status').textContent='選択をこのブラウザに保存しました。';return true;}
+  catch {$('#save-status').textContent='ブラウザへの保存が利用できません。この画面内の体験は続けられます。';return false;}
 }
 function choiceGroup(key,container) {
   const group=document.createElement('fieldset');
@@ -144,13 +167,20 @@ function renderMake(){
       frame=preview.querySelector('.avatar-stack');
     }else frame=$('#character-preview .avatar-stack').cloneNode(true);
     frame.setAttribute('aria-hidden','true');
+    if(showHair&&makeDraft.hairStyle==='original'){
+      const filter=frame.querySelector('[data-color-layer="makeHairColor"]')?.style.filter||'none';
+      const ornament=frame.querySelector('img[src*="ornament"]')?.cloneNode(true);
+      const image=document.createElement('img');image.src=`../assets/avatars/parts/${makeDraft.avatarType}_short_hair_sample.png`;image.alt='';image.className='hair-only-image';image.style.filter=filter;
+      frame.classList.add('hair-only-short');frame.replaceChildren(image);
+      if(ornament){ornament.classList.add('hair-only-ornament');frame.append(ornament);}
+    }
     if(showHair&&makeDraft.avatarType==='cute_b'&&['long','long_straight'].includes(makeDraft.hairStyle)){
       const filter=frame.querySelector('[data-color-layer="makeHairColor"]')?.style.filter||'none';
       const ornament=frame.querySelector('img[src*="ornament"]')?.cloneNode(true);
       const image=document.createElement('img');image.src=`../assets/avatars/parts/cute_b_long_${makeDraft.hairStyle==='long'?'basic':'straight'}_sample.png`;image.alt='';image.width=1024;image.height=1536;image.style.filter=filter;
       frame.replaceChildren(image);if(ornament)frame.append(ornament);
     }
-    if(showHair&&makeDraft.avatarType==='cute_b'&&!['long','long_straight'].includes(makeDraft.hairStyle)){
+    if(showHair&&makeDraft.avatarType==='cute_b'&&!['original','long','long_straight'].includes(makeDraft.hairStyle)){
       frame.querySelectorAll('.avatar-body-cover').forEach(layer=>layer.remove());
       const mask=makeDraft.hairStyle==='wave'?`url("${KyaraBlueMasks.hair}")`:makeDraft.hairStyle==='long_straight'?hairSampleMask('cute_b','long_straight'):`url("${KyaraHairMasks[makeDraft.hairStyle==='medium'?'medium':'original']}")`;
       const base=frame.querySelector('.avatar-art:not(.avatar-tint)');
@@ -161,7 +191,7 @@ function renderMake(){
     }
     if(showHair){
       frame.querySelectorAll('.avatar-tint:not([data-color-layer="makeHairColor"]),[data-eye-shape],[data-eyebrow]').forEach(layer=>layer.remove());
-      if(makeDraft.avatarType!=='cute_b'){
+      if(makeDraft.avatarType!=='cute_b'&&makeDraft.hairStyle!=='original'){
         const mask=hairSampleMask(makeDraft.avatarType,makeDraft.hairStyle);
         frame.style.maskImage=mask;frame.style.webkitMaskImage=mask;frame.style.maskSize='100% 100%';frame.style.webkitMaskSize='100% 100%';
       }
@@ -169,25 +199,17 @@ function renderMake(){
     sample.append(frame);
     $('#make-controls').before(sample);
   }
-  if(key==='review'){
-    const control=document.createElement('div');control.id='review-display-control';control.className='review-display-control';
-    const caption=document.createElement('span');caption.textContent='完成プレビュー';control.append(caption);
-    [['color','カラー'],['silhouette','シルエット']].forEach(([id,name])=>{
-      const button=document.createElement('button');button.type='button';button.className='choice';button.textContent=name;button.dataset.reviewDisplay=id;
-      button.setAttribute('aria-pressed',String(reviewSilhouette===(id==='silhouette')));
-      button.addEventListener('click',()=>{reviewSilhouette=id==='silhouette';renderPreview();control.querySelectorAll('[data-review-display]').forEach(item=>item.setAttribute('aria-pressed',String(reviewSilhouette===(item.dataset.reviewDisplay==='silhouette'))));});control.append(button);
-    });
-    $('#make-controls').before(control);
-  }
   $('#make-step-title').textContent=label;
   $('#make-progress').max=KyaraMake.steps.length-1;
   $('#make-progress').value=makeStep;
   $('#make-progress-text').textContent=`${makeStep} / ${KyaraMake.steps.length-1}　${label}`;
-  $('#make-back').disabled=makeStep===1;
+  $('#make-back').disabled=makeStep===1&&!reviewEditSnapshot;
+  $('#make-back').textContent=reviewEditSnapshot?'キャンセル':'戻る';
   $('#make-next').hidden=key==='review';
+  $('#make-next').textContent=reviewEditSnapshot?'この内容で変更する':'次へ →';
   $('#make-next').disabled=key==='hairStyle'&&hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle];
   $('#make-finish').hidden=key!=='review';
-  $('#make-options-note').textContent=key==='review'?'選んだ外見を保存して、マイルームと香りの提案へ進みます。':(key==='style'||key==='type'?'青髪の子を作るときは、CUTE・Type Bを選んでください。':(makeDraft.avatarType==='cute_b'?'採用した青髪の子の髪型・衣装・花飾りを組み合わせられます。「青髪の子の作り方」で選択内容を確認できます。素材検証待ちの候補は、まだ選べません。':'素材検証待ちの候補は、まだ選べません。'));
+  $('#make-options-note').textContent=key==='review'?'選んだ外見を保存して、マイルームと香りの提案へ進みます。':reviewEditSnapshot?(key==='type'?'タイプを変えると、そのタイプの選択内容に切り替わります。確認後に完成確認へ戻れます。':'選択すると見本が変わります。確認後に完成確認へ戻れます。'):(key==='style'||key==='type'?'青髪の子を作るときは、CUTE・Type Bを選んでください。':(makeDraft.avatarType==='cute_b'?'採用した青髪の子の髪型・衣装・花飾りを組み合わせられます。「青髪の子の作り方」で選択内容を確認できます。素材検証待ちの候補は、まだ選べません。':'素材検証待ちの候補は、まだ選べません。'));
   if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、現在選択中の長さへ戻ってください。素材検証待ちの候補はまだ選べません。見本は現在選択中の髪型です。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。素材検証待ちの候補は、まだ選べません。';
   if(makeBuiltStep!==makeStep){
     makeBuiltStep=makeStep;const container=$('#make-controls');container.replaceChildren();
@@ -196,7 +218,7 @@ function renderMake(){
       KyaraMake.steps.filter(([id])=>id!=='review').forEach(([id,title])=>{
         const term=document.createElement('dt');term.textContent=title;
         const detail=document.createElement('dd');detail.textContent=makeOptions(id).find(([value])=>value===makeValue(id))?.[1]||'基本';
-        const edit=document.createElement('button');edit.type='button';edit.className='reset';edit.textContent='変更';edit.setAttribute('aria-label',`${title}を変更`);edit.addEventListener('click',()=>goMakeStep(KyaraMake.steps.findIndex(([value])=>value===id)));
+        const edit=document.createElement('button');edit.type='button';edit.className='reset';edit.dataset.reviewEdit=id;edit.textContent='変更';edit.setAttribute('aria-label',`${title}を変更`);edit.addEventListener('click',()=>{reviewEditSnapshot={draft:{...makeDraft},byType:structuredClone(makeDraftsByType)};goMakeStep(KyaraMake.steps.findIndex(([value])=>value===id));});
         detail.append(edit);list.append(term,detail);
       });container.append(list);
     }else{
@@ -253,22 +275,48 @@ function renderMake(){
   all('[data-hair-length]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hairLength===hairBrowseLength)));
 }
 function goMakeStep(index){
+  if($('#birth-dialog').open)$('#birth-dialog').close();
   makeStep=Math.max(1,Math.min(KyaraMake.steps.length-1,index));
   if(KyaraMake.steps[makeStep][0]==='hairStyle')hairBrowseLength=KyaraMake.hairLengths[makeDraft.hairStyle];
   previewMode=['eyeShape','irisColor','eyebrow'].includes(KyaraMake.steps[makeStep][0])?'face':'full';
   $('#make-scroll').scrollTop=0;
-  render();$('#make-step-title').focus({preventScroll:true});
+  render();
+  const title=$('#make-step-title');
+  title.focus({preventScroll:true});
+  title.scrollIntoView({block:'start',inline:'nearest'});
 }
-$('#make-back').addEventListener('click',()=>goMakeStep(makeStep-1));
-$('#make-next').addEventListener('click',()=>goMakeStep(makeStep+1));
+$('#make-back').addEventListener('click',()=>{if(reviewEditSnapshot){makeDraft=reviewEditSnapshot.draft;makeDraftsByType=reviewEditSnapshot.byType;reviewEditSnapshot=null;goMakeStep(KyaraMake.steps.length-1);}else goMakeStep(makeStep-1);});
+$('#make-next').addEventListener('click',()=>{if(reviewEditSnapshot){reviewEditSnapshot=null;goMakeStep(KyaraMake.steps.length-1);}else goMakeStep(makeStep+1);});
+$('#make-reset').addEventListener('click',()=>{if(!window.confirm('作成中の外見をすべて初期状態に戻しますか？ 保存済みの外見は変わりません。'))return;makeDraft={...makeDraft,...KyaraMake.defaults,avatarType:defaults.avatarType};makeDraftsByType={};reviewEditSnapshot=null;hairBrowseLength=null;$('#make-complete').hidden=true;makeBuiltStep=-1;goMakeStep(1);});
 $('#make-finish').addEventListener('click',()=>{
+  const wasCreated=state.avatarStatus==='created';
   const appearanceChanged=appearanceFields.some(key=>state[key]!==makeDraft[key]);
   if(appearanceChanged){state.scent=null;bookingStart();}
   appearanceFields.forEach(key=>state[key]=makeDraft[key]);
   state.avatarStatus='created';
-  state.expression='base';state.pose='base';sampleRoom=false;save();render();
+  state.expression='base';state.pose='base';sampleRoom=false;const saved=save();render();
   $('#make-complete p').textContent=appearanceChanged?'外見を保存しました。以前の香り候補は解除し、この外見から新しい候補を提案します。店頭で試したい香料の選択は保持しています。':'外見を保存しました。マイルームから、この子に似合う香りを見つけましょう。';
-  $('#make-complete').hidden=false;$('#make-complete').focus();
+  $('#make-complete').hidden=false;
+  renderAvatar($('#birth-avatar'),state);
+  const firstScent=KyaraFragrance.recommend(state)[0].recipe;
+  $('#birth-scent-title').textContent=firstScent.name;
+  $('#birth-scent-notes').textContent=firstScent.notes.map(id=>KyaraFragrance.notes.find(note=>note[0]===id)[1]).join(' ・ ');
+  const mode=!wasCreated?'birth':appearanceChanged?'update':'unchanged';
+  $('#birth-title').textContent=mode==='birth'?'この子が、誕生しました！':mode==='update'?'この子の装いを更新しました':'この子の外見を確認しました';
+  $('#birth-message').textContent=saved?(mode==='birth'?'ここから、この子との時間が始まります。':mode==='update'?'新しい装いのこの子と、また一緒に。':'今の外見を保存しました。'):'保存は利用できないため、この画面内でお楽しみください。';
+  const dialog=$('#birth-dialog');if(dialog.open)dialog.close();dialog.dataset.celebration=mode;dialog.showModal();
+});
+$('#birth-close').addEventListener('click',()=>$('#birth-dialog').close());
+$('#birth-room').addEventListener('click',()=>$('#birth-dialog').close());
+$('#birth-scent-link').addEventListener('click',()=>$('#birth-dialog').close());
+$('#birth-replay').addEventListener('click',()=>{
+  const dialog=$('#birth-dialog');
+  dialog.dataset.celebration='replay-reset';
+  dialog.scrollTop=0;
+  void dialog.offsetWidth;
+  $('#birth-title').textContent='この子の誕生を、もう一度！';
+  $('#birth-message').textContent='誕生の演出を再生しています。';
+  dialog.dataset.celebration='birth';
 });
 ['wall','furniture','decor'].forEach(key=>choiceGroup(key,$('#room-controls')));
 choiceGroup('bottle',$('#bottle-options'));
@@ -283,7 +331,7 @@ function renderPreview(){
   preview.closest('.make-editor').dataset.selectionOnly=String(selectionOnly);
   preview.dataset.mode=previewMode;
   preview.dataset.type=makeDraft.avatarType.startsWith('cute_')?'cute':'anime';
-  const silhouette=KyaraMake.steps[makeStep][0]==='review'?reviewSilhouette:!['style','type'].includes(KyaraMake.steps[makeStep][0]);
+  const silhouette=KyaraMake.steps[makeStep][0]!=='review'&&!['style','type'].includes(KyaraMake.steps[makeStep][0]);
   preview.dataset.silhouette=String(silhouette);
   const showEyes=['eyeShape','irisColor','eyebrow'].includes(KyaraMake.steps[makeStep][0]);
   preview.dataset.focus=showEyes?'eyes':'none';
