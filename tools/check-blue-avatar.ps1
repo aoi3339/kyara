@@ -26,9 +26,9 @@ try{
  $null=Call-CDP 'Page.navigate' @{url=$url}
  for($i=0;$i-lt100;$i++){Start-Sleep -Milliseconds 100;if(Eval-JS 'document.readyState==="complete" && typeof KyaraBlueMasks!=="undefined"'){break}}
  $null=Eval-JS 'localStorage.removeItem(STORAGE_KEY);state={...defaults,notes:[]};makeDraft={...state};makeDraftsByType={};render()'
- $items=@('cute','b','almond','blue','arch','wave','iceblue','layered','indigo','flower')
+ $items=@('b','almond','blue','arch','wave','iceblue','layered','indigo','flower')
  for($i=0;$i-lt$items.Count;$i++){
-  Check ('Choose blue avatar step '+$i) ('goMakeStep('+$i+');(()=>{const b=document.querySelector("[data-make-value='+$items[$i]+']");if(!b||b.disabled)return false;b.click();return b.getAttribute("aria-pressed")==="true"})()')
+  Check ('Choose blue avatar step '+($i+1)) ('goMakeStep('+($i+1)+');(()=>{const b=document.querySelector("[data-make-value='+$items[$i]+']");if(!b||b.disabled)return false;b.click();return b.getAttribute("aria-pressed")==="true"})()')
  }
  Wait-Art
  Check 'Independent hair, clothing and ornament source parts' '(()=>{const f=document.querySelector("#character-preview");return ["head_braided","body_layered","ornament_botanical"].every(n=>!!f.querySelector("img[src*=\"cute_b_01_"+n+"\"]")) && !f.querySelector("img[src*=designs]")})()'
@@ -49,15 +49,15 @@ try{
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=844;deviceScaleFactor=1;mobile=$true}
  $null=Eval-JS 'location.hash="#make";goMakeStep(6);document.querySelector(".make-editor").scrollIntoView({block:"start"})';Wait-Art
  $baseline=Read-FacePixels
- foreach($color in @('brown','black','charcoal','flax','auburn','silver')){
+ foreach($color in @('brown','sage','charcoal','flax','auburn','pink','lavender')){
   $null=Eval-JS ('document.querySelector("[data-make-value='+$color+']").click()');Wait-Art
   $pixels=Read-FacePixels
   if(($pixels.skin|ConvertTo-Json -Compress)-ne($baseline.skin|ConvertTo-Json -Compress)){throw ("Skin, eyes or collar changed with braided hair: $color "+(@{baseline=$baseline;actual=$pixels}|ConvertTo-Json -Depth 8 -Compress))};$checks.Add("Braided $color preserves twelve face/eye/collar samples")
   if(($pixels.hair|ConvertTo-Json -Compress)-eq($baseline.hair|ConvertTo-Json -Compress)){throw "Braided hair did not change: $color"};$checks.Add("Braided $color changes hair")
  }
- $null=Eval-JS 'document.querySelector("[data-make-value=black]").click()';Wait-Art
- Check 'Changing braided hair color creates an isolated hair layer' 'makeDraft.makeHairColor==="black"&&!!document.querySelector("#character-preview [data-color-layer=makeHairColor]")&&!!document.querySelector("#character-preview img[src*=body_layered]")'
- Screenshot 'blue-black-hair-mobile' 390
+ $null=Eval-JS 'document.querySelector("[data-make-value=lavender]").click()';Wait-Art
+ Check 'Changing braided hair color creates an isolated hair layer' 'makeDraft.makeHairColor==="lavender"&&!!document.querySelector("#character-preview [data-color-layer=makeHairColor]")&&!!document.querySelector("#character-preview img[src*=body_layered]")'
+ Screenshot 'blue-lavender-hair-mobile' 390
  $null=Eval-JS 'goMakeStep(6);document.querySelector("[data-make-value=iceblue]").click();goMakeStep(7);document.querySelector("[data-make-value=original]").click()';Wait-Art
  Check 'Braided hair combines with original costume' '!!document.querySelector("#character-preview img[src*=head_braided]")&&!!document.querySelector("#character-preview img[src*=cute_b_body_original]")&&!document.querySelector("#character-preview img[src*=body_layered]")'
  Screenshot 'blue-hair-original-costume' 390
@@ -73,7 +73,7 @@ try{
   $null=Eval-JS 'goMakeStep(10)';Screenshot ('blue-complete-'+$width) $width
   Check ('Responsive viewport '+$width) ('document.documentElement.scrollWidth<='+($width+1))
  }
- Check 'Unsupported styles reject blue customization IDs' 'validateState({...state,avatarType:"anime_a"}).hairStyle==="original"&&validateState({...state,avatarType:"anime_a"}).makeHairColor==="brown"'
+ Check 'Unsupported hairstyle resets while supported color remains' 'validateState({...state,avatarType:"anime_a"}).hairStyle==="original"&&validateState({...state,avatarType:"anime_a"}).makeHairColor==="iceblue"'
  Check 'No silent reset for unsupported store poses' 'KyaraMake.makeArt(state,"hold","enjoy")===null'
  if($script:runtimeErrors.Count){throw ($script:runtimeErrors -join "`n")};$checks.Add('No browser exceptions')
  [IO.File]::WriteAllText((Join-Path $out 'results.json'),(@{checks=$checks.ToArray()}|ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false))

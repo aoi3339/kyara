@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference='Stop'
+$ErrorActionPreference='Stop'
 $helper=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'check-avatar-frontend.ps1'),[Text.Encoding]::UTF8).Replace("`r`n","`n")
 $marker=$helper.IndexOf("try{`n for(")
 if($marker-lt0){throw 'Browser helper boundary not found'}
@@ -13,10 +13,10 @@ try{
  $null=Call-CDP 'Page.navigate' @{url=(([Uri](Join-Path $root 'app/index.html')).AbsoluteUri+'#make')}
  for($i=0;$i-lt100;$i++){Start-Sleep -Milliseconds 100;if(Eval-JS 'document.readyState==="complete" && typeof KyaraHairMasks!=="undefined"'){break}}
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=844;deviceScaleFactor=1;mobile=$true}
- $null=Eval-JS 'makeDraft={...defaults,avatarType:"cute_b",eyeShape:"almond",irisColor:"jade",garmentColor:"rose"};goMakeStep(6);document.querySelector("[data-preview-mode=face]").click();document.querySelector(".make-editor").scrollIntoView({block:"start"});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))'
+ $null=Eval-JS 'makeDraft={...defaults,avatarType:"cute_b",eyeShape:"almond",irisColor:"jade",garmentColor:"rose"};goMakeStep(10);document.querySelector("[data-preview-mode=face]").click();document.querySelector(".make-editor").scrollIntoView({block:"start"});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))'
  $cases=[Collections.Generic.List[object]]::new()
  foreach($style in @('original','medium')){
-  foreach($color in @('brown','black','charcoal','flax','auburn','silver')){
+  foreach($color in @('brown','sage','charcoal','flax','auburn','pink','iceblue','lavender')){
    $null=Eval-JS ('makeDraft.hairStyle="'+$style+'";makeDraft.makeHairColor="'+$color+'";render();Promise.all([...document.querySelectorAll("#character-preview img")].map(i=>i.decode())).then(()=>new Promise(r=>setTimeout(r,100)))')
    $geometry=Eval-JS '(()=>{const stage=document.querySelector("#character-preview").getBoundingClientRect(),art=document.querySelector("#character-preview .avatar-stack").getBoundingClientRect();return {clip:{x:stage.x,y:stage.y,width:stage.width,height:stage.height,scale:1},art:{x:art.x,y:art.y,width:art.width,height:art.height}};})()'
    $screenshot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false}

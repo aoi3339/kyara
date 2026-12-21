@@ -40,12 +40,14 @@ h1,h2{text-wrap:balance}
 .appearance-selection-sample.outfit-sample{aspect-ratio:.88}
 .appearance-selection-sample .avatar-stack{position:absolute;max-width:none;left:50%;top:0}
 .hair-sample .avatar-stack{width:180%;transform:translate(-50%,-4%)}
-.hair-sample .hair-silhouette{filter:brightness(0) saturate(100%) invert(74%)}
+.hair-sample[data-hair-style=medium_straight] .avatar-stack{width:145%}
+.hair-sample[data-avatar-type=cute_b][data-hair-style=medium] .avatar-stack,.hair-sample[data-avatar-type=cute_b][data-hair-style=wave] .avatar-stack{width:125%}
+.hair-sample[data-hair-style=long_straight] .avatar-stack{width:110%}
+.hair-sample[data-avatar-type=cute_b][data-hair-style=long_straight] .avatar-stack{width:85%}
+.hair-sample[data-avatar-type=cute_b][data-hair-style=long] .avatar-stack{width:85%}
 .hair-sample[data-type=anime] .avatar-stack{width:320%;transform:translate(-50%,-4%)}
-.hair-sample[data-avatar-type=cute_a] .avatar-stack:not(.hair-silhouette)>img{mask-image:radial-gradient(ellipse 19% 7% at 50% 26%,transparent 97%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 19% 7% at 50% 26%,transparent 97%,#000 100%)}
 .outfit-sample .avatar-stack{width:145%;transform:translate(-50%,-35.5%)}
 .outfit-sample[data-type=anime] .avatar-stack{width:125%;transform:translate(-50%,-21%)}
-.hair-sample:not([data-type=cute]) .avatar-stack:not(.hair-silhouette)>img{mask-image:radial-gradient(ellipse 9% 4.5% at 50% 15%,transparent 97%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 9% 4.5% at 50% 15%,transparent 97%,#000 100%)}
 .review-display-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 .review-display-control>span{font-size:13px;margin-right:4px}
 .review-display-control .choice{min-height:40px;padding:6px 12px}

@@ -4,7 +4,7 @@ const STORAGE_KEY = 'kyara-demo-v1';
 const choices = {
   ...KyaraMake.options,
   avatarStatus: [['draft','未完成'],['created','完成']],
-  avatarType: [['cute_a','CUTE A'],['cute_b','CUTE B'],['anime_a','ANIME A'],['anime_b','ANIME B']],
+  avatarType: [['cute_a','CUTE A'],['cute_b','CUTE B']],
   expression: [['base','おだやか'],['mouth_soft_smile','微笑み'],['mouth_smile','笑顔'],['eyes_closed','目を閉じる']],
   pose: [['base','いつもの姿'],['hold_perfume','香水瓶を持つ'],['enjoy_fragrance','香りを楽しむ']],
   hair: [['bob','ボブ'],['long','ロング'],['short','ショート']],
@@ -29,7 +29,7 @@ let previewMode = 'full';
 let reviewSilhouette = false;
 let bookingDraft = null;
 let makeDraft;
-let makeStep=0;
+let makeStep=1;
 let makeBuiltStep=-1;
 let hairBrowseLength=null;
 let makeDraftsByType={};
@@ -39,6 +39,7 @@ const all = (selector) => [...document.querySelectorAll(selector)];
 function initCatalog(){
   const list=$('#make-catalog-list');
   KyaraCatalog.forEach(item=>{
+    if(item.style!=='CUTE')return;
     if(!/^\d{2}$/.test(item.id)||!/^kyara_[a-z0-9_]+\.png$/.test(item.file))return;
     const card=document.createElement('article');card.className='catalog-card';
     const title=document.createElement('h3');title.textContent=`${item.style} / ${item.type}　${item.id}`;
@@ -56,6 +57,13 @@ function validateState(data) {
   const safe = {...defaults,notes:[]};
   if (!data || typeof data !== 'object' || Array.isArray(data)) return safe;
   Object.keys(choices).forEach(key => {if (choices[key].some(([id]) => id === data[key])) safe[key] = data[key];});
+  // Keep the closest type for old ANIME drafts, but require a new completion.
+  if(data.avatarType==='anime_a'||data.avatarType==='anime_b'){
+    safe.avatarType=data.avatarType==='anime_b'?'cute_b':'cute_a';safe.avatarStatus='draft';
+  }
+  // Retired colors remain readable in existing saves through the closest new palette entry.
+  if(data.makeHairColor==='black')safe.makeHairColor='charcoal';
+  if(data.makeHairColor==='silver')safe.makeHairColor='lavender';
   KyaraMake.fields.forEach(key=>{if(!KyaraMake.supported(key,safe[key],safe))safe[key]=KyaraMake.defaults[key];});
   const bound=Array.isArray(data.scentAvatar) && data.scentAvatar.length===appearanceFields.length && appearanceFields.every((key,index)=>safe[key]===data.scentAvatar[index]);
   if(safe.avatarStatus==='created' && data.scentModel===KyaraFragrance.version && bound && Object.hasOwn(scents,data.scent))safe.scent=data.scent;
@@ -89,7 +97,7 @@ function choiceGroup(key,container) {
   });group.append(row);container.append(group);
 }
 function makeOptions(key){
-  if(key==='style')return [['cute','CUTE / 3頭身'],['anime','ANIME / 7頭身']];
+  if(key==='style')return [['cute','CUTE / 3頭身']];
   if(key==='type')return [['a','Type A'],['b','Type B']];
   return KyaraMake.options[key]||[];
 }
@@ -97,6 +105,22 @@ function makeValue(key){
   if(key==='style')return makeDraft.avatarType.split('_')[0];
   if(key==='type')return makeDraft.avatarType.split('_')[1];
   return makeDraft[key];
+}
+function hairSampleMask(type,hairStyle){
+  const paths={
+    cute_a:'M550 275 C580 276 610 294 622 318 C635 339 639 365 644 391 L655 421 C665 411 686 414 695 429 C708 450 691 484 673 486 C646 525 594 552 515 558 C436 552 391 525 372 487 C348 489 331 467 331 444 C330 426 343 411 358 417 C366 397 375 382 392 370 C414 358 444 367 465 378 C489 398 514 403 527 385 C542 361 548 320 550 275 Z',
+    cute_b:'M575 242 C585 265 615 290 630 320 C646 350 653 382 655 419 C671 406 694 410 707 429 C720 449 706 481 680 489 C649 525 593 547 515 553 C439 547 386 523 371 489 C345 491 325 466 329 445 C330 425 341 409 359 414 C367 397 376 383 389 373 C408 363 435 361 458 367 C485 374 505 365 519 345 C541 315 561 275 575 242 Z',
+    anime_a:'M526 138 C547 140 562 156 568 180 L576 207 C584 201 592 208 591 220 C590 232 581 240 573 240 C567 264 548 286 516 294 C483 286 464 266 458 242 C447 244 438 233 439 219 C439 209 446 201 456 204 C459 190 466 181 477 178 C489 175 499 187 505 190 C517 184 523 158 526 138 Z',
+    anime_b:'M529 132 C551 135 567 153 573 179 L581 211 C590 207 596 216 594 228 C593 241 584 248 575 248 C566 272 546 294 515 301 C483 293 463 273 455 249 C443 250 435 240 437 226 C438 215 445 209 455 212 C458 197 465 184 477 181 C488 179 500 191 506 194 C518 188 526 157 529 132 Z'
+  };
+  const longer=(type==='cute_a'&&['medium_straight','long_straight'].includes(hairStyle))||(type==='cute_b'&&['long','long_straight'].includes(hairStyle));
+  const facePath=longer&&type==='cute_a'?paths.cute_a.replace('C646 525 594 552 515 558 C436 552 391 525 372 487','C650 510 610 535 555 545 C530 552 500 552 475 545 C430 535 390 510 372 487'):paths[type];
+  const bottom=longer?(hairStyle==='medium_straight'?650:975):type==='cute_a'?525:type==='cute_b'?535:type==='anime_a'?280:320;
+  const clothing=longer?['M466 546 L557 546 L570 579 L614 600 L634 610 L644 630 L644 650 L664 680 L674 700 L684 730 L714 760 L772 818 C788 845 788 865 774 882 L740 904 L700 901 L672 877 L650 847 L650 975 L374 975 L374 847 L350 877 L324 901 L284 904 L250 882 C236 865 236 845 252 818 L310 760 L340 730 L350 700 L360 680 L380 650 L380 630 L390 610 L410 600 L454 579 Z','M165 875 H330 V990 H165 Z','M694 875 H859 V990 H694 Z']:[];
+  if(longer)clothing.push('M310 760 L290 780 L270 800 L260 830 L260 880 L280 895 L330 900 L350 880 L370 850 L390 800 L390 760 Z','M714 760 L734 780 L754 800 L764 830 L764 880 L744 895 L694 900 L674 880 L654 850 L634 800 L634 760 Z');
+  if(type.startsWith('anime_'))clothing.push('M430 238 H600 V350 H430 Z');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><mask id="m"><rect width="1024" height="${bottom}" fill="white"/><path d="${facePath}" fill="black"/>${clothing.map(d=>`<path d="${d}" fill="black"/>`).join('')}</mask><rect width="1024" height="1536" fill="white" mask="url(#m)"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 function renderMake(){
   const [key,label]=KyaraMake.steps[makeStep];
@@ -111,17 +135,36 @@ function renderMake(){
     if(!showEyes){sample.id='appearance-selection-sample';sample.className=`appearance-selection-sample ${showHair?'hair-sample':'outfit-sample'}`;}
     sample.dataset.type=makeDraft.avatarType.startsWith('cute_')?'cute':'anime';
     sample.dataset.avatarType=makeDraft.avatarType;
+    sample.dataset.hairStyle=makeDraft.hairStyle;
     sample.setAttribute('role','img');sample.setAttribute('aria-label',showEyes?'選択中の目の形・瞳の色・眉のプレビュー':showHair?'選択中の髪型と髪色・飾りのプレビュー':'選択中の衣装と衣装色のプレビュー');
-    const frame=$('#character-preview .avatar-stack').cloneNode(true);frame.setAttribute('aria-hidden','true');
-    if(showHair&&makeDraft.avatarType==='cute_b'){
-      const mask=makeDraft.hairStyle==='wave'?KyaraBlueMasks.hair:KyaraHairMasks[makeDraft.hairStyle==='medium'?'medium':'original'];
+    let frame;
+    if(showEyes){
+      const preview=document.createElement('div');
+      renderAvatar(preview,{...makeDraft,hairStyle:'original',makeHairColor:'brown',outfitStyle:'original',garmentColor:'original',ornament:'none'});
+      frame=preview.querySelector('.avatar-stack');
+    }else frame=$('#character-preview .avatar-stack').cloneNode(true);
+    frame.setAttribute('aria-hidden','true');
+    if(showHair&&makeDraft.avatarType==='cute_b'&&['long','long_straight'].includes(makeDraft.hairStyle)){
+      const filter=frame.querySelector('[data-color-layer="makeHairColor"]')?.style.filter||'none';
+      const ornament=frame.querySelector('img[src*="ornament"]')?.cloneNode(true);
+      const image=document.createElement('img');image.src=`../assets/avatars/parts/cute_b_long_${makeDraft.hairStyle==='long'?'basic':'straight'}_sample.png`;image.alt='';image.width=1024;image.height=1536;image.style.filter=filter;
+      frame.replaceChildren(image);if(ornament)frame.append(ornament);
+    }
+    if(showHair&&makeDraft.avatarType==='cute_b'&&!['long','long_straight'].includes(makeDraft.hairStyle)){
+      frame.querySelectorAll('.avatar-body-cover').forEach(layer=>layer.remove());
+      const mask=makeDraft.hairStyle==='wave'?`url("${KyaraBlueMasks.hair}")`:makeDraft.hairStyle==='long_straight'?hairSampleMask('cute_b','long_straight'):`url("${KyaraHairMasks[makeDraft.hairStyle==='medium'?'medium':'original']}")`;
       const base=frame.querySelector('.avatar-art:not(.avatar-tint)');
-      base.style.maskImage=`url("${mask}")`;base.style.webkitMaskImage=`url("${mask}")`;
+      base.style.maskImage=mask;base.style.webkitMaskImage=mask;
       base.style.maskSize='100% 100%';base.style.webkitMaskSize='100% 100%';
       frame.querySelectorAll('.avatar-tint:not([data-color-layer="makeHairColor"])').forEach(layer=>layer.remove());
+      frame.querySelectorAll('.avatar-art img[src*="eyes_"],.avatar-art img[src*="brows_"]').forEach(layer=>layer.remove());
     }
     if(showHair){
-      const silhouette=$('#character-preview .avatar-stack').cloneNode(true);silhouette.classList.add('hair-silhouette');silhouette.setAttribute('aria-hidden','true');sample.append(silhouette);
+      frame.querySelectorAll('.avatar-tint:not([data-color-layer="makeHairColor"]),[data-eye-shape],[data-eyebrow]').forEach(layer=>layer.remove());
+      if(makeDraft.avatarType!=='cute_b'){
+        const mask=hairSampleMask(makeDraft.avatarType,makeDraft.hairStyle);
+        frame.style.maskImage=mask;frame.style.webkitMaskImage=mask;frame.style.maskSize='100% 100%';frame.style.webkitMaskSize='100% 100%';
+      }
     }
     sample.append(frame);
     $('#make-controls').before(sample);
@@ -137,9 +180,10 @@ function renderMake(){
     $('#make-controls').before(control);
   }
   $('#make-step-title').textContent=label;
-  $('#make-progress').value=makeStep+1;
-  $('#make-progress-text').textContent=`${makeStep+1} / ${KyaraMake.steps.length}　${label}`;
-  $('#make-back').disabled=makeStep===0;
+  $('#make-progress').max=KyaraMake.steps.length-1;
+  $('#make-progress').value=makeStep;
+  $('#make-progress-text').textContent=`${makeStep} / ${KyaraMake.steps.length-1}　${label}`;
+  $('#make-back').disabled=makeStep===1;
   $('#make-next').hidden=key==='review';
   $('#make-next').disabled=key==='hairStyle'&&hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle];
   $('#make-finish').hidden=key!=='review';
@@ -209,7 +253,7 @@ function renderMake(){
   all('[data-hair-length]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hairLength===hairBrowseLength)));
 }
 function goMakeStep(index){
-  makeStep=Math.max(0,Math.min(KyaraMake.steps.length-1,index));
+  makeStep=Math.max(1,Math.min(KyaraMake.steps.length-1,index));
   if(KyaraMake.steps[makeStep][0]==='hairStyle')hairBrowseLength=KyaraMake.hairLengths[makeDraft.hairStyle];
   previewMode=['eyeShape','irisColor','eyebrow'].includes(KyaraMake.steps[makeStep][0])?'face':'full';
   $('#make-scroll').scrollTop=0;
@@ -258,6 +302,9 @@ function renderAvatar(container, selection) {
   const frame=document.createElement('div');frame.className='avatar avatar-stack';
   const image=document.createElement('img');
   image.src=`../assets/avatars/base/${safe.avatarType}_base.png`;
+  if(safe.avatarType==='cute_a'&&['medium_straight','long_straight'].includes(safe.hairStyle)){
+    image.src=`../assets/avatars/parts/cute_a_${safe.hairStyle==='medium_straight'?'medium':'long'}_straight_base.png`;
+  }
   image.width=1024;image.height=1536;image.alt='';
   const type=choices.avatarType.find(([id])=>id===safe.avatarType)[1];
   frame.setAttribute('role','img');
@@ -283,6 +330,7 @@ function renderAvatar(container, selection) {
       brows.dataset.eyebrow=safe.eyebrow;frame.append(brows);
     }
     KyaraMake.addCuteAIris(frame,safe);
+    KyaraMake.addBaseHairColor(frame,safe,image,hairSampleMask(safe.avatarType,safe.hairStyle));
   }
   container.replaceChildren(frame);
 }
@@ -348,7 +396,7 @@ $('#finish-booking').addEventListener('click',()=>{if(!bookingDraft)return;$('#b
 $('#new-booking').addEventListener('click',()=>{$('#booking-form').reset();bookingStart();$('#booking-date').focus();});
 $('#reset-demo').addEventListener('click',()=>$('#reset-dialog').showModal());
 $('#cancel-reset').addEventListener('click',()=>$('#reset-dialog').close());
-$('#confirm-reset').addEventListener('click',()=>{state={...defaults,notes:[]};makeDraft={...state};makeStep=0;makeBuiltStep=-1;$('#make-complete').hidden=true;sampleRoom=false;try{localStorage.removeItem(STORAGE_KEY);$('#save-status').textContent='保存データを初期化しました。';}catch{$('#save-status').textContent='画面内の選択を初期化しました。ブラウザ保存の削除は利用できません。';}$('#booking-form').reset();bookingStart();render();$('#reset-dialog').close();});
+$('#confirm-reset').addEventListener('click',()=>{state={...defaults,notes:[]};makeDraft={...state};makeStep=1;makeBuiltStep=-1;$('#make-complete').hidden=true;sampleRoom=false;try{localStorage.removeItem(STORAGE_KEY);$('#save-status').textContent='保存データを初期化しました。';}catch{$('#save-status').textContent='画面内の選択を初期化しました。ブラウザ保存の削除は利用できません。';}$('#booking-form').reset();bookingStart();render();$('#reset-dialog').close();});
 function route(focus=true){let name=location.hash.slice(1);if(!['home','make','room','diagnosis','workshop','booking'].includes(name))name='home';all('[data-view]').forEach(view=>view.hidden=view.dataset.view!==name);all('.nav a').forEach(a=>{if(a.hash===`#${name}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.title=`${({home:'あなただけの存在に、唯一の香りを。',make:'KYARA MAKE',room:'KYARA ROOM',diagnosis:'香り診断',workshop:'香りづくり',booking:'デモ予約'})[name]}｜KYARA`;if(name==='booking'){dateLimits();bookingStart();}if(focus){$('#main').focus({preventScroll:true});window.scrollTo(0,0);}render();}
 window.addEventListener('hashchange',()=>route());
 dateLimits();route(false);

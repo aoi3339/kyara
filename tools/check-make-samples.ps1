@@ -11,7 +11,7 @@ try{
  for($i=0;$i-lt100;$i++){Start-Sleep -Milliseconds 100;if(Eval-JS 'document.readyState==="complete" && typeof KyaraEyeMasks!=="undefined"'){break}}
  foreach($width in @(390,1280)){
   $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=$width;height=1000;deviceScaleFactor=1;mobile=($width-lt800)}
-  foreach($type in @('cute_a','cute_b','anime_a','anime_b')){
+  foreach($type in @('cute_a','cute_b')){
    foreach($step in @(2,3,4,5,6,7,8,9)){
     $null=Eval-JS ('makeDraft={...defaults,avatarType:"'+$type+'"};goMakeStep('+$step+');document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
     $js='(()=>{let e=document.querySelector("#eye-selection-sample,#appearance-selection-sample"),p=document.querySelector("#character-preview");return !!e&&p.hidden&&e.getBoundingClientRect().width>0&&e.querySelector("img")?.naturalWidth>0&&document.documentElement.scrollWidth<=innerWidth})()'
@@ -21,8 +21,8 @@ try{
   }
  }
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=1000;deviceScaleFactor=1;mobile=$true}
- Check 'Catalog has 17 hints and keeps examples closed' '(()=>{const c=document.querySelector(".make-catalog");return !c.open&&c.querySelectorAll(".catalog-card").length===17&&c.querySelectorAll(".catalog-card details[open]").length===0&&c.querySelectorAll(".catalog-card img").length===0})()'
- Check 'Catalog clearly marks one available example and 16 pending' '(()=>{const c=[...document.querySelectorAll(".catalog-card")];return c.filter(x=>x.querySelector(".catalog-availability").textContent.includes("\u6e96\u5099\u4e2d")).length===16})()'
+ Check 'Catalog has seven CUTE hints and keeps examples closed' '(()=>{const c=document.querySelector(".make-catalog");return !c.open&&c.querySelectorAll(".catalog-card").length===7&&c.querySelectorAll(".catalog-card details[open]").length===0&&c.querySelectorAll(".catalog-card img").length===0})()'
+ Check 'Catalog clearly marks one available example and six pending' '(()=>{const c=[...document.querySelectorAll(".catalog-card")];return c.filter(x=>x.querySelector(".catalog-availability").textContent.includes("\u6e96\u5099\u4e2d")).length===6})()'
  $null=Eval-JS '(()=>{document.querySelector(".make-catalog").open=true;document.querySelector(".catalog-card details").open=true})()'
  $null=Eval-JS 'new Promise(r=>setTimeout(r,200))'
  Check 'Catalog example opens with approved image' '(()=>{const i=document.querySelector(".catalog-card img");return !!i&&i.src.includes("kyara_01_cute_b_iceblue.png")})()'
@@ -35,8 +35,43 @@ try{
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=1000;deviceScaleFactor=1;mobile=$true}
  $null=Eval-JS 'document.querySelector(".make-catalog").open=false'
  Check 'Hair length guidance is shown' '(()=>{goMakeStep(5);return document.querySelector("#make-options-note").textContent.includes("\u9aea\u578b\u306e\u30b5\u30f3\u30d7\u30eb\u306f\u9577\u3055\u306e\u76ee\u5b89\u3067\u3059")})()'
+ $null=Eval-JS 'makeDraft={...defaults,avatarType:"cute_a",eyeShape:"almond",irisColor:"amber",eyebrow:"arch"};goMakeStep(5);document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#appearance-selection-sample img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))'
+ Check 'Hair sample excludes face, brows and iris overlays' '(()=>{const s=document.querySelector("#appearance-selection-sample");return !s.querySelector(".hair-silhouette,[data-eye-shape],[data-eyebrow],[data-color-layer=irisColor]")&&!!s.querySelector(".avatar-stack").style.maskImage})()'
+ $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out 'hair-cute-a-amber.png'),[Convert]::FromBase64String($shot.data))
+ foreach($type in @('cute_a','cute_b')){
+  $screens=@()
+  foreach($variant in @('round','almond')){
+   $color=if($variant-eq'round'){'brown'}else{'blue'};$brow=if($variant-eq'round'){'original'}else{'arch'}
+   $null=Eval-JS ('makeDraft={...defaults,avatarType:"'+$type+'",eyeShape:"'+$variant+'",irisColor:"'+$color+'",eyebrow:"'+$brow+'"};goMakeStep(5);document.querySelector("#appearance-selection-sample").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#appearance-selection-sample img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
+   $rect=Eval-JS '(()=>{const r=document.querySelector("#appearance-selection-sample").getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}})()'
+   $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$true;clip=@{x=$rect.x;y=$rect.y;width=$rect.width;height=$rect.height;scale=1}}
+   $screens+= $shot.data
+  }
+  if($screens[0]-ne$screens[1]){throw "Hair sample changes with face selections: $type"};$checks.Add("Hair sample is unchanged by eye, iris and brow choices: $type")
+ }
  Check 'Hair lengths filter styles without changing saved appearance' '(()=>{makeDraft={...defaults,avatarType:"cute_b"};goMakeStep(5);const saved=localStorage.getItem(STORAGE_KEY);document.querySelector("[data-hair-length=long]").click();return !document.querySelector("[data-make-value=long_halfup]").hidden&&document.querySelector("[data-make-value=long_halfup]").disabled&&document.querySelector("[data-make-value=wave]").hidden&&document.querySelector("#make-next").disabled&&makeDraft.hairStyle==="original"&&localStorage.getItem(STORAGE_KEY)===saved})()'
  Check 'Choosing an available medium style restores next' '(()=>{document.querySelector("[data-hair-length=medium]").click();const b=document.querySelector("[data-make-value=wave]");if(b.hidden||b.disabled)return false;b.click();return makeDraft.hairStyle==="wave"&&!document.querySelector("#make-next").disabled})()'
+ foreach($length in @('medium','long')){
+  $id="${length}_straight"
+  $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",eyeShape:"almond",irisColor:"blue",eyebrow:"arch"};goMakeStep(5);document.querySelector("[data-hair-length='+$length+']").click();document.querySelector("[data-make-value='+$id+']").click();document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#appearance-selection-sample img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
+  Check ("CUTE A $length hair can be chosen") ('makeDraft.hairStyle==="'+$id+'" && !document.querySelector("#make-next").disabled && !!document.querySelector("#appearance-selection-sample img[src*='+$length+'_straight_base]")')
+  $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out "hair-cute-a-$length.png"),[Convert]::FromBase64String($shot.data))
+  $null=Eval-JS 'goMakeStep(10);previewMode="face";render();document.querySelector("#character-preview").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#character-preview img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))'
+  $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out "hair-cute-a-$length-review.png"),[Convert]::FromBase64String($shot.data))
+  Check ("CUTE A $length hair saves") ('(()=>{document.querySelector("#make-finish").click();return JSON.parse(localStorage.getItem(STORAGE_KEY)).hairStyle==="'+$id+'"&&!!document.querySelector("[data-view=room] img[src*='+$length+'_straight_base]")})()')
+  $screens=@()
+  foreach($variant in @('round','almond')){
+   $color=if($variant-eq'round'){'brown'}else{'blue'};$brow=if($variant-eq'round'){'original'}else{'arch'}
+   $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",hairStyle:"'+$id+'",eyeShape:"'+$variant+'",irisColor:"'+$color+'",eyebrow:"'+$brow+'"};goMakeStep(5);document.querySelector("#appearance-selection-sample").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#appearance-selection-sample img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
+   $rect=Eval-JS '(()=>{const r=document.querySelector("#appearance-selection-sample").getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}})()'
+   $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$true;clip=@{x=$rect.x;y=$rect.y;width=$rect.width;height=$rect.height;scale=1}};$screens+=$shot.data
+  }
+  if($screens[0]-ne$screens[1]){throw "CUTE A $length hair sample changes with face choices"};$checks.Add("CUTE A $length hair sample excludes face choices")
+ }
+ Check 'CUTE A medium and long retain eye, iris and brow combinations' '(()=>{for(const h of ["medium_straight","long_straight"])for(const e of ["round","droop","almond"])for(const i of ["brown","amber","jade","blue","violet","gray"])for(const b of ["original","arch","flat"]){const d={...defaults,avatarType:"cute_a",hairStyle:h,eyeShape:e,irisColor:i,eyebrow:b},v=validateState(d),node=document.createElement("div");if(v.hairStyle!==h||v.eyeShape!==e||v.irisColor!==i||v.eyebrow!==b)return false;renderAvatar(node,v);if(!node.querySelector("img[src*=straight_base]")||!node.querySelector("img[data-eyebrow="+b+"]")||(e!=="round"&&!node.querySelector("img[data-eye-shape="+e+"]"))||(i!=="brown"&&!node.querySelector("[data-color-layer=irisColor]")))return false}return true})()'
+ $null=Call-CDP 'Page.reload' @{}
+ for($i=0;$i-lt100;$i++){Start-Sleep -Milliseconds 100;if(Eval-JS 'document.readyState==="complete" && typeof KyaraEyeMasks!=="undefined"'){break}}
+ Check 'CUTE A long hair persists after reload' 'state.avatarType==="cute_a"&&state.hairStyle==="long_straight"&&!!document.querySelector("[data-view=room] img[src*=long_straight_base]")'
  foreach($shape in @('round','droop','almond')){
   foreach($color in @('amber','jade','blue','violet','gray')){
    $null=Eval-JS ('makeDraft={...defaults,avatarType:"cute_a",eyeShape:"'+$shape+'",irisColor:"'+$color+'"};goMakeStep(3);document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
@@ -65,9 +100,9 @@ try{
  $null=Eval-JS 'makeDraft={...defaults,avatarType:"cute_b",hairStyle:"wave",makeHairColor:"iceblue",ornament:"flower"};goMakeStep(9);document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))'
  Check 'Accessory preview retains the chosen hair and flower' '(()=>{let s=document.querySelector("#appearance-selection-sample");return !!s.querySelector("img[src*=head_braided]")&&!!s.querySelector("img[src*=ornament_botanical]")})()'
  $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out 'blue-hair-flower.png'),[Convert]::FromBase64String($shot.data))
- $null=Eval-JS 'makeDraft.hairStyle="original";makeDraft.makeHairColor="black";makeDraft.ornament="none";goMakeStep(6);Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))'
- Check 'Black hair sample uses the accepted cool tint' '(()=>{let s=document.querySelector("#appearance-selection-sample [data-color-layer=makeHairColor]");return !!s&&s.style.filter.includes("kyara-hair-black")})()'
- $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out 'black-hair-sample.png'),[Convert]::FromBase64String($shot.data))
+ $null=Eval-JS 'makeDraft.hairStyle="original";makeDraft.makeHairColor="lavender";makeDraft.ornament="none";goMakeStep(6);Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))'
+ Check 'Lavender hair sample uses the chosen tint' '(()=>{let s=document.querySelector("#appearance-selection-sample [data-color-layer=makeHairColor]");return !!s&&s.style.filter.includes("220deg")})()'
+ $shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out 'lavender-hair-sample.png'),[Convert]::FromBase64String($shot.data))
  Check 'Review visibility switch does not alter selection' '(()=>{goMakeStep(10);let v=JSON.stringify(makeDraft),p=document.querySelector("#character-preview");document.querySelector("[data-review-display=silhouette]").click();if(p.dataset.silhouette!=="true")return false;document.querySelector("[data-review-display=color]").click();return p.dataset.silhouette==="false" && JSON.stringify(makeDraft)===v})()'
  Check 'Approved blue design appears only for its complete combination' '(()=>{makeDraft={...defaults,avatarType:"cute_b",eyeShape:"almond",irisColor:"blue",eyebrow:"arch",hairStyle:"wave",makeHairColor:"iceblue",outfitStyle:"layered",garmentColor:"indigo",ornament:"flower"};goMakeStep(10);let p=document.querySelector("#character-preview");if(!p.querySelector("img[data-approved-design=\"01\"]"))return false;makeDraft.irisColor="jade";render();if(p.querySelector("img[data-approved-design]"))return false;makeDraft.irisColor="blue";goMakeStep(5);return !document.querySelector("#appearance-selection-sample img[data-approved-design]")})()'
  Check 'Approved blue design persists in the room' '(()=>{goMakeStep(10);document.querySelector("#make-finish").click();return !!document.querySelector("[data-view=room] img[data-approved-design=\"01\"]")})()'
