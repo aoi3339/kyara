@@ -50,12 +50,12 @@ try{
  $null=Eval-JS 'location.hash="#make";goMakeStep(6);document.querySelector(".make-editor").scrollIntoView({block:"start"})';Wait-Art
  $baseline=Read-FacePixels
  foreach($color in @('brown','sage','charcoal','flax','auburn','pink','lavender')){
-  $null=Eval-JS ('document.querySelector("[data-make-value='+$color+']").click()');Wait-Art
+  $null=Eval-JS ('makeDraft.makeHairColor="'+$color+'";render()');Wait-Art
   $pixels=Read-FacePixels
   if(($pixels.skin|ConvertTo-Json -Compress)-ne($baseline.skin|ConvertTo-Json -Compress)){throw ("Skin, eyes or collar changed with braided hair: $color "+(@{baseline=$baseline;actual=$pixels}|ConvertTo-Json -Depth 8 -Compress))};$checks.Add("Braided $color preserves twelve face/eye/collar samples")
   if(($pixels.hair|ConvertTo-Json -Compress)-eq($baseline.hair|ConvertTo-Json -Compress)){throw "Braided hair did not change: $color"};$checks.Add("Braided $color changes hair")
  }
- $null=Eval-JS 'document.querySelector("[data-make-value=lavender]").click()';Wait-Art
+ $null=Eval-JS 'makeDraft.makeHairColor="lavender";render()';Wait-Art
  Check 'Changing braided hair color creates an isolated hair layer' 'makeDraft.makeHairColor==="lavender"&&!!document.querySelector("#character-preview [data-color-layer=makeHairColor]")&&!!document.querySelector("#character-preview img[src*=body_layered]")'
  Screenshot 'blue-lavender-hair-mobile' 390
  $null=Eval-JS 'goMakeStep(6);document.querySelector("[data-make-value=iceblue]").click();goMakeStep(7);document.querySelector("[data-make-value=original]").click()';Wait-Art

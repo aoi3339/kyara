@@ -122,6 +122,7 @@ function choiceGroup(key,container) {
 function makeOptions(key){
   if(key==='style')return [['cute','CUTE / 3頭身']];
   if(key==='type')return [['a','Type A'],['b','Type B']];
+  if(key==='hairStyle'&&makeDraft.avatarType==='cute_a')return KyaraMake.options.hairStyle.filter(([id])=>id!=='long').map(([id,label])=>[id,id==='long_straight'?'基本のロング':label]);
   if(key==='ornament'&&makeDraft.avatarType==='cute_a')return KyaraMake.options.ornament.filter(([id])=>['none','pin','cord','feather'].includes(id));
   if(key==='ornament'&&makeDraft.avatarType==='cute_b')return KyaraMake.options.ornament.filter(([id])=>['none','flower','cord','pearl'].includes(id));
   return KyaraMake.options[key]||[];
@@ -130,6 +131,11 @@ function makeValue(key){
   if(key==='style')return makeDraft.avatarType.split('_')[0];
   if(key==='type')return makeDraft.avatarType.split('_')[1];
   return makeDraft[key];
+}
+// Preserve previously saved choices, while preventing new selections with visible color artifacts.
+function makeOptionAvailable(key,id,draft){
+  if(key==='makeHairColor'&&draft.avatarType==='cute_b'&&draft.hairStyle==='wave')return id==='iceblue'||id===draft.makeHairColor;
+  return KyaraMake.supported(key,id,draft);
 }
 function hairSampleMask(type,hairStyle){
   const paths={
@@ -192,6 +198,10 @@ function renderMake(){
       const base=frame.querySelector('.avatar-art:not(.avatar-tint)');
       base.style.maskImage=mask;base.style.webkitMaskImage=mask;
       base.style.maskSize='100% 100%';base.style.webkitMaskSize='100% 100%';
+      if(makeDraft.hairStyle==='wave'){
+        const cleanup='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><mask id="m"><rect width="1024" height="1536" fill="white"/><ellipse cx="463" cy="600" rx="6" ry="13" fill="black"/><ellipse cx="576" cy="600" rx="6" ry="13" fill="black"/><ellipse cx="430" cy="594" rx="4" ry="6" fill="black"/></mask><rect width="1024" height="1536" fill="white" mask="url(#m)"/></svg>';
+        frame.style.maskImage=`url("data:image/svg+xml,${encodeURIComponent(cleanup)}")`;frame.style.webkitMaskImage=frame.style.maskImage;frame.style.maskSize='100% 100%';frame.style.webkitMaskSize='100% 100%';
+      }
       if(makeDraft.hairStyle==='wave'&&(key==='hairStyle'||makeDraft.makeHairColor==='brown')){
         base.style.filter=KyaraMake.sampleHairBrownFilter();
         frame.querySelector('[data-color-layer="makeHairColor"]')?.remove();
@@ -221,6 +231,7 @@ function renderMake(){
   $('#make-finish').hidden=key!=='review';
   $('#make-options-note').textContent=key==='review'?'保存すると、香りの提案に進めます。':reviewEditSnapshot?'変更後、完成確認に戻ります。':key==='type'?'青髪の子を作るときはType Bを選んでね。':'';
   if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、選択中の長さへ戻ってください。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。';
+  if(key==='makeHairColor'&&makeDraft.avatarType==='cute_b'&&makeDraft.hairStyle==='wave')$('#make-options-note').textContent='この髪型はアイスブルー以外を調整中です。保存済みの色は保持します。';
   if(makeBuiltStep!==makeStep){
     makeBuiltStep=makeStep;const container=$('#make-controls');container.replaceChildren();
     if(key==='review'){
@@ -254,15 +265,15 @@ function renderMake(){
           button.setAttribute('aria-label',name);
           button.lastChild.remove();
         }
-        button.disabled=!KyaraMake.supported(key,id,makeDraft);
+        button.disabled=!makeOptionAvailable(key,id,makeDraft);
         if(button.disabled){const status=document.createElement('span');status.className='fine';status.dataset.availability='pending';status.textContent='素材検証待ち';button.append(status);}
         button.addEventListener('click',()=>{
-          if(!KyaraMake.supported(key,id,makeDraft))return;
+          if(!makeOptionAvailable(key,id,makeDraft))return;
           if(key==='style'||key==='type'){
             const nextType=key==='style'?`${id}_${makeValue('type')}`:`${makeValue('style')}_${id}`;
             makeDraftsByType[makeDraft.avatarType]=Object.fromEntries(KyaraMake.fields.map(field=>[field,makeDraft[field]]));
             makeDraft={...makeDraft,...KyaraMake.defaults,...makeDraftsByType[nextType],avatarType:nextType};
-          }else {makeDraft[key]=id;if(key==='outfitStyle'&&id==='coat')makeDraft.garmentColor='original';}
+          }else {const previous=makeDraft[key];makeDraft[key]=id;if(key==='outfitStyle'&&id==='coat')makeDraft.garmentColor='original';if(key==='hairStyle'&&id==='wave'&&previous!=='wave'&&makeDraft.avatarType==='cute_b')makeDraft.makeHairColor='iceblue';}
           $('#make-complete').hidden=true;render();
         });
         if(key==='style'||key==='type'){
@@ -275,7 +286,7 @@ function renderMake(){
     }
   }
   all('[data-make-key]').forEach(button=>{
-    const enabled=KyaraMake.supported(button.dataset.makeKey,button.dataset.makeValue,makeDraft);
+    const enabled=makeOptionAvailable(button.dataset.makeKey,button.dataset.makeValue,makeDraft);
     button.disabled=!enabled;
     const status=button.querySelector('[data-availability]');
     if(enabled)status?.remove();
