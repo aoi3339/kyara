@@ -59,6 +59,14 @@ h1,h2{text-wrap:balance}
 #character-preview[data-mode=face][data-type=anime] .avatar-stack{width:330%;transform:translate(-50%,-14.3%)}
 @media(max-width:800px){.preview-viewport{height:300px;max-width:300px}}
 .avatar-stack .avatar-tint{position:absolute;inset:0;pointer-events:none}
+.avatar-stack>img.gold-leaf-ornament{position:absolute;inset:auto;left:55.7%;top:14.6%;width:25.4%;height:auto;pointer-events:none}
+.hair-sample .hair-only-short>img.gold-leaf-ornament{clip-path:none;left:57%;top:23%;width:34%;height:auto}
+.avatar-stack>img.cord-ornament,.avatar-stack>img.feather-ornament{position:absolute;inset:auto;left:51%;top:13%;width:34%;height:auto;pointer-events:none}
+.hair-sample .hair-only-short>img.cord-ornament,.hair-sample .hair-only-short>img.feather-ornament{clip-path:none;left:51%;top:19%;width:45%;height:auto}
+.avatar-stack>img.cute-b-cord-ornament{position:absolute;inset:auto;left:63%;top:15.5%;width:16%;height:auto;pointer-events:none}
+.avatar-stack>img.cute-b-pearl-ornament{position:absolute;inset:auto;left:55%;top:16%;width:28%;height:auto;pointer-events:none}
+.hair-sample .hair-only-short>img.cute-b-cord-ornament{clip-path:none;left:67%;top:22%;width:22%;height:auto}
+.hair-sample .hair-only-short>img.cute-b-pearl-ornament{clip-path:none;left:57%;top:26%;width:39%;height:auto}
 .avatar-art,.avatar-art img,.avatar-stack>img{position:absolute;inset:0;width:100%;height:100%}
 .make-scroll>h2{font-size:1.65rem;margin:18px 0 24px;scroll-margin-top:16px}
 .make-blue-guide{margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}

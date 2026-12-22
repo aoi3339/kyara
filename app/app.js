@@ -122,6 +122,8 @@ function choiceGroup(key,container) {
 function makeOptions(key){
   if(key==='style')return [['cute','CUTE / 3頭身']];
   if(key==='type')return [['a','Type A'],['b','Type B']];
+  if(key==='ornament'&&makeDraft.avatarType==='cute_a')return KyaraMake.options.ornament.filter(([id])=>['none','pin','cord','feather'].includes(id));
+  if(key==='ornament'&&makeDraft.avatarType==='cute_b')return KyaraMake.options.ornament.filter(([id])=>['none','flower','cord','pearl'].includes(id));
   return KyaraMake.options[key]||[];
 }
 function makeValue(key){
@@ -366,6 +368,13 @@ function renderAvatar(container, selection) {
     const art=KyaraMake.makeArt(safe);frame.append(art);
     KyaraMake.addColorLayers(frame,safe,art);KyaraMake.addOrnament(frame,safe);
   }else{
+    if(safe.avatarType==='cute_a'&&['modern','layered'].includes(safe.outfitStyle)){
+      if(safe.hairStyle!=='original'){
+        const backHair=image.cloneNode(true),mask=hairSampleMask(safe.avatarType,safe.hairStyle);
+        backHair.style.maskImage=mask;backHair.style.webkitMaskImage=mask;backHair.style.maskSize='100% 100%';backHair.style.webkitMaskSize='100% 100%';frame.append(backHair);
+      }
+      image.style.clipPath='inset(0 0 64.5% 0)';
+    }
     frame.append(image);
     if(safe.avatarType==='cute_a'&&['droop','almond'].includes(safe.eyeShape)){
       const eyes=document.createElement('img');eyes.alt='';eyes.width=1024;eyes.height=1536;
@@ -377,8 +386,13 @@ function renderAvatar(container, selection) {
       brows.src=`../assets/avatars/parts/cute_a_brows_${safe.eyebrow==='flat'?'flat':safe.eyebrow==='arch'?'arch':'basic'}.png`;
       brows.dataset.eyebrow=safe.eyebrow;frame.append(brows);
     }
+    if(safe.avatarType==='cute_a'&&['modern','layered'].includes(safe.outfitStyle)){
+      const outfit=document.createElement('img');outfit.src=safe.outfitStyle==='modern'?'../assets/avatars/designs/kyara_09_cute_a_charcoal.png':'../assets/avatars/studies/cute_a_02_layered_outfit_clean.png';outfit.alt='';outfit.width=1024;outfit.height=1536;outfit.style.clipPath='polygon(40% 35.5%,60% 35.5%,60% 39.5%,100% 39.5%,100% 100%,0 100%,0 39.5%,40% 39.5%)';outfit.dataset.outfitStyle=safe.outfitStyle;frame.append(outfit);
+    }
     KyaraMake.addCuteAIris(frame,safe);
-    KyaraMake.addBaseHairColor(frame,safe,image,hairSampleMask(safe.avatarType,safe.hairStyle));
+    const hairColorSource=image.cloneNode(true);hairColorSource.style.clipPath='';
+    KyaraMake.addBaseHairColor(frame,safe,hairColorSource,hairSampleMask(safe.avatarType,safe.hairStyle));
+    KyaraMake.addOrnament(frame,safe);
   }
   container.replaceChildren(frame);
 }
