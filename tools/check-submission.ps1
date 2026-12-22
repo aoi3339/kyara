@@ -88,7 +88,7 @@ try {
         foreach ($page in $pages) {
             Open-Page $page
             Check ($width.ToString() + 'px layout: ' + $page) (Evaluate 'document.documentElement.scrollWidth <= innerWidth + 1')
-            Check ($width.ToString() + 'px resources: ' + $page) (Evaluate '[...document.styleSheets].length > 0 && [...document.images].every(i=>i.complete && i.naturalWidth>0)')
+            Check ($width.ToString() + 'px resources: ' + $page) (Evaluate '[...document.styleSheets].length > 0 && [...document.images].every(i=>!i.getAttribute("src") || (i.complete && i.naturalWidth>0))')
             if ($page -ne 'app/index.html') {
                 Check ($width.ToString() + 'px notice: ' + $page) (Evaluate '!!document.querySelector(".document-banner") && !!document.querySelector("footer")')
                 if ($width -ne 320) {

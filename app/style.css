@@ -9,6 +9,44 @@
 .plant:before,.plant:after{content:"";position:absolute;width:24px;height:62px;top:-52px;background:#7a8969;border-radius:90% 10% 80% 15%;transform:rotate(-22deg);left:-2px}
 .plant:after{left:18px;top:-46px;transform:rotate(22deg);height:56px;background:#96a080}
 
+/* 色名と実際の色を一緒に見せる。文字は残して区別できるようにする。 */
+#room-controls .choice[data-key=wall]::before,#room-controls .choice[data-key=furniture]::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:1px solid #70807380;border-radius:50%;vertical-align:-2px;background:var(--swatch)}
+#room-controls [data-key=wall][data-value=linen]{--swatch:#e6e3d9}
+#room-controls [data-key=wall][data-value=sage]{--swatch:#dce3d6}
+#room-controls [data-key=wall][data-value=rose]{--swatch:#ebdcd6}
+#room-controls [data-key=furniture][data-value=olive]{--swatch:#75816c}
+#room-controls [data-key=furniture][data-value=sand]{--swatch:#b49b7b}
+#room-controls [data-key=furniture][data-value=charcoal]{--swatch:#535958}
+#make-controls .choice[data-make-key=irisColor]::before,#make-controls .choice[data-make-key=makeHairColor]::before,#make-controls .choice[data-make-key=garmentColor]::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:1px solid #70807380;border-radius:50%;vertical-align:-2px;background:var(--swatch)}
+#make-controls [data-make-key=irisColor][data-make-value=brown],#make-controls [data-make-key=makeHairColor][data-make-value=brown]{--swatch:#956d58}
+#make-controls [data-make-key=irisColor][data-make-value=amber]{--swatch:#b88835}
+#make-controls [data-make-key=irisColor][data-make-value=jade]{--swatch:#5f8b64}
+#make-controls [data-make-key=irisColor][data-make-value=blue]{--swatch:#7891b4}
+#make-controls [data-make-key=irisColor][data-make-value=violet]{--swatch:#9671b6}
+#make-controls [data-make-key=irisColor][data-make-value=gray]{--swatch:#878787}
+#make-controls [data-make-key=makeHairColor][data-make-value=sage],#make-controls [data-make-key=garmentColor][data-make-value=sage]{--swatch:#a6b6a2}
+#make-controls [data-make-key=makeHairColor][data-make-value=charcoal],#make-controls [data-make-key=garmentColor][data-make-value=charcoal]{--swatch:#55595a}
+#make-controls [data-make-key=makeHairColor][data-make-value=flax]{--swatch:#c4b58d}
+#make-controls [data-make-key=makeHairColor][data-make-value=auburn]{--swatch:#a76559}
+#make-controls [data-make-key=makeHairColor][data-make-value=pink]{--swatch:#d4abb2}
+#make-controls [data-make-key=makeHairColor][data-make-value=iceblue]{--swatch:#a7bdc9}
+#make-controls [data-make-key=makeHairColor][data-make-value=lavender]{--swatch:#b4a7ce}
+#make-controls [data-make-key=garmentColor][data-make-value=original]{--swatch:#d4c3aa}
+#make-controls [data-make-key=garmentColor][data-make-value=indigo]{--swatch:#626c85}
+#make-controls [data-make-key=garmentColor][data-make-value=rose]{--swatch:#c99da4}
+#make-controls [data-make-key=garmentColor][data-make-value=sand]{--swatch:#d7c7a9}
+#make-controls .color-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#make-controls .color-choices .choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:78px;padding:9px 4px;font-size:12px;letter-spacing:0;line-height:1.35;overflow-wrap:anywhere}
+#make-controls .color-choices .choice::before{display:block;width:26px;height:26px;margin:0;flex-shrink:0}
+#make-controls .color-choices .choice[aria-pressed=true]::after{content:"✓";position:absolute;right:7px;top:3px;font-size:14px;font-weight:bold}
+#make-options-note:empty{display:none}
+.home-step{padding:0}
+.card.home-step>a{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;min-height:220px;margin:0;padding:28px;border-radius:inherit;text-decoration:none}
+.card.home-step>a:hover{background:#eaf0e9}
+.home-step h3{margin:12px 0 8px}
+.home-step p{margin:0 0 20px}
+.home-step-action{margin-top:auto;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+
 /* 採用アバター：基本画像と表情差分を同じ座標で重ねる。 */
 h1,h2{text-wrap:balance}
 .avatar-stack{position:relative;aspect-ratio:2 / 3;isolation:isolate}
@@ -69,9 +107,6 @@ h1,h2{text-wrap:balance}
 .hair-sample .hair-only-short>img.cute-b-pearl-ornament{clip-path:none;left:57%;top:26%;width:39%;height:auto}
 .avatar-art,.avatar-art img,.avatar-stack>img{position:absolute;inset:0;width:100%;height:100%}
 .make-scroll>h2{font-size:1.65rem;margin:18px 0 24px;scroll-margin-top:16px}
-.make-blue-guide{margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}
-.make-blue-guide summary{cursor:pointer;color:var(--accent);font-weight:600}
-.make-blue-guide p{margin:10px 0 0;line-height:1.8}
 .make-catalog{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}
 .make-catalog summary{cursor:pointer;color:var(--accent);font-weight:600}
 .make-catalog>p{margin:10px 0 14px}
@@ -151,7 +186,7 @@ h1,h2{text-wrap:balance}
 /* KYARA palette: pale celadon background, warm ivory surfaces, muted gold details. */
 .card,.question label,.preview,.hero-art,.make-panel,.scent-empty,.scent-grid .choice:not([aria-pressed=true]){background:var(--paper)}
 .make-panel{border-radius:var(--radius)}
-.header,.footer,.section,.make-blue-guide,.hero-art:before{border-color:var(--gold)}
+.header,.footer,.section,.hero-art:before{border-color:var(--gold)}
 @media(min-width:801px){
   .make-scroll{padding:24px 24px 0}
   .make-navigation{padding:16px 24px 24px}
@@ -200,7 +235,7 @@ h1,h2{text-wrap:balance}
 .hero-showcase{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:500px;padding:20px 24px 16px;background:radial-gradient(ellipse at center,#f9f6ea,#e7ece1);border-radius:48% 48% 8px 8px}
 .hero-showcase:before{pointer-events:none}
 .hero-showcase-images{position:relative;width:min(250px,75%);aspect-ratio:2/3;flex-shrink:0}
-.hero-showcase-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.7s ease-in-out}
+.hero-showcase-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.6s ease-in-out}
 .hero-showcase-image.is-visible{opacity:1}
 .hero-showcase-caption{position:relative;text-align:center;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:15px;color:#3b5845;line-height:1.5}
 .hero-showcase-caption small{display:block;margin-top:4px;font-family:"Yu Gothic",Meiryo,sans-serif;font-size:10px;color:#68776a}

@@ -48,7 +48,7 @@ function initCatalog(){
     const image=document.createElement('img');image.alt=`${item.style} ${item.type} の完成例 ${item.id}`;image.loading='lazy';image.width=1024;image.height=1536;
     details.addEventListener('toggle',()=>{if(details.open&&!image.isConnected){image.src=`../assets/avatars/designs/${item.file}`;details.insertBefore(image,description);}});
     const description=document.createElement('p');description.className='fine';description.textContent=`髪：${item.hair}／目：${item.eyes}・${item.iris}／眉：${item.eyebrows}／衣装：${item.outfit}／飾り：${item.accessory}`;details.append(description);
-    const availability=document.createElement('p');availability.className='catalog-availability';availability.textContent=item.id==='01'?'この子の組み合わせは「青髪の子の作り方」で確認できます。':'この完成例を選択画面で再現する機能は準備中です。';details.append(availability);
+    const availability=document.createElement('p');availability.className='catalog-availability';availability.textContent=item.id==='01'?'作り方：Type B・クール・青・アーチ眉・編み込みミディアムウェーブ・アイスブルー・花刺繍の和洋レイヤード・藍・花飾り':'この完成例を選択画面で再現する機能は準備中です。';details.append(availability);
     card.append(title,hint,details);list.append(card);
   });
 }
@@ -73,7 +73,7 @@ function initHeroShowcase(){
       img.classList.add('is-visible');images[visible].classList.remove('is-visible');visible=back;index=next;
     }
     loading=false;
-  },6500);
+  },4500);
 }
 initHeroShowcase();
 function validateState(data) {
@@ -167,12 +167,16 @@ function renderMake(){
       const preview=document.createElement('div');
       renderAvatar(preview,{...makeDraft,hairStyle:'original',makeHairColor:'brown',outfitStyle:'original',garmentColor:'original',ornament:'none'});
       frame=preview.querySelector('.avatar-stack');
+    }else if(key==='hairStyle'){
+      const preview=document.createElement('div');
+      renderAvatar(preview,{...makeDraft,makeHairColor:'brown'});
+      frame=preview.querySelector('.avatar-stack');
     }else frame=$('#character-preview .avatar-stack').cloneNode(true);
     frame.setAttribute('aria-hidden','true');
-    if(showHair&&makeDraft.hairStyle==='original'){
+    if(showHair&&['original','short_sidebraid'].includes(makeDraft.hairStyle)){
       const filter=frame.querySelector('[data-color-layer="makeHairColor"]')?.style.filter||'none';
       const ornament=frame.querySelector('img[src*="ornament"]')?.cloneNode(true);
-      const image=document.createElement('img');image.src=`../assets/avatars/parts/${makeDraft.avatarType}_short_hair_sample.png`;image.alt='';image.className='hair-only-image';image.style.filter=filter;
+      const image=document.createElement('img');image.src=makeDraft.avatarType==='cute_a'&&makeDraft.hairStyle==='short_sidebraid'?'../assets/avatars/parts/cute_a_short_sidebraid_sample.png':`../assets/avatars/parts/${makeDraft.avatarType}_short_hair_sample.png`;image.alt='';image.className='hair-only-image';image.style.filter=filter;
       frame.classList.add('hair-only-short');frame.replaceChildren(image);
       if(ornament){ornament.classList.add('hair-only-ornament');frame.append(ornament);}
     }
@@ -188,12 +192,16 @@ function renderMake(){
       const base=frame.querySelector('.avatar-art:not(.avatar-tint)');
       base.style.maskImage=mask;base.style.webkitMaskImage=mask;
       base.style.maskSize='100% 100%';base.style.webkitMaskSize='100% 100%';
+      if(makeDraft.hairStyle==='wave'&&(key==='hairStyle'||makeDraft.makeHairColor==='brown')){
+        base.style.filter=KyaraMake.sampleHairBrownFilter();
+        frame.querySelector('[data-color-layer="makeHairColor"]')?.remove();
+      }
       frame.querySelectorAll('.avatar-tint:not([data-color-layer="makeHairColor"])').forEach(layer=>layer.remove());
       frame.querySelectorAll('.avatar-art img[src*="eyes_"],.avatar-art img[src*="brows_"]').forEach(layer=>layer.remove());
     }
     if(showHair){
       frame.querySelectorAll('.avatar-tint:not([data-color-layer="makeHairColor"]),[data-eye-shape],[data-eyebrow]').forEach(layer=>layer.remove());
-      if(makeDraft.avatarType!=='cute_b'&&makeDraft.hairStyle!=='original'){
+      if(makeDraft.avatarType!=='cute_b'&&!['original','short_sidebraid'].includes(makeDraft.hairStyle)){
         const mask=hairSampleMask(makeDraft.avatarType,makeDraft.hairStyle);
         frame.style.maskImage=mask;frame.style.webkitMaskImage=mask;frame.style.maskSize='100% 100%';frame.style.webkitMaskSize='100% 100%';
       }
@@ -211,8 +219,8 @@ function renderMake(){
   $('#make-next').textContent=reviewEditSnapshot?'この内容で変更する':'次へ →';
   $('#make-next').disabled=key==='hairStyle'&&hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle];
   $('#make-finish').hidden=key!=='review';
-  $('#make-options-note').textContent=key==='review'?'選んだ外見を保存して、マイルームと香りの提案へ進みます。':reviewEditSnapshot?(key==='type'?'タイプを変えると、そのタイプの選択内容に切り替わります。確認後に完成確認へ戻れます。':'選択すると見本が変わります。確認後に完成確認へ戻れます。'):(key==='style'||key==='type'?'青髪の子を作るときは、CUTE・Type Bを選んでください。':(makeDraft.avatarType==='cute_b'?'採用した青髪の子の髪型・衣装・花飾りを組み合わせられます。「青髪の子の作り方」で選択内容を確認できます。素材検証待ちの候補は、まだ選べません。':'素材検証待ちの候補は、まだ選べません。'));
-  if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、現在選択中の長さへ戻ってください。素材検証待ちの候補はまだ選べません。見本は現在選択中の髪型です。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。素材検証待ちの候補は、まだ選べません。';
+  $('#make-options-note').textContent=key==='review'?'保存すると、香りの提案に進めます。':reviewEditSnapshot?'変更後、完成確認に戻ります。':key==='type'?'青髪の子を作るときはType Bを選んでね。':'';
+  if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、選択中の長さへ戻ってください。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。';
   if(makeBuiltStep!==makeStep){
     makeBuiltStep=makeStep;const container=$('#make-controls');container.replaceChildren();
     if(key==='review'){
@@ -236,6 +244,7 @@ function renderMake(){
       }
       const row=document.createElement('div');row.className='choices make-step-choices';
       if(key==='style'||key==='type')row.classList.add('style-choices');
+      if(['irisColor','makeHairColor','garmentColor'].includes(key))row.classList.add('color-choices');
       makeOptions(key).forEach(([id,name])=>{
         const button=document.createElement('button');button.type='button';button.className='choice';button.dataset.makeKey=key;button.dataset.makeValue=id;button.textContent=name;
         if(key==='style'||key==='type'){
@@ -253,7 +262,7 @@ function renderMake(){
             const nextType=key==='style'?`${id}_${makeValue('type')}`:`${makeValue('style')}_${id}`;
             makeDraftsByType[makeDraft.avatarType]=Object.fromEntries(KyaraMake.fields.map(field=>[field,makeDraft[field]]));
             makeDraft={...makeDraft,...KyaraMake.defaults,...makeDraftsByType[nextType],avatarType:nextType};
-          }else makeDraft[key]=id;
+          }else {makeDraft[key]=id;if(key==='outfitStyle'&&id==='coat')makeDraft.garmentColor='original';}
           $('#make-complete').hidden=true;render();
         });
         if(key==='style'||key==='type'){
@@ -306,7 +315,10 @@ $('#make-finish').addEventListener('click',()=>{
   const mode=!wasCreated?'birth':appearanceChanged?'update':'unchanged';
   $('#birth-title').textContent=mode==='birth'?'この子が、誕生しました！':mode==='update'?'この子の装いを更新しました':'この子の外見を確認しました';
   $('#birth-message').textContent=saved?(mode==='birth'?'ここから、この子との時間が始まります。':mode==='update'?'新しい装いのこの子と、また一緒に。':'今の外見を保存しました。'):'保存は利用できないため、この画面内でお楽しみください。';
-  const dialog=$('#birth-dialog');if(dialog.open)dialog.close();dialog.dataset.celebration=mode;dialog.showModal();
+  const dialog=$('#birth-dialog');if(dialog.open)dialog.close();
+  window.scrollTo({top:0,behavior:'instant'});
+  dialog.dataset.celebration=mode;dialog.showModal();
+  $('#birth-title').focus({preventScroll:true});dialog.scrollTop=0;
 });
 $('#birth-close').addEventListener('click',()=>$('#birth-dialog').close());
 $('#birth-room').addEventListener('click',()=>$('#birth-dialog').close());
@@ -368,14 +380,19 @@ function renderAvatar(container, selection) {
     const art=KyaraMake.makeArt(safe);frame.append(art);
     KyaraMake.addColorLayers(frame,safe,art);KyaraMake.addOrnament(frame,safe);
   }else{
-    if(safe.avatarType==='cute_a'&&['modern','layered'].includes(safe.outfitStyle)){
-      if(safe.hairStyle!=='original'){
+    if(safe.avatarType==='cute_a'&&['modern','layered','coat'].includes(safe.outfitStyle)){
+      if(!['original','short_sidebraid'].includes(safe.hairStyle)){
         const backHair=image.cloneNode(true),mask=hairSampleMask(safe.avatarType,safe.hairStyle);
         backHair.style.maskImage=mask;backHair.style.webkitMaskImage=mask;backHair.style.maskSize='100% 100%';backHair.style.webkitMaskSize='100% 100%';frame.append(backHair);
       }
       image.style.clipPath='inset(0 0 64.5% 0)';
     }
     frame.append(image);
+    let braid=null;
+    if(safe.avatarType==='cute_a'&&safe.hairStyle==='short_sidebraid'){
+      braid=document.createElement('img');braid.alt='';braid.width=1024;braid.height=1536;braid.src='../assets/avatars/studies/cute_a_short_sidebraid_compatible_trial.png';braid.dataset.hairDetail='sidebraid';
+      braid.style.maskImage='radial-gradient(ellipse 8% 7% at 68% 20%, black 45%, transparent 100%)';braid.style.webkitMaskImage=braid.style.maskImage;frame.append(braid);
+    }
     if(safe.avatarType==='cute_a'&&['droop','almond'].includes(safe.eyeShape)){
       const eyes=document.createElement('img');eyes.alt='';eyes.width=1024;eyes.height=1536;
       eyes.src=`../assets/avatars/parts/cute_a_eyes_${safe.eyeShape==='almond'?'cool':'droop'}.png`;
@@ -386,12 +403,13 @@ function renderAvatar(container, selection) {
       brows.src=`../assets/avatars/parts/cute_a_brows_${safe.eyebrow==='flat'?'flat':safe.eyebrow==='arch'?'arch':'basic'}.png`;
       brows.dataset.eyebrow=safe.eyebrow;frame.append(brows);
     }
-    if(safe.avatarType==='cute_a'&&['modern','layered'].includes(safe.outfitStyle)){
-      const outfit=document.createElement('img');outfit.src=safe.outfitStyle==='modern'?'../assets/avatars/designs/kyara_09_cute_a_charcoal.png':'../assets/avatars/studies/cute_a_02_layered_outfit_clean.png';outfit.alt='';outfit.width=1024;outfit.height=1536;outfit.style.clipPath='polygon(40% 35.5%,60% 35.5%,60% 39.5%,100% 39.5%,100% 100%,0 100%,0 39.5%,40% 39.5%)';outfit.dataset.outfitStyle=safe.outfitStyle;frame.append(outfit);
+    if(safe.avatarType==='cute_a'&&['modern','layered','coat'].includes(safe.outfitStyle)){
+      const outfit=document.createElement('img');outfit.src=safe.outfitStyle==='modern'?'../assets/avatars/designs/kyara_09_cute_a_charcoal.png':safe.outfitStyle==='coat'?'../assets/avatars/studies/cute_a_long_coat_trial.png':'../assets/avatars/studies/cute_a_02_layered_outfit_clean.png';outfit.alt='';outfit.width=1024;outfit.height=1536;outfit.style.clipPath='polygon(40% 35.5%,60% 35.5%,60% 39.5%,100% 39.5%,100% 100%,0 100%,0 39.5%,40% 39.5%)';outfit.dataset.outfitStyle=safe.outfitStyle;frame.append(outfit);
     }
     KyaraMake.addCuteAIris(frame,safe);
     const hairColorSource=image.cloneNode(true);hairColorSource.style.clipPath='';
     KyaraMake.addBaseHairColor(frame,safe,hairColorSource,hairSampleMask(safe.avatarType,safe.hairStyle));
+    if(braid){const color=frame.querySelector('[data-color-layer="makeHairColor"]');if(color){const coloredBraid=braid.cloneNode(true);coloredBraid.style.filter=color.style.filter;frame.append(coloredBraid);}}
     KyaraMake.addOrnament(frame,safe);
   }
   container.replaceChildren(frame);

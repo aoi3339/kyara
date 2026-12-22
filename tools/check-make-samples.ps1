@@ -16,12 +16,14 @@ try{
     $null=Eval-JS ('makeDraft={...defaults,avatarType:"'+$type+'"};goMakeStep('+$step+');document.querySelector(".make-editor").scrollIntoView({block:"start"});Promise.all([...document.querySelectorAll("#make-scroll img")].map(i=>i.decode())).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
     $js='(()=>{let e=document.querySelector("#eye-selection-sample,#appearance-selection-sample"),p=document.querySelector("#character-preview");return !!e&&p.hidden&&e.getBoundingClientRect().width>0&&e.querySelector("img")?.naturalWidth>0&&document.documentElement.scrollWidth<=innerWidth})()'
     Check ("sample $width $type step $step") $js
-    if($step-in@(2,5,7,9)){$shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out "$width-$type-$step.png"),[Convert]::FromBase64String($shot.data))}
+    if($step-in@(2,3,5,6,7,8,9)){$shot=Call-CDP 'Page.captureScreenshot' @{format='png';captureBeyondViewport=$false};[IO.File]::WriteAllBytes((Join-Path $out "$width-$type-$step.png"),[Convert]::FromBase64String($shot.data))}
    }
   }
  }
  $null=Call-CDP 'Emulation.setDeviceMetricsOverride' @{width=390;height=1000;deviceScaleFactor=1;mobile=$true}
+ Check 'Color choices show swatches and update the selected option' '(()=>{makeDraft={...defaults,avatarType:"cute_a"};goMakeStep(3);const row=document.querySelector(".color-choices"),b=row?.querySelector("[data-make-value=jade]");if(!b||getComputedStyle(b,"::before").backgroundColor==="rgba(0, 0, 0, 0)")return false;b.click();return b.getAttribute("aria-pressed")==="true"&&makeDraft.irisColor==="jade"})()'
  Check 'Catalog has seven CUTE hints and keeps examples closed' '(()=>{const c=document.querySelector(".make-catalog");return !c.open&&c.querySelectorAll(".catalog-card").length===7&&c.querySelectorAll(".catalog-card details[open]").length===0&&c.querySelectorAll(".catalog-card img").length===0})()'
+ Check 'Blue character instructions live in catalog without a separate guide' '(()=>{const c=document.querySelector(".catalog-card .catalog-availability");return !document.querySelector(".make-blue-guide")&&c.textContent.includes("Type B")&&c.textContent.includes("\u30a2\u30a4\u30b9\u30d6\u30eb\u30fc")&&c.textContent.includes("\u82b1\u98fe\u308a")})()'
  Check 'Catalog clearly marks one available example and six pending' '(()=>{const c=[...document.querySelectorAll(".catalog-card")];return c.filter(x=>x.querySelector(".catalog-availability").textContent.includes("\u6e96\u5099\u4e2d")).length===6})()'
  $null=Eval-JS '(()=>{document.querySelector(".make-catalog").open=true;document.querySelector(".catalog-card details").open=true})()'
  $null=Eval-JS 'new Promise(r=>setTimeout(r,200))'
