@@ -9,7 +9,7 @@ window.KyaraMake = (() => {
   const options = {
     eyeShape:[['round','丸目'],['droop','たれ目'],['almond','クール']],
     eyebrow:[['original','基本の眉'],['arch','アーチ眉'],['flat','平行眉']],
-    hairStyle:[['original','基本のショート'],['short_sidebraid','横流しショート・サイド編み込み'],['bob_braid','編み込みボブ'],['medium','ミディアム（既存素材）'],['medium_straight','ストレート寄りミディアム'],['medium_wave','ミディアムウェーブ'],['wave','編み込みミディアムウェーブ'],['long','基本のロング'],['long_straight','ストレートロング'],['long_halfup','ロングウェーブ・ハーフアップ']],
+    hairStyle:[['original','基本のショート'],['short_sidebraid','横流しショート・サイド編み込み'],['bob_braid','編み込みボブ'],['medium','ミディアム（既存素材）'],['medium_straight','ストレート寄りミディアム'],['medium_wave','ゆるいミディアムウェーブ'],['wave','編み込みミディアムウェーブ'],['long','基本のロング'],['long_straight','ストレートロング'],['long_halfup','ロングウェーブ・ハーフアップ']],
     outfitStyle:[['original','基本の衣装'],['layered','花刺繍の和洋レイヤード'],['modern','和洋ジャケット'],['coat','長丈の装い']],
     ornament:[['none','なし'],['flower','花飾り'],['cord','組紐'],['feather','羽根'],['pin','金の葉っぱ'],['pearl','パールのヘアピン'],['ear','耳飾り（候補）']]
   };
@@ -132,6 +132,9 @@ window.KyaraMake = (() => {
       if(!option||native)return;
       let filter=option[2];
       if(key==='irisColor'&&filter==='iris')filter=irisFilter(draft[key]);
+      if(key==='garmentColor'&&layered){
+        filter={sage:'hue-rotate(-105deg) saturate(.48) brightness(1.2)',rose:'hue-rotate(95deg) saturate(.55) brightness(1.15)',charcoal:'grayscale(1) brightness(.8)',sand:'sepia(.85) saturate(.65) brightness(1.25)'}[draft[key]]||filter;
+      }
       if(key==='makeHairColor'&&braided){filter={brown:'grayscale(1) sepia(.65) saturate(1.5) brightness(.67)',sage:'grayscale(1) sepia(.35) saturate(1.05) hue-rotate(65deg) brightness(1) contrast(.87)',charcoal:'grayscale(1) brightness(.7) contrast(.9)',flax:'grayscale(1) sepia(.4) brightness(.96)',auburn:'grayscale(1) sepia(.65) hue-rotate(-20deg) saturate(1.2) brightness(.87)',pink:'grayscale(1) sepia(.32) saturate(1.15) hue-rotate(300deg) brightness(1.04) contrast(.82)',lavender:'grayscale(1) sepia(.42) saturate(1.55) hue-rotate(220deg) brightness(1.02) contrast(.85)'}[draft[key]]||filter;}
       if(key==='makeHairColor'&&braided&&draft[key]==='brown')filter=irisFilter('brown');
       if(filter==='none')return;
@@ -144,7 +147,11 @@ window.KyaraMake = (() => {
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;
         layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }else if(key==='garmentColor'){
-        const mask=`url("${layered?KyaraBlueMasks.cloth:KyaraMakeMasks[draft.outfitStyle==='modern'?'modern':'original']}")`;
+        const body=art.querySelector('img[src*="body_"],img[data-outfit-style="coat"]');
+        if(!body)return;
+        layer.replaceChildren(body.cloneNode(true));
+        const skirtMask=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><mask id="m"><path d="M420 751 L606 751 L795 1098 Q780 1140 707 1156 Q656 1182 605 1183 Q510 1190 417 1183 Q366 1178 317 1156 Q250 1140 225 1098 Z" fill="white"/><path d="M520 750 L650 750 L710 1035 L620 1070 L570 854 L542 847 Z" fill="black"/></mask><rect width="1024" height="1536" fill="white" mask="url(#m)"/></svg>')}`;
+        const mask=`url("${layered?KyaraBlueMasks.cloth:draft.outfitStyle==='original'?skirtMask:KyaraMakeMasks.modern}")`;
         layer.style.maskImage=mask;layer.style.webkitMaskImage=mask;layer.style.maskSize='100% 100%';layer.style.webkitMaskSize='100% 100%';
       }else{
         const mask=braided?`url("${KyaraBlueMasks.hair}")`:draft.hairStyle==='medium'?`${hairSampleMask('cute_b',draft.hairStyle)}, url("${KyaraHairMasks.medium}")`:hairSampleMask('cute_b',draft.hairStyle);

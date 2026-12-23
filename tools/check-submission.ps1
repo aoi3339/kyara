@@ -97,7 +97,7 @@ try {
                 }
             }
         }
-        foreach ($route in @('home','make','room','diagnosis','workshop','booking')) {
+        foreach ($route in @('home','make','atelier','diagnosis','workshop','booking')) {
             Open-Page ('app/index.html#' + $route)
             Check ($width.ToString() + 'px app route ' + $route) (Evaluate ('document.querySelector("[data-view=' + $route + ']").hidden === false && [...document.querySelectorAll("[data-view]")].filter(v=>!v.hidden).length === 1 && document.documentElement.scrollWidth <= innerWidth + 1'))
         }

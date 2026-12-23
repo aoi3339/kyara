@@ -16,13 +16,13 @@ const choices = {
   wall: [['linen','リネン'],['sage','セージ'],['rose','ローズ']],
   furniture: [['olive','オリーブ'],['sand','サンド'],['charcoal','チャコール']],
   decor: [['plant','植物'],['bottle','ボトル'],['both','植物とボトル']],
-  bottle: [['basic','ベーシック'],['heart','ハート'],['star','星'],['leaf','リーフ']]
+  bottle: [['pearl','パール'],['drop','しずく'],['forest','深緑'],['basic','ベーシック'],['heart','ハート'],['star','星'],['leaf','リーフ']]
 };
 const labels = {hair:'髪型',hairColor:'髪の色',skin:'肌の色',face:'表情',outfit:'衣装の色',accessory:'アクセサリー',wall:'壁の色',furniture:'家具の色',decor:'小物',bottle:'ボトル'};
 Object.assign(labels,{avatarType:'キャラクタータイプ',expression:'表情',pose:'ポーズ'});
 const scents=Object.fromEntries(KyaraFragrance.recipes.map(recipe=>[recipe.id,recipe]));
 const notes=KyaraFragrance.notes;
-const defaults = {...KyaraMake.defaults,avatarStatus:'draft',avatarType:'cute_a',expression:'base',pose:'base',hair:'bob',hairColor:'brown',skin:'peach',face:'calm',outfit:'sage',accessory:'none',wall:'linen',furniture:'olive',decor:'plant',bottle:'basic',scent:null,notes:[],gift:false};
+const defaults = {...KyaraMake.defaults,avatarStatus:'draft',avatarType:'cute_a',expression:'base',pose:'base',hair:'bob',hairColor:'brown',skin:'peach',face:'calm',outfit:'sage',accessory:'none',wall:'linen',furniture:'olive',decor:'plant',bottle:'pearl',scent:null,notes:[],gift:false};
 let state = {...defaults,notes:[]};
 let sampleRoom = false;
 let previewMode = 'full';
@@ -30,27 +30,50 @@ let reviewEditSnapshot = null;
 let bookingDraft = null;
 let makeDraft;
 let makeStep=1;
+let makeFurthestStep=1;
 let makeBuiltStep=-1;
+let makeAdvanceTimer=null;
 let hairBrowseLength=null;
 let makeDraftsByType={};
 const appearanceFields=['avatarType',...KyaraMake.fields];
+// 未実装の組み合わせは、対応素材と選択肢が揃うまで判定しない。
+const rareDesigns=[
+  {id:'01',match:{avatarType:'cute_b',eyeShape:'almond',irisColor:'blue',eyebrow:'arch',hairStyle:'wave',makeHairColor:'iceblue',outfitStyle:'layered',garmentColor:'indigo',ornament:'flower'}},
+  ...['02','03','04','09','10','11'].map(id=>({id,match:null}))
+];
+function findRareDesign(selection){return rareDesigns.find(item=>item.match&&Object.entries(item.match).every(([key,value])=>selection[key]===value))||null;}
+let rareIntroTimer=null;
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 function initCatalog(){
   const list=$('#make-catalog-list');
-  KyaraCatalog.forEach(item=>{
-    if(item.style!=='CUTE')return;
-    if(!/^\d{2}$/.test(item.id)||!/^kyara_[a-z0-9_]+\.png$/.test(item.file))return;
-    const card=document.createElement('article');card.className='catalog-card';
-    const title=document.createElement('h3');title.textContent=`${item.style} / ${item.type}　${item.id}`;
-    const hint=document.createElement('p');hint.className='catalog-hint';hint.textContent=`ヒント：${item.hairColor}の髪 × ${item.outfitColor}の衣装`;
-    const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='完成例と詳しいイメージを見る';details.append(summary);
-    const image=document.createElement('img');image.alt=`${item.style} ${item.type} の完成例 ${item.id}`;image.loading='lazy';image.width=1024;image.height=1536;
-    details.addEventListener('toggle',()=>{if(details.open&&!image.isConnected){image.src=`../assets/avatars/designs/${item.file}`;details.insertBefore(image,description);}});
-    const description=document.createElement('p');description.className='fine';description.textContent=`髪：${item.hair}／目：${item.eyes}・${item.iris}／眉：${item.eyebrows}／衣装：${item.outfit}／飾り：${item.accessory}`;details.append(description);
-    const availability=document.createElement('p');availability.className='catalog-availability';availability.textContent=item.id==='01'?'作り方：Type B・クール・青・アーチ眉・編み込みミディアムウェーブ・アイスブルー・花刺繍の和洋レイヤード・藍・花飾り':'この完成例を選択画面で再現する機能は準備中です。';details.append(availability);
-    card.append(title,hint,details);list.append(card);
-  });
+  const catalog=KyaraCatalog.filter(item=>item.style==='CUTE'&&/^\d{2}$/.test(item.id)&&/^kyara_[a-z0-9_]+\.png$/.test(item.file));
+  if(!catalog.length)return;
+  let index=0;
+  const card=document.createElement('article');card.className='catalog-card';
+  const title=document.createElement('h3');
+  const image=document.createElement('img');image.width=1024;image.height=1536;
+  const description=document.createElement('p');description.className='fine';
+  const availability=document.createElement('p');availability.className='catalog-availability';
+  card.append(title,image,description,availability);
+  const nav=document.createElement('div');nav.className='catalog-navigation';
+  const previous=document.createElement('button');previous.type='button';previous.className='choice';previous.textContent='← 前の子';
+  const count=document.createElement('span');count.className='catalog-count';count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+  const next=document.createElement('button');next.type='button';next.className='choice';next.textContent='次の子 →';
+  nav.append(previous,count,next);list.append(card,nav);
+  function show(){
+    const item=catalog[index];
+    title.textContent=`${item.type.toUpperCase()} × ${item.hairColor}の髪 × ${item.outfitColor}の衣装`;
+    image.src=`../assets/avatars/designs/${item.file}`;image.alt=`${title.textContent}の完成例`;
+    description.textContent=`髪：${item.hair}／目：${item.eyes}・${item.iris}／眉：${item.eyebrows}／衣装：${item.outfit}／飾り：${item.accessory}`;
+    availability.textContent=item.id==='01'?'作り方：Type B・クール・青・アーチ眉・編み込みミディアムウェーブ・アイスブルー・花刺繍の和洋レイヤード・藍・花飾り':'この完成例を選択画面で再現する機能は準備中です。';
+    count.textContent=`${index+1} / ${catalog.length}`;
+    previous.disabled=index===0;next.disabled=index===catalog.length-1;
+  }
+  previous.addEventListener('click',()=>{if(index>0){index--;show();}});
+  next.addEventListener('click',()=>{if(index<catalog.length-1){index++;show();}});
+  $('.make-catalog').addEventListener('toggle',event=>{if(event.currentTarget.open){index=0;show();}});
+  show();
 }
 initCatalog();
 function initHeroShowcase(){
@@ -96,7 +119,7 @@ function validateState(data) {
 }
 try {
   const stored=JSON.parse(localStorage.getItem(STORAGE_KEY));state=validateState(stored);
-  if(stored && state.avatarStatus!=='created')$('#save-status').textContent='以前の外見・部屋の選択は保持しています。MAKEの完成確認で保存すると、この子から香りを提案できます。';
+  if(stored && state.avatarStatus!=='created')$('#save-status').textContent='以前の外見の選択は保持しています。MAKEの完成確認で保存すると、この子から香りを提案できます。';
 }
 catch {$('#save-status').textContent = '保存データを読み込めませんでした。この画面では初期状態で体験できます。';}
 makeDraft={...state};
@@ -110,7 +133,7 @@ function choiceGroup(key,container) {
   const group=document.createElement('fieldset');
   const legend=document.createElement('legend');legend.textContent=labels[key];group.append(legend);
   const row=document.createElement('div');row.className='choices';
-  choices[key].forEach(([id,label]) => {
+  choices[key].filter(([id])=>key!=='bottle'||['pearl','drop','forest'].includes(id)).forEach(([id,label]) => {
     const button=document.createElement('button');button.type='button';button.className='choice';button.textContent=label;button.dataset.key=key;button.dataset.value=id;
     if(key==='avatarType'){
       row.classList.add('character-choices');
@@ -152,6 +175,13 @@ function hairSampleMask(type,hairStyle){
   if(type.startsWith('anime_'))clothing.push('M430 238 H600 V350 H430 Z');
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><mask id="m"><rect width="1024" height="${bottom}" fill="white"/><path d="${facePath}" fill="black"/>${clothing.map(d=>`<path d="${d}" fill="black"/>`).join('')}</mask><rect width="1024" height="1536" fill="white" mask="url(#m)"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+function sparkleMakeSelection(target){
+  if(!target||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  target.querySelector('.selection-sparkle')?.remove();
+  const sparkle=document.createElement('span');sparkle.className='selection-sparkle';sparkle.setAttribute('aria-hidden','true');
+  sparkle.textContent='✦';target.append(sparkle);
+  sparkle.addEventListener('animationend',()=>sparkle.remove(),{once:true});
 }
 function renderMake(){
   const [key,label]=KyaraMake.steps[makeStep];
@@ -223,14 +253,24 @@ function renderMake(){
   $('#make-progress').max=KyaraMake.steps.length-1;
   $('#make-progress').value=makeStep;
   $('#make-progress-text').textContent=`${makeStep} / ${KyaraMake.steps.length-1}　${label}`;
+  const stepList=$('#make-step-list');stepList.replaceChildren();
+  KyaraMake.steps.forEach(([id,title],index)=>{
+    if(index===0||id==='review')return;
+    const button=document.createElement('button');button.type='button';button.textContent=title;
+    button.disabled=index>makeFurthestStep||(!!reviewEditSnapshot&&index!==makeStep);
+    if(index===makeStep)button.setAttribute('aria-current','step');
+    if(index>makeFurthestStep)button.title='まだ到達していない項目です';
+    button.addEventListener('click',()=>{if(index===makeStep){$('#make-step-menu').open=false;$('#make-progress-text').focus();return;}reviewEditSnapshot={draft:{...makeDraft},byType:structuredClone(makeDraftsByType),returnStep:makeStep};goMakeStep(index);});
+    stepList.append(button);
+  });
   $('#make-back').disabled=makeStep===1&&!reviewEditSnapshot;
   $('#make-back').textContent=reviewEditSnapshot?'キャンセル':'戻る';
   $('#make-next').hidden=key==='review';
-  $('#make-next').textContent=reviewEditSnapshot?'この内容で変更する':'次へ →';
+  $('#make-next').textContent=reviewEditSnapshot?(reviewEditSnapshot.returnStep===KyaraMake.steps.length-1?'この内容で変更する →':'変更して元の項目へ戻る →'):`${label}を決定して次へ →`;
   $('#make-next').disabled=key==='hairStyle'&&hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle];
   $('#make-finish').hidden=key!=='review';
-  $('#make-options-note').textContent=key==='review'?'保存すると、香りの提案に進めます。':reviewEditSnapshot?'変更後、完成確認に戻ります。':key==='type'?'青髪の子を作るときはType Bを選んでね。':'';
-  if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、選択中の長さへ戻ってください。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。';
+  $('#make-options-note').textContent=key==='review'?'保存すると、香りの提案に進めます。':reviewEditSnapshot?(reviewEditSnapshot.returnStep===KyaraMake.steps.length-1?'変更後、完成確認に戻ります。':'変更後、元の項目に戻ります。'):key==='type'?'青髪の子を作るときはType Bを選んでね。':'';
+  if(key==='hairStyle')$('#make-options-note').textContent=hairBrowseLength!==KyaraMake.hairLengths[makeDraft.hairStyle]?'この長さの髪型を選ぶか、選択中の長さへ戻ってください。':makeDraft.hairStyle==='medium'?'以前選んだミディアムを保持しています。変更する場合は新しい髪型を選んでください。':'髪型のサンプルは長さの目安です。完成したアバターの髪型は、組み合わせによって異なります。';
   if(key==='makeHairColor'&&makeDraft.avatarType==='cute_b'&&makeDraft.hairStyle==='wave')$('#make-options-note').textContent='この髪型はアイスブルー以外を調整中です。保存済みの色は保持します。';
   if(makeBuiltStep!==makeStep){
     makeBuiltStep=makeStep;const container=$('#make-controls');container.replaceChildren();
@@ -239,7 +279,7 @@ function renderMake(){
       KyaraMake.steps.filter(([id])=>id!=='review').forEach(([id,title])=>{
         const term=document.createElement('dt');term.textContent=title;
         const detail=document.createElement('dd');detail.textContent=makeOptions(id).find(([value])=>value===makeValue(id))?.[1]||'基本';
-        const edit=document.createElement('button');edit.type='button';edit.className='reset';edit.dataset.reviewEdit=id;edit.textContent='変更';edit.setAttribute('aria-label',`${title}を変更`);edit.addEventListener('click',()=>{reviewEditSnapshot={draft:{...makeDraft},byType:structuredClone(makeDraftsByType)};goMakeStep(KyaraMake.steps.findIndex(([value])=>value===id));});
+        const edit=document.createElement('button');edit.type='button';edit.className='reset';edit.dataset.reviewEdit=id;edit.textContent='変更';edit.setAttribute('aria-label',`${title}を変更`);edit.addEventListener('click',()=>{reviewEditSnapshot={draft:{...makeDraft},byType:structuredClone(makeDraftsByType),returnStep:makeStep};goMakeStep(KyaraMake.steps.findIndex(([value])=>value===id));});
         detail.append(edit);list.append(term,detail);
       });container.append(list);
     }else{
@@ -257,6 +297,7 @@ function renderMake(){
       if(key==='style'||key==='type')row.classList.add('style-choices');
       if(['irisColor','makeHairColor','garmentColor'].includes(key))row.classList.add('color-choices');
       makeOptions(key).forEach(([id,name])=>{
+        if(key==='hairStyle'&&id==='medium')return; // 保存済みの旧素材は保持し、新しい選択肢には表示しない。
         const button=document.createElement('button');button.type='button';button.className='choice';button.dataset.makeKey=key;button.dataset.makeValue=id;button.textContent=name;
         if(key==='style'||key==='type'){
           const image=document.createElement('img');image.alt='';image.width=1024;image.height=1536;image.src=`../assets/avatars/base/${key==='style'?id:makeValue('style')}_${key==='type'?id:makeValue('type')}_base.png`;button.prepend(image);
@@ -274,7 +315,7 @@ function renderMake(){
             makeDraftsByType[makeDraft.avatarType]=Object.fromEntries(KyaraMake.fields.map(field=>[field,makeDraft[field]]));
             makeDraft={...makeDraft,...KyaraMake.defaults,...makeDraftsByType[nextType],avatarType:nextType};
           }else {const previous=makeDraft[key];makeDraft[key]=id;if(key==='outfitStyle'&&id==='coat')makeDraft.garmentColor='original';if(key==='hairStyle'&&id==='wave'&&previous!=='wave'&&makeDraft.avatarType==='cute_b')makeDraft.makeHairColor='iceblue';}
-          $('#make-complete').hidden=true;render();
+          $('#make-complete').hidden=true;render();sparkleMakeSelection(button);sparkleMakeSelection(document.querySelector('#eye-selection-sample,#appearance-selection-sample')); 
         });
         if(key==='style'||key==='type'){
           const card=document.createElement('div');card.className='style-choice';
@@ -296,20 +337,40 @@ function renderMake(){
   });
   all('[data-hair-length]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hairLength===hairBrowseLength)));
 }
+$('#make-preview-open').addEventListener('click',()=>{const dialog=$('#make-preview-dialog');renderAvatar($('#make-preview-avatar'),makeDraft);dialog.showModal();});
+$('#make-preview-close').addEventListener('click',()=>$('#make-preview-dialog').close());
+document.addEventListener('click',event=>{const menu=$('#make-step-menu');if(menu.open&&!menu.contains(event.target))menu.open=false;});
+document.addEventListener('keydown',event=>{const menu=$('#make-step-menu');if(event.key==='Escape'&&menu.open){menu.open=false;$('#make-progress-text').focus();}});
 function goMakeStep(index){
+  if(makeAdvanceTimer!==null){clearTimeout(makeAdvanceTimer);makeAdvanceTimer=null;}
   if($('#birth-dialog').open)$('#birth-dialog').close();
   makeStep=Math.max(1,Math.min(KyaraMake.steps.length-1,index));
+  if(!reviewEditSnapshot)makeFurthestStep=Math.max(makeFurthestStep,makeStep);
+  $('#make-step-menu').open=false;
   if(KyaraMake.steps[makeStep][0]==='hairStyle')hairBrowseLength=KyaraMake.hairLengths[makeDraft.hairStyle];
   previewMode=['eyeShape','irisColor','eyebrow'].includes(KyaraMake.steps[makeStep][0])?'face':'full';
   $('#make-scroll').scrollTop=0;
   render();
   const title=$('#make-step-title');
   title.focus({preventScroll:true});
-  title.scrollIntoView({block:'start',inline:'nearest'});
+  const editor=$('.make-editor');
+  editor.classList.remove('review-arrival');
+  if(KyaraMake.steps[makeStep][0]==='review'){
+    editor.scrollIntoView({block:'start',inline:'nearest'});
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      requestAnimationFrame(()=>{if(KyaraMake.steps[makeStep][0]==='review')editor.classList.add('review-arrival');});
+    }
+  }else title.scrollIntoView({block:'start',inline:'nearest'});
 }
-$('#make-back').addEventListener('click',()=>{if(reviewEditSnapshot){makeDraft=reviewEditSnapshot.draft;makeDraftsByType=reviewEditSnapshot.byType;reviewEditSnapshot=null;goMakeStep(KyaraMake.steps.length-1);}else goMakeStep(makeStep-1);});
-$('#make-next').addEventListener('click',()=>{if(reviewEditSnapshot){reviewEditSnapshot=null;goMakeStep(KyaraMake.steps.length-1);}else goMakeStep(makeStep+1);});
-$('#make-reset').addEventListener('click',()=>{if(!window.confirm('作成中の外見をすべて初期状態に戻しますか？ 保存済みの外見は変わりません。'))return;makeDraft={...makeDraft,...KyaraMake.defaults,avatarType:defaults.avatarType};makeDraftsByType={};reviewEditSnapshot=null;hairBrowseLength=null;$('#make-complete').hidden=true;makeBuiltStep=-1;goMakeStep(1);});
+$('#make-back').addEventListener('click',()=>{if(reviewEditSnapshot){makeDraft=reviewEditSnapshot.draft;makeDraftsByType=reviewEditSnapshot.byType;const returnStep=reviewEditSnapshot.returnStep;reviewEditSnapshot=null;goMakeStep(returnStep);}else goMakeStep(makeStep-1);});
+$('#make-next').addEventListener('click',()=>{
+  if(makeAdvanceTimer!==null)return;
+  const finish=()=>{makeAdvanceTimer=null;if(reviewEditSnapshot){const returnStep=reviewEditSnapshot.returnStep;reviewEditSnapshot=null;goMakeStep(returnStep);}else goMakeStep(makeStep+1);};
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  sparkleMakeSelection($('#make-next'));
+  makeAdvanceTimer=setTimeout(finish,500);
+});
+$('#make-reset').addEventListener('click',()=>{if(!window.confirm('作成中の外見をすべて初期状態に戻しますか？ 保存済みの外見は変わりません。'))return;makeDraft={...makeDraft,...KyaraMake.defaults,avatarType:defaults.avatarType};makeDraftsByType={};reviewEditSnapshot=null;makeFurthestStep=1;hairBrowseLength=null;$('#make-complete').hidden=true;makeBuiltStep=-1;goMakeStep(1);});
 $('#make-finish').addEventListener('click',()=>{
   const wasCreated=state.avatarStatus==='created';
   const appearanceChanged=appearanceFields.some(key=>state[key]!==makeDraft[key]);
@@ -317,31 +378,47 @@ $('#make-finish').addEventListener('click',()=>{
   appearanceFields.forEach(key=>state[key]=makeDraft[key]);
   state.avatarStatus='created';
   state.expression='base';state.pose='base';sampleRoom=false;const saved=save();render();
-  $('#make-complete p').textContent=appearanceChanged?'外見を保存しました。以前の香り候補は解除し、この外見から新しい候補を提案します。店頭で試したい香料の選択は保持しています。':'外見を保存しました。マイルームから、この子に似合う香りを見つけましょう。';
+  $('#make-complete p').textContent=appearanceChanged?'外見を保存しました。以前の香り候補は解除し、この外見から新しい候補を提案します。店頭で試したい香料の選択は保持しています。':'外見を保存しました。この子に似合う香りを見つけましょう。';
   $('#make-complete').hidden=false;
   renderAvatar($('#birth-avatar'),state);
   const firstScent=KyaraFragrance.recommend(state)[0].recipe;
   $('#birth-scent-title').textContent=firstScent.name;
   $('#birth-scent-notes').textContent=firstScent.notes.map(id=>KyaraFragrance.notes.find(note=>note[0]===id)[1]).join(' ・ ');
   const mode=!wasCreated?'birth':appearanceChanged?'update':'unchanged';
+  const rare=(mode==='unchanged')?null:findRareDesign(state);
   $('#birth-title').textContent=mode==='birth'?'この子が、誕生しました！':mode==='update'?'この子の装いを更新しました':'この子の外見を確認しました';
   $('#birth-message').textContent=saved?(mode==='birth'?'ここから、この子との時間が始まります。':mode==='update'?'新しい装いのこの子と、また一緒に。':'今の外見を保存しました。'):'保存は利用できないため、この画面内でお楽しみください。';
+  if(rare){$('#birth-title').textContent='特別な組み合わせを見つけました！';$('#birth-message').textContent=saved?'この子との出会いを、楽しんでね。':'この子との出会いを、この画面で楽しんでね。';}
   const dialog=$('#birth-dialog');if(dialog.open)dialog.close();
+  clearRareIntro();dialog.dataset.rare=rare?.id||'';
   window.scrollTo({top:0,behavior:'instant'});
-  dialog.dataset.celebration=mode;dialog.showModal();
+  dialog.dataset.celebration=rare?'birth':mode;dialog.showModal();
   $('#birth-title').focus({preventScroll:true});dialog.scrollTop=0;
+  if(rare)startRareIntro(rare);
 });
+function clearRareIntro(){if(rareIntroTimer!==null){clearTimeout(rareIntroTimer);rareIntroTimer=null;}$('#rare-intro').hidden=true;}
+function revealRare(){clearRareIntro();const dialog=$('#birth-dialog');if(!dialog.open)return;dialog.dataset.celebration='replay-reset';void dialog.offsetWidth;dialog.dataset.celebration='birth';$('#birth-title').focus({preventScroll:true});}
+function startRareIntro(rare){
+  const intro=$('#rare-intro');const item=KyaraCatalog.find(entry=>entry.style==='CUTE'&&entry.id===rare.id&&/^kyara_[a-z0-9_]+\.png$/.test(entry.file));
+  if(!item||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  $('#rare-intro-image').src=`../assets/avatars/designs/${item.file}`;intro.hidden=false;$('#rare-skip').focus({preventScroll:true});rareIntroTimer=setTimeout(revealRare,2200);
+}
+$('#rare-skip').addEventListener('click',revealRare);
+$('#birth-dialog').addEventListener('close',()=>{if(!$('#birth-dialog').open)clearRareIntro();});
 $('#birth-close').addEventListener('click',()=>$('#birth-dialog').close());
-$('#birth-room').addEventListener('click',()=>$('#birth-dialog').close());
+
 $('#birth-scent-link').addEventListener('click',()=>$('#birth-dialog').close());
+$('#birth-atelier-link').addEventListener('click',()=>$('#birth-dialog').close());
 $('#birth-replay').addEventListener('click',()=>{
   const dialog=$('#birth-dialog');
+  clearRareIntro();
   dialog.dataset.celebration='replay-reset';
   dialog.scrollTop=0;
   void dialog.offsetWidth;
-  $('#birth-title').textContent='この子の誕生を、もう一度！';
-  $('#birth-message').textContent='誕生の演出を再生しています。';
+  $('#birth-title').textContent=dialog.dataset.rare?'特別な組み合わせを見つけました！':'この子の誕生を、もう一度！';
+  $('#birth-message').textContent=dialog.dataset.rare?'この子との出会いを、楽しんでね。':'誕生の演出を再生しています。';
   dialog.dataset.celebration='birth';
+  if(dialog.dataset.rare)startRareIntro({id:dialog.dataset.rare});
 });
 ['wall','furniture','decor'].forEach(key=>choiceGroup(key,$('#room-controls')));
 choiceGroup('bottle',$('#bottle-options'));
@@ -382,7 +459,7 @@ function renderAvatar(container, selection) {
   const type=choices.avatarType.find(([id])=>id===safe.avatarType)[1];
   frame.setAttribute('role','img');
   frame.setAttribute('aria-label',`${type}・基本表情・基本ポーズ`);
-  const blueDesign={avatarType:'cute_b',eyeShape:'almond',irisColor:'blue',eyebrow:'arch',hairStyle:'wave',makeHairColor:'iceblue',outfitStyle:'layered',garmentColor:'indigo',ornament:'flower'};
+  const blueDesign=rareDesigns[0].match;
   const inMake=!!container.closest('[data-view="make"]');
   const showApproved=(!inMake||KyaraMake.steps[makeStep][0]==='review')&&Object.entries(blueDesign).every(([key,value])=>safe[key]===value);
   if(showApproved){
@@ -429,6 +506,8 @@ function render() {
   all('[data-avatar]').forEach(el=>renderAvatar(el,el.closest('[data-view="make"]')?makeDraft:state));
   renderPreview();
   renderMake();
+  $('#atelier-empty').hidden=state.avatarStatus==='created';
+  $('#atelier-experience').hidden=state.avatarStatus!=='created';
   all('[data-key]').forEach(el=>el.setAttribute('aria-pressed',String(state[el.dataset.key]===el.dataset.value)));
   const room=sampleRoom?{wall:'rose',furniture:'sand',decor:'both',gift:true}:state;
   $('#room-preview').style.setProperty('--wall',{linen:'#e6e3d9',sage:'#dce3d6',rose:'#ebdcd6'}[room.wall]);
@@ -440,7 +519,11 @@ function render() {
   $('#room-scent').textContent=sampleRoom?'サンプルルームを表示中。あなたの部屋の保存内容は維持されます。':`この子の香り候補：${state.scent?scents[state.scent].name:'まだ保存していません'}`;
   $('#return-room').hidden=!sampleRoom;
   $('#bottle-demo').textContent=state.gift?'来店特典の演出をしまう':'来店特典の演出を試す';
-  $('#workshop-memo').textContent=memo();
+  const workshopNotes=notes.filter(n=>state.notes.includes(n[0])).map(n=>n[1]);
+  $('#workshop-memo').textContent=`香り：${state.scent?scents[state.scent].name:'未選択'} ／ 試したい香料：${workshopNotes.length?workshopNotes.join('・'):'未選択'}`;
+  const legacyBottle=!['pearl','drop','forest'].includes(state.bottle);
+  $('#bottle-legacy').hidden=!legacyBottle;
+  $('#bottle-legacy').textContent=legacyBottle?`以前選んだ「${choices.bottle.find(item=>item[0]===state.bottle)[1]}」を保持しています。変更する場合は新しいボトルを選んでください。`:'';
   $('#notes-count').textContent=`香料候補 ${state.notes.length} / 4 選択中`;
   all('[data-note]').forEach(el=>el.setAttribute('aria-pressed',String(state.notes.includes(el.dataset.note))));
   renderFragrance();
@@ -448,7 +531,7 @@ function render() {
 function textElement(tag,text,className){const element=document.createElement(tag);element.textContent=text;if(className)element.className=className;return element;}
 function renderFragrance(){
   const created=state.avatarStatus==='created';
-  $('#diagnosis-empty').hidden=created;$('#diagnosis-experience').hidden=!created;$('#scent-note-section').hidden=!created;
+  $('#diagnosis-empty').hidden=created;$('#diagnosis-experience').hidden=!created;$('#scent-note-section').hidden=!created||!state.scent;
   $('#scent-continue').hidden=!state.scent;
   const list=$('#fragrance-candidates');list.replaceChildren();
   $('#diagnosis-result').hidden=!state.scent;
@@ -458,7 +541,8 @@ function renderFragrance(){
     const card=document.createElement('article');card.className='fragrance-card';card.style.setProperty('--scent-color',recipe.color);card.dataset.recipe=recipe.id;
     card.append(textElement('p',index===0?'この子への第一候補':'別の雰囲気も楽しむ','eyebrow'),textElement('h2',recipe.name),textElement('p',recipe.description));
     const reason=evidence.slice(0,2).map(item=>`「${item.label}」`).join('と');
-    card.append(textElement('p',score>0?`選んだ${reason}の見た目の印象から、この組み合わせを提案します。`:'別の雰囲気を試すための候補です。アバターとの対応による加点はありません。','fragrance-reason'));
+    const detail=document.createElement('details');detail.className='fragrance-detail';const summary=textElement('summary','香りの詳しい内容を見る');detail.append(summary);
+    detail.append(textElement('p',score>0?`選んだ${reason}の見た目の印象から、この組み合わせを提案します。`:'別の雰囲気を試すための候補です。アバターとの対応による加点はありません。','fragrance-reason'));
     const pyramid=document.createElement('dl');pyramid.className='note-pyramid';
     for(const group of ['トップ','ミドル','ラスト']){
       pyramid.append(textElement('dt',group),textElement('dd',recipe.notes.map(id=>notes.find(note=>note[0]===id)).filter(note=>note[2]===group).map(note=>note[1]).join('・')));
@@ -466,7 +550,8 @@ function renderFragrance(){
     const selected=state.scent===recipe.id;
     const button=textElement('button',selected?'この候補を保存しています':'この候補を保存する','button'+(selected?' secondary':''));button.type='button';button.dataset.selectRecipe=recipe.id;button.setAttribute('aria-pressed',String(selected));
     button.addEventListener('click',()=>{state.scent=recipe.id;state.notes=[...recipe.notes];bookingStart();save();render();$('#diagnosis-result').focus({preventScroll:true});$('#diagnosis-result').scrollIntoView({block:'center'});});
-    card.append(pyramid,button);list.append(card);
+    const notesLine=textElement('p',recipe.notes.map(id=>notes.find(note=>note[0]===id)[1]).join(' ・ '),'fragrance-notes');
+    detail.append(pyramid);card.append(notesLine,detail,button);list.append(card);
   });
 }
 notes.forEach(([id,name,description])=>{const button=document.createElement('button');button.type='button';button.className='choice';button.dataset.note=id;button.textContent=name;const sub=document.createElement('span');sub.textContent=description;button.append(sub);button.addEventListener('click',()=>{if(state.notes.includes(id))state.notes=state.notes.filter(n=>n!==id);else if(state.notes.length<4)state.notes.push(id);else{$('#notes-count').textContent='選べる候補は4つまでです。選択中の香料をもう一度押して外してください。';return;}save();render();});$('#scent-options').append(button);});
@@ -476,6 +561,7 @@ $('#bottle-demo').addEventListener('click',()=>{sampleRoom=false;state.gift=!sta
 function localDate(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
 function dateLimits(){const now=new Date();const end=new Date(now);end.setDate(end.getDate()+90);$('#booking-date').min=localDate(now);$('#booking-date').max=localDate(end);}
 function bookingStart(){bookingDraft=null;$('#booking-form').hidden=false;$('#booking-review').hidden=true;$('#booking-complete').hidden=true;}
+$('#booking-go-form').addEventListener('click',()=>{$('#booking-date').focus({preventScroll:true});$('#booking-date').scrollIntoView({block:'center'});});
 $('#booking-form').addEventListener('submit',e=>{
   e.preventDefault();dateLimits();if(!e.currentTarget.reportValidity())return;
   bookingDraft={date:$('#booking-date').value,time:$('#booking-time').value,people:$('#booking-people').value,memo:memo()};
@@ -487,7 +573,33 @@ $('#finish-booking').addEventListener('click',()=>{if(!bookingDraft)return;$('#b
 $('#new-booking').addEventListener('click',()=>{$('#booking-form').reset();bookingStart();$('#booking-date').focus();});
 $('#reset-demo').addEventListener('click',()=>$('#reset-dialog').showModal());
 $('#cancel-reset').addEventListener('click',()=>$('#reset-dialog').close());
-$('#confirm-reset').addEventListener('click',()=>{state={...defaults,notes:[]};makeDraft={...state};makeStep=1;makeBuiltStep=-1;$('#make-complete').hidden=true;sampleRoom=false;try{localStorage.removeItem(STORAGE_KEY);$('#save-status').textContent='保存データを初期化しました。';}catch{$('#save-status').textContent='画面内の選択を初期化しました。ブラウザ保存の削除は利用できません。';}$('#booking-form').reset();bookingStart();render();$('#reset-dialog').close();});
-function route(focus=true){let name=location.hash.slice(1);if(!['home','make','room','diagnosis','workshop','booking'].includes(name))name='home';all('[data-view]').forEach(view=>view.hidden=view.dataset.view!==name);all('.nav a').forEach(a=>{if(a.hash===`#${name}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.title=`${({home:'あなただけの存在に、唯一の香りを。',make:'KYARA MAKE',room:'KYARA ROOM',diagnosis:'香り診断',workshop:'香りづくり',booking:'デモ予約'})[name]}｜KYARA`;if(name==='booking'){dateLimits();bookingStart();}if(focus){$('#main').focus({preventScroll:true});window.scrollTo(0,0);}render();}
+$('#confirm-reset').addEventListener('click',()=>{state={...defaults,notes:[]};makeDraft={...state};makeStep=1;makeFurthestStep=1;reviewEditSnapshot=null;makeBuiltStep=-1;$('#make-complete').hidden=true;sampleRoom=false;try{localStorage.removeItem(STORAGE_KEY);$('#save-status').textContent='保存データを初期化しました。';}catch{$('#save-status').textContent='画面内の選択を初期化しました。ブラウザ保存の削除は利用できません。';}$('#booking-form').reset();bookingStart();render();$('#reset-dialog').close();});
+function route(focus=true){if(makeAdvanceTimer!==null){clearTimeout(makeAdvanceTimer);makeAdvanceTimer=null;}let name=location.hash.slice(1);if(!['home','make','atelier','diagnosis','workshop','booking'].includes(name))name='home';all('[data-view]').forEach(view=>view.hidden=view.dataset.view!==name);all('.nav a').forEach(a=>{if(a.hash===`#${name}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.title=`${({home:'あなただけの存在に、唯一の香りを。',make:'KYARA MAKE',atelier:'お店を散策',room:'KYARA ROOM',diagnosis:'香り診断',workshop:'香りづくり',booking:'デモ予約'})[name]}｜KYARA`;if(name==='booking'){dateLimits();bookingStart();}if(focus){$('#main').focus({preventScroll:true});window.scrollTo(0,0);}render();}
+const atelierMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function syncAtelierMotion(){
+  const toggle=$('#atelier-motion-toggle');
+  toggle.hidden=atelierMotion.matches;
+  if(atelierMotion.matches){$('.atelier-stage').classList.remove('is-paused');toggle.setAttribute('aria-pressed','false');toggle.textContent='動きを止める';}
+}
+$('#atelier-motion-toggle').addEventListener('click',()=>{
+  const paused=$('.atelier-stage').classList.toggle('is-paused');
+  $('#atelier-motion-toggle').setAttribute('aria-pressed',String(paused));
+  $('#atelier-motion-toggle').textContent=paused?'動きを再開する':'動きを止める';
+});
+atelierMotion.addEventListener('change',syncAtelierMotion);syncAtelierMotion();
 window.addEventListener('hashchange',()=>route());
 dateLimits();route(false);
+
+// Reveal home-page introductions once, when they enter the viewport.
+function initHomeReveals(){
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      entry.target.classList.add('home-revealed');
+      observer.unobserve(entry.target);
+    });
+  },{threshold:.12});
+  document.querySelectorAll('[data-view="home"] .section-heading, [data-view="home"] .home-step, [data-view="home"] .callout').forEach(element=>observer.observe(element));
+}
+initHomeReveals();
