@@ -331,6 +331,7 @@ h1,h2{text-wrap:balance}
 }
 /* Show a clear choice first; optional fragrance details stay close at hand. */
 .scent-choice-heading{font-size:1.4rem;margin:4px 0 18px}.fragrance-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fragrance-card:first-child{grid-column:auto;padding:28px}.fragrance-card{display:flex;flex-direction:column;padding:24px}.fragrance-card h2{font-size:21px}.fragrance-card .fragrance-notes{margin:14px 0;color:var(--accent);font-size:13px}.fragrance-detail{margin:0 0 18px;font-size:13px}.fragrance-detail summary,.scent-adjust summary{cursor:pointer;color:var(--accent);padding:8px 0}.fragrance-detail .note-pyramid{margin:12px 0}.fragrance-card .button{margin-top:auto}.scent-next{max-width:900px}.scent-next h2{font-size:1.65rem;margin:8px 0}.scent-next .actions{margin:18px 0 24px}.scent-adjust{padding:16px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.scent-adjust>p{font-size:13px;color:var(--muted)}
+.fragrance-adjust-link{min-height:44px;margin-top:5px;padding:8px;border:0;background:transparent;color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){.fragrance-grid{grid-template-columns:1fr}.fragrance-card,.fragrance-card:first-child{padding:22px}.scent-intro{margin-bottom:28px}}
 @media(max-width:520px){.scent-intro{grid-template-columns:110px minmax(0,1fr);gap:16px}.scent-portrait{height:170px}.scent-portrait [data-avatar]{height:165px}.scent-intro h2{font-size:20px;margin:8px 0}.scent-intro .eyebrow{font-size:9px}.scent-intro p,.scent-intro .text-link{font-size:12px}.scent-next .actions{flex-direction:column;align-items:stretch}.scent-next .button{width:100%}.scent-adjust{padding:12px 16px}}
 @media(max-width:520px){.scent-intro .scent-portrait>span{display:none}}
@@ -341,6 +342,28 @@ h1,h2{text-wrap:balance}
 .atelier-floor{position:absolute;inset:78% 0 0;background:linear-gradient(#d8cdb9,#e8decc);border-top:2px solid #c9b99b}.atelier-sign{position:absolute;top:10%;left:50%;transform:translateX(-50%);z-index:1;color:#786c52;text-align:center;font:20px/1.2 Georgia,serif;letter-spacing:.24em}.atelier-sign small{font:8px Arial,sans-serif;letter-spacing:.2em;white-space:nowrap}
 .atelier-window{position:absolute;left:38%;top:24%;width:24%;height:46%;border:8px solid #ece6d5;border-radius:48% 48% 2px 2px;background:linear-gradient(135deg,#e1ebe2,#f7f3df);box-shadow:0 0 0 1px #d4c7ad;display:grid;place-items:center;color:#c0aa77;font-size:28px}.atelier-shelf{position:absolute;z-index:1;bottom:21%;width:22%;height:44%;border:5px solid #c8b99d;border-radius:45% 45% 2px 2px;background:#f5f1e5;text-align:center;padding:16px 4px;color:#967f52;font:10px Georgia,serif;letter-spacing:.12em}.atelier-shelf::after{content:"";position:absolute;left:0;right:0;bottom:28%;border-top:4px solid #c8b99d}.atelier-shelf-left{left:8%}.atelier-shelf-right{right:8%}.atelier-shelf i{position:relative;display:inline-block;vertical-align:bottom;width:16%;height:22%;min-width:12px;margin:32% 4% 0;border:1px solid #b59e72;border-radius:4px;background:#e9dbbb}.atelier-shelf i::before{content:"";position:absolute;left:25%;right:25%;top:-6px;height:5px;background:#ad9c78}
 .atelier-traveler{position:absolute;z-index:3;bottom:5%;left:50%;width:clamp(110px,19%,180px);transform:translateX(-50%);pointer-events:none}.atelier-traveler [data-avatar],.atelier-traveler .avatar-stack{width:100%;height:auto}.atelier-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 32px}.atelier-next{text-align:center;padding:36px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.atelier-next h2{font-size:1.5rem}.atelier-next p{margin:10px 0 20px;color:var(--muted)}
+.atelier-saved-scent .eyebrow{margin:0;color:var(--accent)}
+.atelier-saved-scent h3{margin:12px 0 0;font-size:1.1rem;color:var(--accent)}
+.atelier-saved-scent{position:relative;isolation:isolate;overflow:hidden}
+.atelier-saved-scent>:not(.scent-petals){position:relative;z-index:1}
+.scent-petals{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;--petal-color:#94adc4;--petal-accent:#c9a4c5}
+.atelier-saved-scent[data-scent="calm-fresh"] .scent-petals{--petal-color:#83aa84;--petal-accent:#a88aba}
+.atelier-saved-scent[data-scent="warm-floral"] .scent-petals{--petal-color:#d57e89;--petal-accent:#d6a76f}
+.scent-petal{position:absolute;top:-26px;left:var(--petal-x);width:var(--petal-size);height:var(--petal-size);opacity:0;color:var(--petal-color);filter:drop-shadow(0 1px 3px #fff9)}
+.scent-petal::before{content:'✿';display:block;font-size:var(--petal-size);line-height:1}
+.scent-petal-1{color:var(--petal-accent)}
+.scent-petal-1::before{content:'✦';font-size:var(--petal-size)}
+.scent-petal-2{width:calc(var(--petal-size) * .55);height:var(--petal-size);border-radius:80% 5% 80% 5%;background:var(--petal-color)}
+.scent-petal-2::before{content:none}
+@media(prefers-reduced-motion:no-preference){.atelier-saved-scent.petals-falling .scent-petal{animation:scent-petal-fall var(--petal-duration) ease-in var(--petal-delay) both}@keyframes scent-petal-fall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.88}80%{opacity:.68}100%{opacity:0;transform:translate(var(--petal-drift),440px) rotate(300deg)}}}
+.atelier-scent-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px}
+.atelier-text-link,.atelier-page-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:13px}
+.atelier-page-links{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:14px}
+.atelier-store-link{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 20px;padding:24px;border:1px solid #c7b695;border-radius:8px;background:#f4efe3}
+.atelier-store-link h2{font-size:1.4rem;margin:4px 0}
+.atelier-store-link p:not(.eyebrow){color:var(--muted);font-size:13px}
+.atelier-store-link .button{flex-shrink:0}
+@media(max-width:520px){.atelier-store-link{align-items:stretch;flex-direction:column;padding:20px}.atelier-store-link .button{width:100%}}
 @media(prefers-reduced-motion:no-preference){.atelier-traveler{animation:atelier-tour 24s ease-in-out infinite}.atelier-traveler .avatar-stack{animation:atelier-bob 1.2s ease-in-out infinite alternate}.atelier-stage.is-paused .atelier-traveler,.atelier-stage.is-paused .atelier-traveler .avatar-stack{animation-play-state:paused}@keyframes atelier-tour{0%,8%{left:50%}27%,40%{left:25%}62%,75%{left:75%}92%,100%{left:50%}}@keyframes atelier-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}}
 @media(max-width:520px){.atelier-stage{height:320px}.atelier-sign{font-size:16px}.atelier-shelf{width:25%}.atelier-controls{align-items:flex-start;flex-direction:column;gap:8px}.atelier-next{padding:24px 16px}.atelier-next .button{width:100%}}
 /* Photographic-style generated store trial; preserve foreground for the avatar. */
