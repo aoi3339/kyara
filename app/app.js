@@ -169,9 +169,10 @@ function hairSampleMask(type,hairStyle){
   };
   const longer=(type==='cute_a'&&['medium_straight','long_straight'].includes(hairStyle))||(type==='cute_b'&&['long','long_straight'].includes(hairStyle));
   const facePath=longer&&type==='cute_a'?paths.cute_a.replace('C646 525 594 552 515 558 C436 552 391 525 372 487','C650 510 610 535 555 545 C530 552 500 552 475 545 C430 535 390 510 372 487'):longer&&type==='cute_b'?paths.cute_b.replace('C649 525 593 547 515 553 C439 547 386 523 371 489','C650 511 600 543 515 553 C430 543 382 511 371 489'):paths[type];
-  const bottom=longer?(hairStyle==='medium_straight'?650:975):type==='cute_a'?525:type==='cute_b'?535:type==='anime_a'?280:320;
+  const bottom=longer?(hairStyle==='medium_straight'?650:975):type==='cute_a'?525:type==='cute_b'?570:type==='anime_a'?280:320;
   const clothing=longer?['M466 546 L557 546 L570 579 L614 600 L634 610 L644 630 L644 650 L664 680 L674 700 L684 730 L714 760 L772 818 C788 845 788 865 774 882 L740 904 L700 901 L672 877 L650 847 L650 975 L374 975 L374 847 L350 877 L324 901 L284 904 L250 882 C236 865 236 845 252 818 L310 760 L340 730 L350 700 L360 680 L380 650 L380 630 L390 610 L410 600 L454 579 Z','M165 875 H330 V990 H165 Z','M694 875 H859 V990 H694 Z']:[];
   if(longer)clothing.push('M310 760 L290 780 L270 800 L260 830 L260 880 L280 895 L330 900 L350 880 L370 850 L390 800 L390 760 Z','M714 760 L734 780 L754 800 L764 830 L764 880 L744 895 L694 900 L674 880 L654 850 L634 800 L634 760 Z');
+  if(type==='cute_b'&&!longer)clothing.push('M465 535 L559 535 L570 570 L454 570 Z');
   if(type.startsWith('anime_'))clothing.push('M430 238 H600 V350 H430 Z');
   const fringe=type==='cute_a'&&['original','short_sidebraid'].includes(hairStyle)?'<path d="M466 360 C475 382 488 408 510 421 L541 435 C521 418 532 393 539 369 L535 355 Z" fill="white"/>':'';
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><mask id="m"><rect width="1024" height="${bottom}" fill="white"/><path d="${facePath}" fill="black"/>${fringe}${clothing.map(d=>`<path d="${d}" fill="black"/>`).join('')}</mask><rect width="1024" height="1536" fill="white" mask="url(#m)"/></svg>`;
