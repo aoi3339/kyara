@@ -1,9 +1,9 @@
-﻿{
+{
     "number":  "05",
     "revision":  "r2",
     "status":  "user_approved_not_integrated",
     "engine":  "built_in_imagegen",
-    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-0522a59a-c66a-422e-9e5e-07c133def627.png",
+    "preview_source":  "generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-0522a59a-c66a-422e-9e5e-07c133def627.png",
     "previous_review":  "tools/avatar-design-05-review.json",
     "user_request":  "少し太らせる。肩・胴・腰・四肢に適度な厚みを追加。",
     "scope":  "Build revision of design 05 only; customization settings unchanged; not a new avatar or new body-build selector.",

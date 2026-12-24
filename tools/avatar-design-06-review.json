@@ -1,8 +1,8 @@
-﻿{
+{
     "number":  "06",
     "status":  "user_approved_not_integrated",
     "engine":  "built_in_imagegen",
-    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-8e707f28-fa78-42b4-bd93-d5a63467422e.png",
+    "preview_source":  "generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-8e707f28-fa78-42b4-bd93-d5a63467422e.png",
     "selection_labels":  {
                              "style":  "ANIME",
                              "type":  "Type B",

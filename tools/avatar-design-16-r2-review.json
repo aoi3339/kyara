@@ -1,9 +1,9 @@
-﻿{
+{
     "number":  "16",
     "revision":  "r2_face_layout",
     "status":  "user_approved_not_integrated",
     "engine":  "built_in_imagegen",
-    "preview_source":  "C:/Users/academia/.codex/generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-3d65cc9a-f85f-4019-87a5-5266b511f196.png",
+    "preview_source":  "generated_images/01a27232-d84e-70a2-8aec-6cfbd980e1d6/exec-3d65cc9a-f85f-4019-87a5-5266b511f196.png",
     "previous_review":  "tools/avatar-design-16-review.json",
     "user_request":  "頭全体の大きさではなく、額が広く顔のパーツが下に寄って見えることを修正。",
     "scope":  "Keep head/body dimensions; adjust forehead/bangs and face feature placement only. Customization settings unchanged.",
